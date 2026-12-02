@@ -1,0 +1,7367 @@
+{
+  "meta": {
+    "game": "Rave of the Circle",
+    "artDirection": [
+      "Cyberpunk",
+      "Mad Max Wasteland",
+      "Berghain Industrial Club"
+    ],
+    "referenceFormat": "Crypt of the NecroDancer (24x24 pixel-art grid, 4-direction beat dance loop)",
+    "tileSize": {
+      "width": 24,
+      "height": 24
+    },
+    "directions": [
+      "down",
+      "right",
+      "up",
+      "left"
+    ],
+    "danceFramesPerDirection": 4,
+    "danceFrameNames": [
+      "dance_groove_0",
+      "dance_drop_1",
+      "dance_sway_2",
+      "dance_pump_3"
+    ],
+    "modelsPerNpc": 3,
+    "sheetLayout": {
+      "columns": 16,
+      "rows": 3,
+      "width": 384,
+      "height": 72,
+      "description": "Cada fila es un modelo (v1..v3). Cada bloque de 4 columnas corresponde a una dirección (down, right, up, left) con sus 4 frames de baile."
+    },
+    "masterAtlas": "atlas_npcs_4dir_dance.png"
+  },
+  "npcs": {
+    "festivalDancers": {
+      "displayName": "Raver Bailando",
+      "spriteSheet": "sheets/festivalDancers.png",
+      "sheetSize": {
+        "width": 384,
+        "height": 72
+      },
+      "atlasOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "models": [
+        {
+          "modelId": "festivalDancers_v1",
+          "variantIndex": 0,
+          "archetype": "cyber_harness",
+          "palette": {
+            "accent": "#00f5d4",
+            "gear": "#18181f",
+            "metal": "#7f8c8d"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "festivalDancers_v2",
+          "variantIndex": 1,
+          "archetype": "wasteland_goggles",
+          "palette": {
+            "accent": "#ff007f",
+            "gear": "#2b2118",
+            "metal": "#b87333"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "festivalDancers_v3",
+          "variantIndex": 2,
+          "archetype": "berghain_mesh",
+          "palette": {
+            "accent": "#fee440",
+            "gear": "#111116",
+            "metal": "#95a5a6"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "quietNpcs": {
+      "displayName": "Quieto con Celular",
+      "spriteSheet": "sheets/quietNpcs.png",
+      "sheetSize": {
+        "width": 384,
+        "height": 72
+      },
+      "atlasOffset": {
+        "x": 384,
+        "y": 0
+      },
+      "models": [
+        {
+          "modelId": "quietNpcs_v1",
+          "variantIndex": 0,
+          "archetype": "visor_phone",
+          "palette": {
+            "accent": "#00f5d4",
+            "gear": "#12131a",
+            "metal": "#6c757d"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "quietNpcs_v2",
+          "variantIndex": 1,
+          "archetype": "hood_wasteland",
+          "palette": {
+            "accent": "#38bdf8",
+            "gear": "#261c15",
+            "metal": "#a0522d"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "quietNpcs_v3",
+          "variantIndex": 2,
+          "archetype": "chrome_jaw",
+          "palette": {
+            "accent": "#00bbf9",
+            "gear": "#0d0d12",
+            "metal": "#8d99ae"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "friendTrains": {
+      "displayName": "Tren de Amigos",
+      "spriteSheet": "sheets/friendTrains.png",
+      "sheetSize": {
+        "width": 384,
+        "height": 72
+      },
+      "atlasOffset": {
+        "x": 0,
+        "y": 72
+      },
+      "models": [
+        {
+          "modelId": "friendTrains_v1",
+          "variantIndex": 0,
+          "archetype": "spike_shoulder",
+          "palette": {
+            "accent": "#ff007f",
+            "gear": "#1a101d",
+            "metal": "#adb5bd"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "friendTrains_v2",
+          "variantIndex": 1,
+          "archetype": "chain_harness",
+          "palette": {
+            "accent": "#ff007f",
+            "gear": "#2c1e16",
+            "metal": "#cd7f32"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "friendTrains_v3",
+          "variantIndex": 2,
+          "archetype": "cyber_mask",
+          "palette": {
+            "accent": "#ff007f",
+            "gear": "#14141c",
+            "metal": "#6c757d"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "guards": {
+      "displayName": "Guardia Patrullando",
+      "spriteSheet": "sheets/guards.png",
+      "sheetSize": {
+        "width": 384,
+        "height": 72
+      },
+      "atlasOffset": {
+        "x": 384,
+        "y": 72
+      },
+      "models": [
+        {
+          "modelId": "guards_v1",
+          "variantIndex": 0,
+          "archetype": "bouncer_armor",
+          "palette": {
+            "accent": "#ff2a55",
+            "gear": "#0b0c10",
+            "metal": "#495057"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "guards_v2",
+          "variantIndex": 1,
+          "archetype": "madmax_enforcer",
+          "palette": {
+            "accent": "#fee440",
+            "gear": "#1f1814",
+            "metal": "#8b4513"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "guards_v3",
+          "variantIndex": 2,
+          "archetype": "cyber_visor_guard",
+          "palette": {
+            "accent": "#ff2a55",
+            "gear": "#101218",
+            "metal": "#adb5bd"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "danceCouples": {
+      "displayName": "Pareja en Giro",
+      "spriteSheet": "sheets/danceCouples.png",
+      "sheetSize": {
+        "width": 384,
+        "height": 72
+      },
+      "atlasOffset": {
+        "x": 0,
+        "y": 144
+      },
+      "models": [
+        {
+          "modelId": "danceCouples_v1",
+          "variantIndex": 0,
+          "archetype": "neon_straps",
+          "palette": {
+            "accent": "#ff007f",
+            "gear": "#191224",
+            "metal": "#ced4da"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "danceCouples_v2",
+          "variantIndex": 1,
+          "archetype": "rust_corset",
+          "palette": {
+            "accent": "#9b5de5",
+            "gear": "#2a1f18",
+            "metal": "#b87333"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "danceCouples_v3",
+          "variantIndex": 2,
+          "archetype": "industrial_duo",
+          "palette": {
+            "accent": "#fee440",
+            "gear": "#0f0f15",
+            "metal": "#6c757d"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "moshPits": {
+      "displayName": "Moshpit Brawler",
+      "spriteSheet": "sheets/moshPits.png",
+      "sheetSize": {
+        "width": 384,
+        "height": 72
+      },
+      "atlasOffset": {
+        "x": 384,
+        "y": 144
+      },
+      "models": [
+        {
+          "modelId": "moshPits_v1",
+          "variantIndex": 0,
+          "archetype": "mohawk_spikes",
+          "palette": {
+            "accent": "#ff6b00",
+            "gear": "#241711",
+            "metal": "#b5651d"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "moshPits_v2",
+          "variantIndex": 1,
+          "archetype": "gas_mask_mosh",
+          "palette": {
+            "accent": "#ff2a55",
+            "gear": "#141418",
+            "metal": "#8d99ae"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "moshPits_v3",
+          "variantIndex": 2,
+          "archetype": "pauldron_punk",
+          "palette": {
+            "accent": "#ff6b00",
+            "gear": "#1d1a16",
+            "metal": "#cd7f32"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "syncSquads": {
+      "displayName": "Escuadrón x5",
+      "spriteSheet": "sheets/syncSquads.png",
+      "sheetSize": {
+        "width": 384,
+        "height": 72
+      },
+      "atlasOffset": {
+        "x": 0,
+        "y": 216
+      },
+      "models": [
+        {
+          "modelId": "syncSquads_v1",
+          "variantIndex": 0,
+          "archetype": "chrome_visor",
+          "palette": {
+            "accent": "#fee440",
+            "gear": "#14151e",
+            "metal": "#adb5bd"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "syncSquads_v2",
+          "variantIndex": 1,
+          "archetype": "desert_sync",
+          "palette": {
+            "accent": "#ff007f",
+            "gear": "#261d15",
+            "metal": "#b87333"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "syncSquads_v3",
+          "variantIndex": 2,
+          "archetype": "latex_tactical",
+          "palette": {
+            "accent": "#fee440",
+            "gear": "#0d0d11",
+            "metal": "#6c757d"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "fanDancers": {
+      "displayName": "Del Abanico",
+      "spriteSheet": "sheets/fanDancers.png",
+      "sheetSize": {
+        "width": 384,
+        "height": 72
+      },
+      "atlasOffset": {
+        "x": 384,
+        "y": 216
+      },
+      "models": [
+        {
+          "modelId": "fanDancers_v1",
+          "variantIndex": 0,
+          "archetype": "laser_fan",
+          "palette": {
+            "accent": "#00bbf9",
+            "gear": "#131622",
+            "metal": "#adb5bd"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "fanDancers_v2",
+          "variantIndex": 1,
+          "archetype": "scrap_blade_fan",
+          "palette": {
+            "accent": "#fee440",
+            "gear": "#281c14",
+            "metal": "#cd7f32"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "fanDancers_v3",
+          "variantIndex": 2,
+          "archetype": "goth_fan",
+          "palette": {
+            "accent": "#00f5d4",
+            "gear": "#0e0e14",
+            "metal": "#8d99ae"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "cameraNpcs": {
+      "displayName": "De la Cámara",
+      "spriteSheet": "sheets/cameraNpcs.png",
+      "sheetSize": {
+        "width": 384,
+        "height": 72
+      },
+      "atlasOffset": {
+        "x": 0,
+        "y": 288
+      },
+      "models": [
+        {
+          "modelId": "cameraNpcs_v1",
+          "variantIndex": 0,
+          "archetype": "cyber_rig",
+          "palette": {
+            "accent": "#fee440",
+            "gear": "#151720",
+            "metal": "#6c757d"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "cameraNpcs_v2",
+          "variantIndex": 1,
+          "archetype": "scrap_cam",
+          "palette": {
+            "accent": "#4cc9f0",
+            "gear": "#291d16",
+            "metal": "#b5651d"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "cameraNpcs_v3",
+          "variantIndex": 2,
+          "archetype": "mono_eye_cam",
+          "palette": {
+            "accent": "#ff007f",
+            "gear": "#101016",
+            "metal": "#ced4da"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "totemHolders": {
+      "displayName": "Totem Holder",
+      "spriteSheet": "sheets/totemHolders.png",
+      "sheetSize": {
+        "width": 384,
+        "height": 72
+      },
+      "atlasOffset": {
+        "x": 384,
+        "y": 288
+      },
+      "models": [
+        {
+          "modelId": "totemHolders_v1",
+          "variantIndex": 0,
+          "archetype": "skull_totem",
+          "palette": {
+            "accent": "#ffbe0b",
+            "gear": "#241912",
+            "metal": "#cd7f32"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "totemHolders_v2",
+          "variantIndex": 1,
+          "archetype": "neon_cross_totem",
+          "palette": {
+            "accent": "#00f5d4",
+            "gear": "#12141d",
+            "metal": "#adb5bd"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "totemHolders_v3",
+          "variantIndex": 2,
+          "archetype": "speaker_totem",
+          "palette": {
+            "accent": "#ff007f",
+            "gear": "#18121a",
+            "metal": "#8d99ae"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "poiSpinners": {
+      "displayName": "Glowstick / LED Poi",
+      "spriteSheet": "sheets/poiSpinners.png",
+      "sheetSize": {
+        "width": 384,
+        "height": 72
+      },
+      "atlasOffset": {
+        "x": 0,
+        "y": 360
+      },
+      "models": [
+        {
+          "modelId": "poiSpinners_v1",
+          "variantIndex": 0,
+          "archetype": "plasma_poi",
+          "palette": {
+            "accent": "#00f5d4",
+            "gear": "#14111c",
+            "metal": "#6c757d"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "poiSpinners_v2",
+          "variantIndex": 1,
+          "archetype": "fire_chain_poi",
+          "palette": {
+            "accent": "#ff6b00",
+            "gear": "#281b12",
+            "metal": "#b87333"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "poiSpinners_v3",
+          "variantIndex": 2,
+          "archetype": "cyber_whip",
+          "palette": {
+            "accent": "#b5179e",
+            "gear": "#0e0e13",
+            "metal": "#adb5bd"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "spaceSnatchers": {
+      "displayName": "Caza-Espacio",
+      "spriteSheet": "sheets/spaceSnatchers.png",
+      "sheetSize": {
+        "width": 384,
+        "height": 72
+      },
+      "atlasOffset": {
+        "x": 384,
+        "y": 360
+      },
+      "models": [
+        {
+          "modelId": "spaceSnatchers_v1",
+          "variantIndex": 0,
+          "archetype": "jet_boots",
+          "palette": {
+            "accent": "#f72585",
+            "gear": "#17111d",
+            "metal": "#adb5bd"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "spaceSnatchers_v2",
+          "variantIndex": 1,
+          "archetype": "madmax_runner",
+          "palette": {
+            "accent": "#fee440",
+            "gear": "#2a1e15",
+            "metal": "#cd7f32"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "spaceSnatchers_v3",
+          "variantIndex": 2,
+          "archetype": "cyber_shin",
+          "palette": {
+            "accent": "#f72585",
+            "gear": "#101016",
+            "metal": "#6c757d"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drinkNpcs": {
+      "displayName": "Del Vaso",
+      "spriteSheet": "sheets/drinkNpcs.png",
+      "sheetSize": {
+        "width": 384,
+        "height": 72
+      },
+      "atlasOffset": {
+        "x": 0,
+        "y": 432
+      },
+      "models": [
+        {
+          "modelId": "drinkNpcs_v1",
+          "variantIndex": 0,
+          "archetype": "neon_flask",
+          "palette": {
+            "accent": "#38bdf8",
+            "gear": "#131722",
+            "metal": "#adb5bd"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "drinkNpcs_v2",
+          "variantIndex": 1,
+          "archetype": "canteen_punk",
+          "palette": {
+            "accent": "#a3ff12",
+            "gear": "#261c14",
+            "metal": "#b5651d"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "drinkNpcs_v3",
+          "variantIndex": 2,
+          "archetype": "chrome_cup",
+          "palette": {
+            "accent": "#38bdf8",
+            "gear": "#0f0f15",
+            "metal": "#8d99ae"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "backToBackDuos": {
+      "displayName": "Dúo Back-to-Back",
+      "spriteSheet": "sheets/backToBackDuos.png",
+      "sheetSize": {
+        "width": 384,
+        "height": 72
+      },
+      "atlasOffset": {
+        "x": 384,
+        "y": 432
+      },
+      "models": [
+        {
+          "modelId": "backToBackDuos_v1",
+          "variantIndex": 0,
+          "archetype": "twin_visor",
+          "palette": {
+            "accent": "#4361ee",
+            "gear": "#161124",
+            "metal": "#ced4da"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "backToBackDuos_v2",
+          "variantIndex": 1,
+          "archetype": "twin_rust",
+          "palette": {
+            "accent": "#7209b7",
+            "gear": "#271b14",
+            "metal": "#cd7f32"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "backToBackDuos_v3",
+          "variantIndex": 2,
+          "archetype": "twin_harness",
+          "palette": {
+            "accent": "#4361ee",
+            "gear": "#0d0d13",
+            "metal": "#6c757d"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "bucketCrews": {
+      "displayName": "Crew Bucket Hat",
+      "spriteSheet": "sheets/bucketCrews.png",
+      "sheetSize": {
+        "width": 384,
+        "height": 72
+      },
+      "atlasOffset": {
+        "x": 0,
+        "y": 504
+      },
+      "models": [
+        {
+          "modelId": "bucketCrews_v1",
+          "variantIndex": 0,
+          "archetype": "cyber_bucket",
+          "palette": {
+            "accent": "#ffbe0b",
+            "gear": "#1b1c24",
+            "metal": "#adb5bd"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "bucketCrews_v2",
+          "variantIndex": 1,
+          "archetype": "patched_bucket",
+          "palette": {
+            "accent": "#ffbe0b",
+            "gear": "#2b2016",
+            "metal": "#b87333"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "bucketCrews_v3",
+          "variantIndex": 2,
+          "archetype": "visor_bucket",
+          "palette": {
+            "accent": "#00f5d4",
+            "gear": "#101014",
+            "metal": "#6c757d"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "mirrorNpcs": {
+      "displayName": "Espejo (Inverso)",
+      "spriteSheet": "sheets/mirrorNpcs.png",
+      "sheetSize": {
+        "width": 384,
+        "height": 72
+      },
+      "atlasOffset": {
+        "x": 384,
+        "y": 504
+      },
+      "models": [
+        {
+          "modelId": "mirrorNpcs_v1",
+          "variantIndex": 0,
+          "archetype": "chrome_mirror",
+          "palette": {
+            "accent": "#9b5de5",
+            "gear": "#1c1326",
+            "metal": "#e0e1dd"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 0,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "mirrorNpcs_v2",
+          "variantIndex": 1,
+          "archetype": "holo_clone",
+          "palette": {
+            "accent": "#00f5d4",
+            "gear": "#24182e",
+            "metal": "#adb5bd"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 24,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        },
+        {
+          "modelId": "mirrorNpcs_v3",
+          "variantIndex": 2,
+          "archetype": "prism_mask",
+          "palette": {
+            "accent": "#ff007f",
+            "gear": "#120d1a",
+            "metal": "#ced4da"
+          },
+          "animations": {
+            "down": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 0,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 24,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 48,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 72,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "right": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 96,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 120,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 144,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 168,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "up": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 192,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 216,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 240,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 264,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ],
+            "left": [
+              {
+                "frame": "dance_groove_0",
+                "beatStep": 0,
+                "x": 288,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_drop_1",
+                "beatStep": 1,
+                "x": 312,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_sway_2",
+                "beatStep": 2,
+                "x": 336,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              },
+              {
+                "frame": "dance_pump_3",
+                "beatStep": 3,
+                "x": 360,
+                "y": 48,
+                "w": 24,
+                "h": 24
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

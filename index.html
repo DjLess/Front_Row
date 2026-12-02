@@ -1,0 +1,3981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RAVE OF THE CIRCLE — Club Tour v12</title>
+  <style>
+    :root {
+      --bg-dark: #07070d;
+      --neon-cyan: #00f5d4;
+      --neon-pink: #ff007f;
+      --neon-purple: #9b5de5;
+      --neon-amber: #fee440;
+      --neon-orange: #ff6b00;
+      --text-main: #f4f4f8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+    }
+
+    #gameCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 1;
+    }
+
+    /* HUD Superior */
+    #hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 10px 14px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 12;
+      background: linear-gradient(to bottom, rgba(7, 7, 13, 0.94) 0%, rgba(7, 7, 13, 0) 100%);
+    }
+
+    .hud-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hud-label {
+      font-size: 9.5px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    .hud-value {
+      font-size: 17px;
+      font-weight: 800;
+      text-shadow: 0 0 12px rgba(0, 245, 212, 0.55);
+    }
+
+    .hud-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 245, 212, 0.14);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      color: var(--neon-cyan);
+      transition: all 0.2s ease;
+    }
+
+    .pill-badge.buildup {
+      background: rgba(254, 228, 64, 0.18);
+      border-color: var(--neon-amber);
+      color: var(--neon-amber);
+    }
+
+    .pill-badge.drop {
+      background: rgba(255, 0, 127, 0.28);
+      border-color: var(--neon-pink);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 0, 127, 0.65);
+    }
+
+    .pill-badge.vinyl {
+      background: rgba(254, 228, 64, 0.16);
+      border-color: rgba(254, 228, 64, 0.55);
+      color: var(--neon-amber);
+    }
+
+    .pill-badge.timer-warn {
+      background: rgba(255, 42, 85, 0.28);
+      border-color: #ff2a55;
+      color: #ffccd5;
+      animation: pulseWarn 0.6s infinite alternate;
+    }
+
+    @keyframes pulseWarn {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    #vibeBarContainer {
+      width: 108px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    #vibeBarFill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+      transition: width 0.12s ease-out;
+    }
+
+    /* Fila HUD de Slots (Accesorios + Consumibles) y Corazones */
+    #necroHudRow {
+      position: fixed;
+      top: 66px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    #itemSlotsPanel {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .necro-slot {
+      width: 66px;
+      min-height: 62px;
+      background: rgba(14, 10, 30, 0.88);
+      border: 1.5px solid rgba(155, 93, 229, 0.42);
+      border-radius: 11px;
+      padding: 5px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+      transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+      cursor: pointer;
+    }
+
+    .necro-slot.has-item {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.35);
+    }
+
+    .necro-slot.slot-accessory.has-item {
+      border-color: #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+    }
+
+    .necro-slot.slot-consumable.has-item {
+      border-color: #fb923c;
+      box-shadow: 0 0 12px rgba(251, 146, 60, 0.45);
+    }
+
+    .necro-slot:active {
+      transform: scale(0.94);
+    }
+
+    .necro-slot-title {
+      font-size: 7.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #a99bd4;
+    }
+
+    .necro-slot-icon {
+      font-size: 19px;
+      line-height: 1.1;
+    }
+
+    .necro-slot-sub {
+      font-size: 8px;
+      font-weight: 800;
+      color: #e4defa;
+      text-align: center;
+      line-height: 1.05;
+    }
+
+    #heartsPanel {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 3px;
+      max-width: 155px;
+      background: rgba(14, 10, 30, 0.88);
+      border: 1.5px solid rgba(255, 42, 133, 0.45);
+      border-radius: 10px;
+      padding: 5px 8px;
+      backdrop-filter: blur(4px);
+    }
+
+    .heart-unit {
+      font-size: 14px;
+      line-height: 1;
+      filter: drop-shadow(0 0 5px rgba(255, 42, 133, 0.7));
+    }
+
+    .heart-unit.empty {
+      opacity: 0.25;
+      filter: grayscale(1);
+    }
+
+    .shield-unit {
+      font-size: 14px;
+      line-height: 1;
+      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.9));
+    }
+
+    /* Botón flotante para usar Consumible en móvil/PC */
+    #useConsumableBtn {
+      position: fixed;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 14;
+      background: rgba(20, 15, 42, 0.94);
+      border: 1.5px solid #fb923c;
+      border-radius: 999px;
+      color: #fdba74;
+      padding: 7px 16px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(251, 146, 60, 0.45);
+      transition: transform 0.1s;
+    }
+
+    #useConsumableBtn.hidden {
+      display: none;
+    }
+
+    #useConsumableBtn:active {
+      transform: translateX(-50%) scale(0.94);
+    }
+
+    /* Badge de efecto activo */
+    #activeEffectBadge {
+      position: fixed;
+      top: 136px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 13;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.9px;
+      background: rgba(251, 146, 60, 0.2);
+      border: 1px solid #fb923c;
+      color: #fdba74;
+      box-shadow: 0 0 12px rgba(251, 146, 60, 0.4);
+      pointer-events: none;
+    }
+
+    #activeEffectBadge.hidden {
+      display: none;
+    }
+
+    /* Barra lateral de progreso de 100 pasos hacia el Front Row */
+    #progressTrack {
+      position: fixed;
+      right: 8px;
+      top: 52%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 40vh;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      z-index: 10;
+      pointer-events: none;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    #progressFill {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(to top, var(--neon-purple), var(--neon-cyan));
+      border-radius: 999px;
+      box-shadow: 0 0 10px var(--neon-cyan);
+      transition: height 0.15s ease-out;
+    }
+
+    /* HUD de Ritmo Inferior (Barra de Beats Convergentes) */
+    #beatBarContainer {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(320px, 84vw);
+      height: 42px;
+      background: rgba(7, 7, 13, 0.82);
+      border-radius: 999px;
+      border: 1.5px solid rgba(0, 245, 212, 0.35);
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.7);
+      z-index: 12;
+      pointer-events: none;
+      overflow: hidden;
+      backdrop-filter: blur(6px);
+    }
+
+    #beatBarCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #feedbackToast {
+      position: fixed;
+      top: 164px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--neon-amber);
+      text-shadow: 0 0 14px rgba(254, 228, 64, 0.9);
+      pointer-events: none;
+      z-index: 15;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    /* Banner de cambio de nivel */
+    #levelBanner {
+      position: fixed;
+      top: 30%;
+      left: 16px;
+      right: 16px;
+      z-index: 18;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    #levelBanner.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    #levelBanner .lb-title {
+      font-size: clamp(24px, 6vw, 38px);
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-shadow: 0 0 22px currentColor;
+    }
+
+    #levelBanner .lb-sub {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-top: 4px;
+      color: #ffffff;
+    }
+
+    /* Pantalla de inicio / Hub / Resumen */
+    #overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      background: radial-gradient(circle at center, rgba(20, 14, 38, 0.95) 0%, rgba(7, 7, 13, 0.99) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 20px 16px 32px;
+      text-align: center;
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+
+    #overlay * {
+      touch-action: pan-y;
+    }
+
+    #overlay.hidden {
+      display: none;
+    }
+
+    .title-badge {
+      font-size: 10.5px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 5.5vw, 38px);
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: 1.05;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #fff, var(--neon-cyan), var(--neon-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      max-width: 460px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      opacity: 0.86;
+      margin-bottom: 12px;
+    }
+
+    /* Barra del Hub (Cartera de Vinilos + Equipamiento Actual) */
+    .hub-wallet-bar {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(254, 228, 64, 0.1);
+      border: 1px solid rgba(254, 228, 64, 0.38);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .wallet-amount {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--neon-amber);
+    }
+
+    .equipped-preview {
+      display: flex;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .eq-chip {
+      background: rgba(7, 7, 13, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    /* Tarjeta de estadísticas post-partida */
+    #statsCard {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 100%;
+      max-width: 460px;
+      margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 245, 212, 0.28);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    #statsCard.visible {
+      display: grid;
+    }
+
+    .stat-box {
+      background: rgba(7, 7, 13, 0.65);
+      border-radius: 10px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--neon-cyan);
+    }
+
+    .stat-lbl {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      opacity: 0.72;
+    }
+
+    /* Tienda del Hub (Accesorios y Consumibles) */
+    .hub-section {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .hub-section-title {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+      gap: 7px;
+    }
+
+    .shop-card {
+      background: rgba(12, 10, 26, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .shop-card:hover {
+      border-color: var(--neon-cyan);
+    }
+
+    .shop-card.equipped {
+      border-color: var(--neon-amber);
+      background: rgba(254, 228, 64, 0.12);
+      box-shadow: 0 0 12px rgba(254, 228, 64, 0.25);
+    }
+
+    .shop-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+    }
+
+    .shop-price {
+      font-size: 10.5px;
+      font-weight: 900;
+      color: var(--neon-amber);
+    }
+
+    .shop-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .shop-desc {
+      font-size: 9.5px;
+      opacity: 0.75;
+      line-height: 1.25;
+    }
+
+    /* Selector de Nivel Inicial del Tour (5 Niveles Temáticos) */
+    .tour-preview {
+      width: 100%;
+      max-width: 460px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .tour-step {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9px;
+      padding: 6px 4px;
+      font-size: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tour-step.selected {
+      border-color: var(--neon-cyan);
+      background: rgba(0, 245, 212, 0.14);
+      box-shadow: 0 0 10px rgba(0, 245, 212, 0.22);
+    }
+
+    .tour-step strong {
+      display: block;
+      font-size: 10px;
+      color: #fff;
+    }
+
+    .tour-step span {
+      color: var(--neon-pink);
+      font-weight: 800;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    #startBtn {
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple));
+      border: none;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 13px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(255, 0, 127, 0.5);
+    }
+
+    .npc-config-trigger {
+      background: rgba(0, 245, 212, 0.12);
+      border: 1px solid rgba(0, 245, 212, 0.45);
+      color: var(--neon-cyan);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .mini-btn.primary {
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple));
+      border: none;
+    }
+
+    /* Submenú de Configuración de NPCs */
+    #npcSubmenu {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      background: rgba(7, 7, 13, 0.97);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 16px 24px;
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+
+    #npcSubmenu * {
+      touch-action: pan-y;
+    }
+
+    #npcSubmenu.hidden {
+      display: none;
+    }
+
+    .submenu-header {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .submenu-title {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--neon-cyan);
+      text-transform: uppercase;
+    }
+
+    .submenu-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .npc-list {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .npc-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .npc-card.disabled {
+      opacity: 0.48;
+    }
+
+    .npc-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .npc-card-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .npc-dot-badge {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .npc-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .npc-params-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+    }
+
+    .param-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .param-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      opacity: 0.82;
+    }
+
+    .param-label span:last-child {
+      color: var(--neon-cyan);
+      font-weight: 800;
+    }
+
+    .controls-hint {
+      font-size: 10.5px;
+      opacity: 0.78;
+      line-height: 1.45;
+      max-width: 460px;
+    }
+  
+    /* Pop-up Tutorial: Swipe al Ritmo */
+    #swipeTutorialPopup {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(7, 7, 13, 0.78);
+      backdrop-filter: blur(5px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      transition: opacity 0.25s ease;
+    }
+
+    #swipeTutorialPopup.hidden {
+      display: none;
+    }
+
+    .tut-card {
+      width: 100%;
+      max-width: 330px;
+      background: linear-gradient(160deg, rgba(22, 16, 46, 0.96), rgba(10, 10, 22, 0.98));
+      border: 2px solid var(--neon-cyan);
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 0 32px rgba(0, 245, 212, 0.35);
+      animation: tutPopIn 0.25s ease-out;
+    }
+
+    @keyframes tutPopIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .tut-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--neon-amber);
+      background: rgba(254, 228, 64, 0.14);
+      border: 1px solid rgba(254, 228, 64, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .tut-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .tut-desc {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #d8d4ec;
+      margin-bottom: 16px;
+    }
+
+    .tut-stage {
+      position: relative;
+      width: 140px;
+      height: 110px;
+      margin: 0 auto 16px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .tut-beat-ring {
+      position: absolute;
+      left: 50%;
+      top: 26px;
+      width: 34px;
+      height: 34px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 2.5px solid var(--neon-pink);
+      box-shadow: 0 0 14px var(--neon-pink);
+      animation: tutBeatPulse 0.52s infinite ease-out;
+    }
+
+    @keyframes tutBeatPulse {
+      0% { transform: translate(-50%, -50%) scale(0.75); opacity: 1; }
+      70% { transform: translate(-50%, -50%) scale(1.35); opacity: 0.45; }
+      100% { transform: translate(-50%, -50%) scale(0.75); opacity: 1; }
+    }
+
+    .tut-swipe-trail {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      width: 6px;
+      height: 44px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: linear-gradient(to top, transparent, var(--neon-cyan));
+      opacity: 0.75;
+    }
+
+    .tut-hand {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      font-size: 28px;
+      transform: translateX(-50%);
+      animation: tutSwipeUp 1.04s infinite ease-in-out;
+      filter: drop-shadow(0 0 8px rgba(0, 245, 212, 0.8));
+    }
+
+    @keyframes tutSwipeUp {
+      0%, 15% { transform: translate(-50%, 0px) scale(1); opacity: 0.85; }
+      55% { transform: translate(-50%, -44px) scale(1.12); opacity: 1; }
+      85%, 100% { transform: translate(-50%, -44px) scale(0.95); opacity: 0; }
+    }
+
+    .tut-btn {
+      width: 100%;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+      border: none;
+      color: #07070d;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 12px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.45);
+    }
+
+  </style>
+</head>
+<body>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- HUD Superior -->
+  <div id="hud">
+    <div class="hud-group">
+      <span class="hud-label" id="levelHudLabel">NIVEL 1/5 • 120s</span>
+      <div id="vibeBarContainer">
+        <div id="vibeBarFill"></div>
+      </div>
+      <div class="hud-sub-row">
+        <span class="pill-badge" id="timerBadge">⏱ 02:00</span>
+        <span class="pill-badge vinyl" id="vinylHudBadge">💿 0</span>
+      </div>
+    </div>
+
+    <div class="hud-group" style="align-items: center;">
+      <span class="hud-label" id="stageLabel">WAREHOUSE</span>
+      <span class="hud-value" id="comboDisplay">x1</span>
+      <span class="pill-badge" id="songSectionBadge">INTRO</span>
+    </div>
+
+    <div class="hud-group" style="align-items: flex-end;">
+      <span class="hud-label">Front Row</span>
+      <span class="hud-value" id="distanceDisplay">100m</span>
+      <span class="pill-badge" id="audioModeBadge">SYNTH</span>
+    </div>
+  </div>
+
+  <!-- HUD Estilo NecroDancer: 2 Slots (Accesorio + Consumible) + Corazones -->
+  <div id="necroHudRow">
+    <div id="itemSlotsPanel">
+      <div id="slotAccessory" class="necro-slot slot-accessory" title="Accesorio (Pasivo)">
+        <span class="necro-slot-title">Accesorio</span>
+        <span id="slotAccessoryIcon" class="necro-slot-icon">·</span>
+        <span id="slotAccessorySub" class="necro-slot-sub">Vacío</span>
+      </div>
+      <div id="slotConsumable" class="necro-slot slot-consumable" title="Consumible (W+S / ▲+▼ / Tocar)">
+        <span class="necro-slot-title">Consumible</span>
+        <span id="slotConsumableIcon" class="necro-slot-icon">·</span>
+        <span id="slotConsumableSub" class="necro-slot-sub">W+S</span>
+      </div>
+    </div>
+    <div id="heartsPanel" aria-label="Vidas y Escudo"></div>
+  </div>
+
+  <div id="activeEffectBadge" class="hidden"></div>
+  <button id="useConsumableBtn" class="hidden" type="button">🧪 USAR CONSUMIBLE</button>
+
+  <!-- Barra lateral de avance 0 -> 100 pasos -->
+  <div id="progressTrack">
+    <div id="progressFill"></div>
+  </div>
+
+  <div id="feedbackToast">ON BEAT!</div>
+  <div id="levelBanner"><div class="lb-title"></div><div class="lb-sub"></div></div>
+
+  <!-- Pop-up Tutorial: Swipe siguiendo el ritmo -->
+  <div id="swipeTutorialPopup" class="hidden" role="dialog" aria-modal="true">
+    <div class="tut-card">
+      <div class="tut-badge">Cómo Jugar • Ritmo</div>
+      <div class="tut-title">HAZ SWIPE AL RITMO</div>
+      <p class="tut-desc">
+        Desliza el dedo (<strong>↑ ↓ ← →</strong>) o toca la pantalla justo cuando las barras inferiores choquen en el centro al pulso del <strong>BPM</strong>.
+      </p>
+      <div class="tut-stage">
+        <div class="tut-beat-ring"></div>
+        <div class="tut-swipe-trail"></div>
+        <div class="tut-hand">👆</div>
+      </div>
+      <button type="button" class="tut-btn" id="closeTutorialBtn">¡ENTENDIDO, A BAILAR!</button>
+    </div>
+  </div>
+
+  <!-- HUD de Ritmo: Barra de Beats Convergentes -->
+  <div id="beatBarContainer">
+    <canvas id="beatBarCanvas"></canvas>
+  </div>
+
+  <!-- HUB / Menú Principal / Tienda / Resumen -->
+  <div id="overlay">
+    <div class="title-badge">5-Level Club Tour • Hub &amp; Crowd Edition</div>
+    <h1>RAVE OF THE CIRCLE</h1>
+    <p class="subtitle">
+      Supera los <strong>5 niveles temáticos</strong> (120s cada uno) abriéndote paso hasta el <strong>Front Row</strong>. Recoge <strong>Vinilos (💿)</strong> en la pista para equipar <strong>Accesorios</strong> y <strong>Consumibles</strong> en el Hub.
+    </p>
+
+    <!-- Cartera y Equipamiento Actual del Hub -->
+    <div class="hub-wallet-bar">
+      <div>
+        <span class="wallet-amount" id="hubWalletDisplay">💿 0 Vinilos</span>
+        <button type="button" class="mini-btn" id="btnDevVinyls" style="margin-left:6px">+50 💿</button>
+      </div>
+      <div class="equipped-preview">
+        <span class="eq-chip" id="hubEqAcc">🕶️ Sin Accesorio</span>
+        <span class="eq-chip" id="hubEqCon">🧪 Sin Consumible</span>
+      </div>
+    </div>
+
+    <!-- Estadísticas post-partida -->
+    <div id="statsCard">
+      <div class="stat-box">
+        <span class="stat-num" id="statPrecision">0%</span>
+        <span class="stat-lbl">Precisión al Beat</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="statMaxCombo">x1</span>
+        <span class="stat-lbl">Máximo Combo</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="statVinylsRun">0</span>
+        <span class="stat-lbl">Vinilos Ganados</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="statTrainsDodged">0</span>
+        <span class="stat-lbl">Trenes Esquivados</span>
+      </div>
+    </div>
+
+    <!-- Tienda de Accesorios -->
+    <div class="hub-section">
+      <div class="hub-section-title">
+        <span>🕶️ Accesorios (Pasivos — Slot 1)</span>
+        <span style="font-size:9.5px;opacity:0.75">Toca para comprar / equipar</span>
+      </div>
+      <div class="shop-grid" id="accessoryShopGrid"></div>
+    </div>
+
+    <!-- Tienda de Consumibles -->
+    <div class="hub-section">
+      <div class="hub-section-title">
+        <span>🧪 Consumibles (Activos — Slot 2)</span>
+        <span style="font-size:9.5px;opacity:0.75">Activar: W+S / ▲+▼ / Tocar</span>
+      </div>
+      <div class="shop-grid" id="consumableShopGrid"></div>
+    </div>
+
+    <!-- Progresión de los 5 Niveles Temáticos -->
+    <div class="tour-preview" id="tourPreview"></div>
+
+    <div class="action-row">
+      <button type="button" class="npc-config-trigger" id="openNpcSubmenuBtn">⚙️ Configurar NPCs &amp; Subwoofers</button>
+      <button id="startBtn" type="button">ENTRAR AL TOUR (NIVEL 1)</button>
+    </div>
+
+    <div class="controls-hint">
+      <strong>Swipe / Flechas:</strong> Moverse &nbsp;|&nbsp;
+      <strong>Tap / Espacio:</strong> Bailar en el sitio y subir combo &nbsp;|&nbsp;
+      <strong>W+S / ▲+▼ / Botón:</strong> Usar Consumible
+    </div>
+  </div>
+
+  <!-- Submenú de Configuración de NPCs -->
+  <div id="npcSubmenu" class="hidden">
+    <div class="submenu-header">
+      <span class="submenu-title">Parámetros de Pista &amp; NPCs</span>
+      <div class="submenu-actions">
+        <button type="button" class="mini-btn" id="resetNpcDefaultsBtn">Restaurar</button>
+        <button type="button" class="mini-btn primary" id="closeNpcSubmenuBtn">Listo</button>
+      </div>
+    </div>
+    <div class="npc-list" id="npcConfigList"></div>
+  </div>
+
+  <script src="manifest.js"></script>
+  <script>
+    (() => {
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const beatCanvas = document.getElementById('beatBarCanvas');
+      const bCtx = beatCanvas.getContext('2d');
+
+      // Elementos UI
+      const overlay = document.getElementById('overlay');
+      const startBtn = document.getElementById('startBtn');
+      const openNpcSubmenuBtn = document.getElementById('openNpcSubmenuBtn');
+      const closeNpcSubmenuBtn = document.getElementById('closeNpcSubmenuBtn');
+      const resetNpcDefaultsBtn = document.getElementById('resetNpcDefaultsBtn');
+      const npcSubmenu = document.getElementById('npcSubmenu');
+      const npcConfigList = document.getElementById('npcConfigList');
+      const vibeBarFill = document.getElementById('vibeBarFill');
+      const comboDisplay = document.getElementById('comboDisplay');
+      const distanceDisplay = document.getElementById('distanceDisplay');
+      const stageLabel = document.getElementById('stageLabel');
+      const levelHudLabel = document.getElementById('levelHudLabel');
+      const timerBadge = document.getElementById('timerBadge');
+      const vinylHudBadge = document.getElementById('vinylHudBadge');
+      const songSectionBadge = document.getElementById('songSectionBadge');
+      const audioModeBadge = document.getElementById('audioModeBadge');
+      const feedbackToast = document.getElementById('feedbackToast');
+      const progressFill = document.getElementById('progressFill');
+      const levelBanner = document.getElementById('levelBanner');
+      const statsCard = document.getElementById('statsCard');
+      const statPrecision = document.getElementById('statPrecision');
+      const statMaxCombo = document.getElementById('statMaxCombo');
+      const statVinylsRun = document.getElementById('statVinylsRun');
+      const statTrainsDodged = document.getElementById('statTrainsDodged');
+
+      // Slots & Corazones UI
+      const heartsPanel = document.getElementById('heartsPanel');
+      const slotAccessoryEl = document.getElementById('slotAccessory');
+      const slotAccessoryIcon = document.getElementById('slotAccessoryIcon');
+      const slotAccessorySub = document.getElementById('slotAccessorySub');
+      const slotConsumableEl = document.getElementById('slotConsumable');
+      const slotConsumableIcon = document.getElementById('slotConsumableIcon');
+      const slotConsumableSub = document.getElementById('slotConsumableSub');
+      const useConsumableBtn = document.getElementById('useConsumableBtn');
+      const activeEffectBadge = document.getElementById('activeEffectBadge');
+
+      // Hub UI
+      const hubWalletDisplay = document.getElementById('hubWalletDisplay');
+      const btnDevVinyls = document.getElementById('btnDevVinyls');
+      const hubEqAcc = document.getElementById('hubEqAcc');
+      const hubEqCon = document.getElementById('hubEqCon');
+      const accessoryShopGrid = document.getElementById('accessoryShopGrid');
+      const consumableShopGrid = document.getElementById('consumableShopGrid');
+      const tourPreview = document.getElementById('tourPreview');
+
+      // =========================================================================
+      // CATÁLOGO DE ACCESORIOS Y CONSUMIBLES (Existentes en el prototipo antiguo)
+      // =========================================================================
+      const ACCESSORIES = [
+        { id: 'shades_1', name: 'Shades', emoji: '🕶️', price: 20, shield: 2, color: '#38bdf8', desc: 'Escudo pasivo: absorbe 2 golpes.' },
+        { id: 'shades_2', name: 'Shades Dorados', emoji: '🕶️', price: 45, shield: 3, color: '#facc15', desc: 'Escudo pasivo: absorbe 3 golpes.' },
+        { id: 'shades_3', name: 'Shades Neón', emoji: '🕶️', price: 80, shield: 4, color: '#e879f9', desc: 'Escudo pasivo: absorbe 4 golpes.' }
+      ];
+
+      const CONSUMABLE_CATALOG = {
+        water: {
+          id: 'water', name: 'Agua', emoji: '💧', price: 15, color: '#22d3ee', durationSec: 0,
+          desc: '+1 ❤️, +40 Vibe y +4 Vinilos.',
+          useMsg: '💧 ¡AGUA! +1 VIDA, +40 VIBE Y +4 💿'
+        },
+        herb: {
+          id: 'herb', name: 'Hierba', emoji: '🌿', price: 25, color: '#4ade80', durationSec: 15,
+          desc: 'Medio tiempo: ventana amplia y calma (15s).',
+          useMsg: '🌿 ¡HIERBA! MEDIO TIEMPO SUAVE (15s)'
+        },
+        candy: {
+          id: 'candy', name: 'Caramelo', emoji: '🍬', price: 30, color: '#f472b6', durationSec: 30,
+          desc: 'Doble tempo: puedes moverte en off-beat (30s).',
+          useMsg: '🍬 ¡CARAMELO! MUEVE EN OFF-BEAT (30s)'
+        },
+        energy_shot: {
+          id: 'energy_shot', name: 'Shot Energético', emoji: '⚡', price: 30, color: '#38bdf8', durationSec: 20,
+          desc: 'Inmune a pisos pegajosos, resbalones y subwoofers (20s).',
+          useMsg: '⚡ ¡SHOT ENERGÉTICO! INMUNE A SUELO Y BASS (20s)'
+        },
+        cigarettes: {
+          id: 'cigarettes', name: 'Cigarro', emoji: '🚬', price: 30, color: '#fb923c', durationSec: 20,
+          desc: 'Doble salto: avanza 2 casillas por paso (20s).',
+          useMsg: '🚬 ¡CIGARRO! DOBLE SALTO x2 (20s)'
+        },
+        vape: {
+          id: 'vape', name: 'Vaporizador', emoji: '💨', price: 35, color: '#a78bfa', durationSec: 15,
+          desc: 'Doble salto: avanza 2 casillas por paso (15s).',
+          useMsg: '💨 ¡VAPORIZADOR! DOBLE SALTO x2 (15s)'
+        },
+        tequila: {
+          id: 'tequila', name: 'Shot de Tequila', emoji: '🥃', price: 35, color: '#facc15', durationSec: 30,
+          desc: 'Euforia: shake x3 y +1 💿 extra al recoger vinilos (30s).',
+          useMsg: '🥃 ¡TEQUILA! EUFORIA Y +1 💿 EXTRA (30s)'
+        }
+      };
+
+      const CONSUMABLE_KEYS = Object.keys(CONSUMABLE_CATALOG);
+
+      // Estado persistente del Hub (Vinilos + Desbloqueos + Equipamiento)
+      const HUB_SAVE_KEY = 'rotc_v12_hub_save';
+      const hubState = {
+        vinyls: 30, // Vinilos iniciales para probar tienda desde el inicio
+        unlockedAcc: {},
+        equippedAccId: null,
+        equippedConId: null,
+        startLevelIdx: 0
+      };
+
+      function saveHub() {
+        try {
+          localStorage.setItem(HUB_SAVE_KEY, JSON.stringify({
+            vinyls: hubState.vinyls,
+            unlockedAcc: hubState.unlockedAcc,
+            equippedAccId: hubState.equippedAccId,
+            equippedConId: hubState.equippedConId
+          }));
+        } catch (e) {}
+      }
+
+      function loadHub() {
+        try {
+          const raw = localStorage.getItem(HUB_SAVE_KEY);
+          if (raw) {
+            const d = JSON.parse(raw);
+            if (typeof d.vinyls === 'number') hubState.vinyls = Math.max(0, d.vinyls);
+            if (d.unlockedAcc && typeof d.unlockedAcc === 'object') hubState.unlockedAcc = d.unlockedAcc;
+            hubState.equippedAccId = d.equippedAccId || null;
+            hubState.equippedConId = d.equippedConId || null;
+          }
+        } catch (e) {}
+      }
+      loadHub();
+
+      // =========================================================================
+      // 5 NIVELES TEMÁTICOS ADAPTADOS DE LOS TEMAS ACTUALES (120s CADA UNO)
+      // =========================================================================
+      const LEVEL_SECONDS = 120;
+      const LEVEL_THEMES = [
+        {
+          id: 'warehouse',
+          name: 'WAREHOUSE',
+          fullName: '1. Underground Warehouse',
+          bpm: 118,
+          halfTime: false,
+          primary: '#00f5d4',
+          secondary: '#ff007f',
+          accent: '#9b5de5',
+          bg: '#06060c',
+          floorA: [0, 190, 210],
+          floorB: [40, 110, 230],
+          music: {
+            bass: [33,0,0,33, 0,0,36,0, 33,0,0,33, 0,38,0,36],
+            bassWave: 'sawtooth', cut: 340, cutAccent: 140, q: 5, decay: 0.14, gain: 0.22,
+            lead: [69,0,0,0, 0,0,72,0, 0,0,76,0, 0,0,72,0],
+            leadWave: 'triangle', leadVol: 0.08, leadDur: 0.2, leadCut: 2200,
+            hats: [0,0,.09,0, 0,0,.09,0, 0,0,.09,0, 0,0,.09,0], clap: [4, 12]
+          }
+        },
+        {
+          id: 'ultraviolet',
+          name: 'CLUB UV',
+          fullName: '2. Club Ultravioleta',
+          bpm: 126,
+          halfTime: false,
+          primary: '#c084fc',
+          secondary: '#00e5ff',
+          accent: '#ff2a85',
+          bg: '#090514',
+          floorA: [150, 70, 230],
+          floorB: [110, 50, 200],
+          music: {
+            bass: [38,38,0,50, 38,0,41,38, 0,38,50,0, 43,38,0,41],
+            bassWave: 'sawtooth', cut: 580, cutAccent: 500, q: 9, decay: 0.11, gain: 0.22,
+            lead: [62,0,65,0, 69,0,65,0, 62,0,65,0, 72,0,69,0],
+            leadWave: 'square', leadVol: 0.05, leadDur: 0.1, leadCut: 2600,
+            hats: [0,0,.09,0, 0,0,.09,0, 0,0,.09,0, 0,0,.09,0], clap: [4, 12]
+          }
+        },
+        {
+          id: 'furnace',
+          name: 'HORNO IND.',
+          fullName: '3. Horno Industrial',
+          bpm: 134,
+          halfTime: false,
+          primary: '#fb923c',
+          secondary: '#facc15',
+          accent: '#3b82f6',
+          bg: '#0d0704',
+          floorA: [230, 120, 30],
+          floorB: [185, 80, 20],
+          music: {
+            bass: [28,0,28,28, 0,28,28,0, 28,28,0,28, 28,0,31,28],
+            bassWave: 'sawtooth', cut: 420, cutAccent: 240, q: 8, decay: 0.11, gain: 0.24,
+            lead: [0,0,64,0, 0,0,0,64, 0,0,64,0, 0,0,67,0],
+            leadWave: 'sawtooth', leadVol: 0.065, leadDur: 0.11, leadCut: 1900,
+            hats: [.05,.05,.11,.05, .05,.05,.11,.05, .05,.05,.11,.05, .05,.05,.11,.05], clap: [4, 12, 15]
+          }
+        },
+        {
+          id: 'desert',
+          name: 'PSY DESERT',
+          fullName: '4. Desert Psytrance',
+          bpm: 142,
+          halfTime: false,
+          primary: '#fee440',
+          secondary: '#9b5de5',
+          accent: '#00f5d4',
+          bg: '#0b0514',
+          floorA: [235, 195, 45],
+          floorB: [140, 65, 215],
+          music: {
+            bass: [35,35,47,35, 35,47,35,35, 38,38,50,38, 40,40,52,40],
+            bassWave: 'sawtooth', cut: 660, cutAccent: 320, q: 7, decay: 0.1, gain: 0.24,
+            lead: [71,74,78,83, 78,74,78,83, 69,73,76,81, 76,73,76,81],
+            leadWave: 'sawtooth', leadVol: 0.055, leadDur: 0.1, leadCut: 3200,
+            hats: [.05,.05,.1,.05, .05,.05,.1,.05, .05,.05,.1,.05, .05,.12,.12,.12], clap: [4, 12]
+          }
+        },
+        {
+          id: 'bunker',
+          name: 'D&B BUNKER',
+          fullName: '5. Drum & Bass Bunker',
+          bpm: 164,
+          halfTime: true,
+          primary: '#ff2a55',
+          secondary: '#00f5d4',
+          accent: '#ffd60a',
+          bg: '#0a0406',
+          floorA: [230, 35, 80],
+          floorB: [130, 30, 155],
+          music: {
+            bass: [29,0,29,29, 0,29,41,0, 29,29,0,29, 32,0,41,29],
+            bassWave: 'sawtooth', cut: 740, cutAccent: 420, q: 9, decay: 0.11, gain: 0.25,
+            lead: [65,0,68,0, 72,0,68,0, 65,0,68,0, 75,0,72,0],
+            leadWave: 'sawtooth', leadVol: 0.06, leadDur: 0.1, leadCut: 3400,
+            hats: [.05,.05,.11,.05, .05,.05,.11,.05, .05,.05,.11,.05, .05,.05,.11,.05], clap: [4, 12]
+          }
+        }
+      ];
+
+      let currentLevelIdx = 0;
+      let stage = LEVEL_THEMES[0];
+
+      // =========================================================================
+      // CONFIGURACIÓN EDITABLE DE NPCs + SUBWOOFERS
+      // =========================================================================
+      const DEFAULT_NPC_CONFIG = {
+        subwoofers: {
+          label: 'Subwoofers (Onda & Empuje)',
+          color: '#9b5de5',
+          enabled: true,
+          params: {
+            everyRows: { label: 'Cada N filas', min: 6, max: 22, step: 1, value: 11 }
+          }
+        },
+        festivalDancers: {
+          label: 'Ravers Bailando',
+          color: '#00f5d4',
+          enabled: true,
+          params: {
+            density: { label: 'Densidad (%)', min: 10, max: 85, step: 5, value: 45 },
+            bounce:  { label: 'Rebote', min: 0, max: 20, step: 2, value: 8 }
+          }
+        },
+        quietNpcs: {
+          label: 'Quietos (Celular)',
+          color: '#8d99ae',
+          enabled: true,
+          params: {
+            density: { label: 'Densidad (%)', min: 5, max: 55, step: 5, value: 24 }
+          }
+        },
+        friendTrains: {
+          label: 'Trenes de Amigos',
+          color: '#ff007f',
+          enabled: true,
+          params: {
+            everyRows: { label: 'Cada N filas', min: 5, max: 16, step: 1, value: 8 },
+            length:    { label: 'Largo (NPCs)', min: 2, max: 5, step: 1, value: 3 },
+            beatStep:  { label: 'Vel. (cada N beats)', min: 1, max: 4, step: 1, value: 2 }
+          }
+        },
+        guards: {
+          label: 'Guardias Patrullando',
+          color: '#ff2a55',
+          enabled: true,
+          params: {
+            everyRows: { label: 'Cada N filas', min: 6, max: 20, step: 1, value: 11 },
+            beatStep:  { label: 'Vel. (cada N beats)', min: 1, max: 4, step: 1, value: 2 }
+          }
+        },
+        danceCouples: {
+          label: 'Parejas en Giro',
+          color: '#9b5de5',
+          enabled: true,
+          params: {
+            everyRows: { label: 'Cada N filas', min: 5, max: 15, step: 1, value: 7 },
+            beatStep:  { label: 'Giro (cada N beats)', min: 1, max: 4, step: 1, value: 2 }
+          }
+        },
+        moshPits: {
+          label: 'Moshpits',
+          color: '#ff6b00',
+          enabled: true,
+          params: {
+            everyRows: { label: 'Cada N filas', min: 7, max: 24, step: 1, value: 13 },
+            beatStep:  { label: 'Pulso (cada N beats)', min: 1, max: 4, step: 1, value: 2 }
+          }
+        },
+        syncSquads: {
+          label: 'Escuadrón x5 (Desactivado - Optimizando)',
+          color: '#fee440',
+          enabled: false,
+          params: {
+            everyRows: { label: 'Cada N filas', min: 8, max: 24, step: 1, value: 14 }
+          }
+        },
+        fanDancers: {
+          label: 'Del Abanico',
+          color: '#00bbf9',
+          enabled: true,
+          params: {
+            everyRows: { label: 'Cada N filas', min: 5, max: 16, step: 1, value: 6 },
+            beatStep:  { label: 'Ritmo (cada N beats)', min: 1, max: 4, step: 1, value: 2 }
+          }
+        },
+        cameraNpcs: {
+          label: 'De la Cámara',
+          color: '#4cc9f0',
+          enabled: true,
+          params: {
+            everyRows: { label: 'Cada N filas', min: 6, max: 20, step: 1, value: 10 }
+          }
+        },
+        totemHolders: {
+          label: 'Totem Holder',
+          color: '#ffbe0b',
+          enabled: true,
+          params: {
+            everyRows: { label: 'Cada N filas', min: 8, max: 28, step: 1, value: 16 }
+          }
+        },
+        poiSpinners: {
+          label: 'Glowstick / LED Poi',
+          color: '#b5179e',
+          enabled: true,
+          params: {
+            everyRows: { label: 'Cada N filas', min: 5, max: 18, step: 1, value: 9 },
+            beatStep:  { label: 'Órbita (cada N beats)', min: 1, max: 4, step: 1, value: 2 }
+          }
+        },
+        spaceSnatchers: {
+          label: 'Caza-Espacio',
+          color: '#f72585',
+          enabled: true,
+          params: {
+            everyRows: { label: 'Cada N filas', min: 5, max: 16, step: 1, value: 7 },
+            beatStep:  { label: 'Paso (cada N beats)', min: 1, max: 4, step: 1, value: 2 }
+          }
+        },
+        drinkNpcs: {
+          label: 'Del Vaso',
+          color: '#38bdf8',
+          enabled: true,
+          params: {
+            everyRows: { label: 'Cada N filas', min: 5, max: 16, step: 1, value: 8 }
+          }
+        },
+        backToBackDuos: {
+          label: 'Dúo Back-to-Back',
+          color: '#7209b7',
+          enabled: true,
+          params: {
+            everyRows: { label: 'Cada N filas', min: 6, max: 20, step: 1, value: 12 },
+            beatStep:  { label: 'Cambio (cada N beats)', min: 1, max: 4, step: 1, value: 2 }
+          }
+        },
+        bucketCrews: {
+          label: 'Crew Bucket Hat',
+          color: '#ffbe0b',
+          enabled: true,
+          params: {
+            everyRows: { label: 'Cada N filas', min: 8, max: 24, step: 1, value: 15 }
+          }
+        },
+        mirrorNpcs: {
+          label: 'Espejo (Inverso)',
+          color: '#e0aaff',
+          enabled: true,
+          params: {
+            everyRows: { label: 'Cada N filas', min: 6, max: 22, step: 1, value: 11 }
+          }
+        }
+      };
+
+      function cloneDefaultNpcConfig() {
+        return JSON.parse(JSON.stringify(DEFAULT_NPC_CONFIG));
+      }
+
+      let npcConfig = cloneDefaultNpcConfig();
+
+      // =========================================================================
+      // MOTOR DE AUDIO: ESTRUCTURA DE CANCIÓN + CARGA DE CARPETA assets/music/
+      // =========================================================================
+      const MUSIC_FOLDER = 'assets/music/';
+      const MUSIC_INSTRUMENTS = ['kick', 'hat', 'clap', 'bass', 'lead'];
+      const MUSIC_VOLUME = { kick: 0.9, hat: 0.65, clap: 0.72, bass: 0.72, lead: 0.55 };
+      const SONG_FRACS = [['intro', 0.14], ['build', 0.07], ['drop', 0.25], ['break', 0.12], ['build', 0.07], ['drop2', 0.35]];
+
+      const audio = {
+        ctx: null,
+        step16: 0,
+        nextNoteTime: 0,
+        timerId: null,
+        bar: -1,
+        song: null,
+        songBpm: 0,
+        samples: {}, // undefined = cargando, null = no disponible, AudioBuffer = listo
+        samplesLoading: false,
+        loadedCount: 0,
+
+        init() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          this.loadSamples();
+        },
+
+        loadSamples() {
+          if (!this.ctx || this.samplesLoading) return;
+          this.samplesLoading = true;
+          for (let lv = 1; lv <= LEVEL_THEMES.length; lv++) {
+            for (const inst of MUSIC_INSTRUMENTS) {
+              const name = inst + '_' + lv;
+              fetch(MUSIC_FOLDER + name + '.wav')
+                .then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+                .then(data => new Promise((res, rej) => this.ctx.decodeAudioData(data, res, rej)))
+                .then(buf => {
+                  this.samples[name] = buf;
+                  this.loadedCount++;
+                  updateAudioBadge();
+                })
+                .catch(() => {
+                  this.samples[name] = null;
+                  updateAudioBadge();
+                });
+            }
+          }
+        },
+
+        buildSongStructure(bpm) {
+          const totalBars = Math.max(16, Math.round(LEVEL_SECONDS * bpm / 240));
+          let from = 0;
+          return SONG_FRACS.map(([n, f], i) => {
+            const len = i === SONG_FRACS.length - 1
+              ? Math.max(4, totalBars - from)
+              : Math.max(4, Math.round((totalBars * f) / 4) * 4);
+            const sec = { n, from, to: from + len };
+            from += len;
+            return sec;
+          });
+        },
+
+        start(bpm) {
+          this.init();
+          this.stop();
+          this.step16 = 0;
+          this.bar = -1;
+          this.song = this.buildSongStructure(bpm);
+          this.songBpm = bpm;
+          const now = this.ctx ? this.ctx.currentTime : performance.now() / 1000;
+          this.nextNoteTime = now + 0.05;
+          lastBeatTime = performance.now();
+          this.timerId = setInterval(() => this.scheduler(), 20);
+        },
+
+        stop() {
+          if (this.timerId) {
+            clearInterval(this.timerId);
+            this.timerId = null;
+          }
+        },
+
+        scheduler() {
+          if (!isPlaying || !this.ctx) return;
+          const effectiveBpm = stage.halfTime ? stage.bpm / 2 : stage.bpm;
+          const sixteenthSec = (60 / effectiveBpm) / 4;
+          while (this.nextNoteTime < this.ctx.currentTime + 0.1) {
+            this.triggerStep(this.step16, this.nextNoteTime, effectiveBpm);
+            this.nextNoteTime += sixteenthSec;
+            this.step16 = (this.step16 + 1) % 16;
+          }
+        },
+
+        playSample(inst, time, vel = 1) {
+          const lv = currentLevelIdx + 1;
+          const buf = this.samples[inst + '_' + lv];
+          if (!buf) return false;
+          const src = this.ctx.createBufferSource();
+          src.buffer = buf;
+          const g = this.ctx.createGain();
+          g.gain.value = (MUSIC_VOLUME[inst] || 1) * vel;
+          src.connect(g);
+          g.connect(this.ctx.destination);
+          src.start(time);
+          return true;
+        },
+
+        triggerStep(step, time, effectiveBpm) {
+          if (!this.song || this.songBpm !== effectiveBpm) {
+            this.song = this.buildSongStructure(effectiveBpm);
+            this.songBpm = effectiveBpm;
+          }
+          if (step === 0) {
+            this.bar = (this.bar == null ? -1 : this.bar) + 1;
+          }
+
+          if (step % 4 === 0) {
+            if (!this.playSample('kick', time)) this.playKick(time);
+            const delayMs = Math.max(0, (time - this.ctx.currentTime) * 1000);
+            setTimeout(() => {
+              if (isPlaying) {
+                lastBeatTime = performance.now();
+                onBeat();
+              }
+            }, delayMs);
+          }
+
+          const bar = Math.max(0, this.bar || 0);
+          const sec = this.song.find(s => bar >= s.from && bar < s.to) || this.song[this.song.length - 1];
+          currentSongSection = sec.n;
+
+          const len = Math.max(1, sec.to - sec.from);
+          const p = Math.min(1, (bar - sec.from + step / 16) / len);
+          const barsLeft = sec.to - bar;
+          const barSec = (60 / effectiveBpm) * 4;
+          const off = step % 4 === 2;
+          const m = stage.music;
+          const S = sec.n;
+
+          let hat = 0, clap = false, bass = false, lead = false, cutMul = 1, mm = m, cv = 0.7;
+
+          if (S === 'intro') {
+            hat = off ? 0.08 : 0;
+            clap = p >= 0.5 && (step === 4 || step === 12);
+          } else if (S === 'build') {
+            hat = step % 2 === 0 ? 0.05 + 0.06 * p : 0.03 + 0.05 * p;
+            clap = step === 4 || step === 12;
+            bass = true;
+            cutMul = 0.3 + 0.85 * p;
+            cv = 0.5 + 0.5 * p;
+            if (barsLeft <= 2) {
+              const ev = barsLeft === 2 ? 2 : 1;
+              if (step % ev === 0) clap = true;
+            }
+          } else if (S === 'break') {
+            lead = true;
+            mm = Object.assign({}, m, { leadDur: m.leadDur * 2.2, leadVol: m.leadVol * 1.25 });
+          } else {
+            const hv = m.hats[step];
+            hat = hv > 0 ? hv : (off ? 0.09 : 0.03);
+            clap = m.clap.includes(step);
+            bass = true;
+            lead = true;
+          }
+
+          // Capas progresivas según multiplicador de combo:
+          // x2 -> Hats | x3 -> Clap | x5 -> Bajo | x8 -> Lead completo
+          const cmb = player.combo || 1;
+          if (cmb < 2) hat = 0;
+          if (cmb < 3) clap = false;
+          if (cmb < 5) bass = false;
+          if (cmb < 8) lead = false;
+
+          if (step === 0 && bar === sec.from && cmb >= 3) {
+            if (S === 'build') this.playRiser(time, Math.min(4, len * barSec));
+            if (S === 'drop' || S === 'drop2') this.playCrash(time);
+          }
+
+          if (hat > 0 && !this.playSample('hat', time, Math.min(1, hat / 0.09))) {
+            this.playHat(time, hat);
+          }
+          if (clap && !this.playSample('clap', time, S === 'build' ? cv : 1)) {
+            this.playClap(time);
+          }
+          const b = m.bass[step % m.bass.length];
+          if (bass && b && !this.playSample('bass', time)) {
+            this.playThemedBass(Object.assign({}, m, {
+              cut: m.cut * cutMul,
+              cutAccent: (m.cutAccent || 0) * cutMul
+            }), time, 440 * Math.pow(2, (b - 69) / 12), step);
+          }
+          let l = m.lead[step % m.lead.length];
+          if (lead && l) {
+            if (S === 'drop2' && bar % 2 === 1) l += 12;
+            if (!this.playSample('lead', time)) {
+              this.playLead(mm, time, 440 * Math.pow(2, (l - 69) / 12));
+            }
+          }
+        },
+
+        playKick(time) {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(148, time);
+          osc.frequency.exponentialRampToValueAtTime(36, time + 0.14);
+          gain.gain.setValueAtTime(0.85, time);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.26);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(time);
+          osc.stop(time + 0.27);
+        },
+
+        playHat(time, vol) {
+          const bufferSize = Math.floor(this.ctx.sampleRate * 0.055);
+          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'highpass';
+          filter.frequency.value = 7500;
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(vol, time);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.05);
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+          noise.start(time);
+        },
+
+        playClap(time) {
+          const bufferSize = Math.floor(this.ctx.sampleRate * 0.11);
+          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1400;
+          filter.Q.value = 1.2;
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.26, time);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.1);
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+          noise.start(time);
+        },
+
+        playThemedBass(m, time, freq, step) {
+          const osc = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
+          const gain = this.ctx.createGain();
+          osc.type = m.bassWave;
+          osc.frequency.setValueAtTime(freq, time);
+          const cutoff = m.cut + (step % 4 === 0 ? (m.cutAccent || 0) : 0);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(Math.max(120, cutoff), time);
+          filter.Q.value = m.q;
+          gain.gain.setValueAtTime(m.gain, time);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + m.decay);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(time);
+          osc.stop(time + m.decay + 0.01);
+        },
+
+        playLead(m, time, freq) {
+          const filter = this.ctx.createBiquadFilter();
+          const gain = this.ctx.createGain();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(m.leadCut, time);
+          gain.gain.setValueAtTime(m.leadVol, time);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + m.leadDur);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+          const detunes = m.leadWave === 'triangle' ? [0] : [-7, 7];
+          for (const d of detunes) {
+            const osc = this.ctx.createOscillator();
+            osc.type = m.leadWave;
+            osc.frequency.setValueAtTime(freq, time);
+            osc.detune.setValueAtTime(d, time);
+            osc.connect(filter);
+            osc.start(time);
+            osc.stop(time + m.leadDur + 0.01);
+          }
+        },
+
+        playRiser(time, dur) {
+          const n = Math.floor(this.ctx.sampleRate * dur);
+          const b = this.ctx.createBuffer(1, n, this.ctx.sampleRate);
+          const d = b.getChannelData(0);
+          for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+          const src = this.ctx.createBufferSource();
+          src.buffer = b;
+          const f = this.ctx.createBiquadFilter();
+          f.type = 'bandpass';
+          f.Q.value = 2;
+          f.frequency.setValueAtTime(300, time);
+          f.frequency.exponentialRampToValueAtTime(6500, time + dur);
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.001, time);
+          g.gain.exponentialRampToValueAtTime(0.18, time + dur);
+          g.gain.linearRampToValueAtTime(0, time + dur + 0.04);
+          src.connect(f);
+          f.connect(g);
+          g.connect(this.ctx.destination);
+          src.start(time);
+        },
+
+        playCrash(time) {
+          const n = Math.floor(this.ctx.sampleRate * 0.9);
+          const b = this.ctx.createBuffer(1, n, this.ctx.sampleRate);
+          const d = b.getChannelData(0);
+          for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+          const src = this.ctx.createBufferSource();
+          src.buffer = b;
+          const f = this.ctx.createBiquadFilter();
+          f.type = 'highpass';
+          f.frequency.value = 5000;
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.26, time);
+          g.gain.exponentialRampToValueAtTime(0.001, time + 0.9);
+          src.connect(f);
+          f.connect(g);
+          g.connect(this.ctx.destination);
+          src.start(time);
+        },
+
+        playSfx(good = true, pitchMult = 1) {
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = good ? 'triangle' : 'sawtooth';
+          osc.frequency.setValueAtTime((good ? 440 : 125) * pitchMult, now);
+          osc.frequency.exponentialRampToValueAtTime((good ? 660 : 65) * pitchMult, now + 0.08);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        }
+      };
+
+      function updateAudioBadge() {
+        const lv = currentLevelIdx + 1;
+        const hasWav = MUSIC_INSTRUMENTS.some(inst => audio.samples[inst + '_' + lv] instanceof AudioBuffer);
+        audioModeBadge.textContent = hasWav ? 'WAV + SYNTH' : 'SYNTH';
+      }
+
+      // =========================================================================
+      // DIMENSIONES DE LA PISTA (7 Columnas x 100 Pasos al Front Row)
+      // =========================================================================
+      const COLS = 7;
+      const TOTAL_ROWS = 106;
+      const VISIBLE_ROWS = 14;
+      let cellW = 0;
+      let cellH = 0;
+
+      function resizeCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cellW = window.innerWidth / COLS;
+        cellH = window.innerHeight / VISIBLE_ROWS;
+
+        const bRect = beatCanvas.parentElement.getBoundingClientRect();
+        beatCanvas.width = Math.max(200, bRect.width) * dpr;
+        beatCanvas.height = Math.max(36, bRect.height) * dpr;
+        bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // Estado de partida
+      let isPlaying = false;
+      let levelTransitioning = false;
+      let levelTimeLeft = LEVEL_SECONDS;
+      let lastFrameTime = performance.now();
+      let beatIntervalMs = 60000 / stage.bpm;
+      let lastBeatTime = 0;
+      let beatCount = 0;
+      let currentSongSection = 'intro';
+      let pulseScale = 0;
+      let screenShake = 0;
+      let tileLightAnim = 0; // 0 = luces estáticas, 1 = cambio de luces reactivo al combo
+      let beatAccuracyFlash = 0;
+      let beatAccuracyColor = '#00f5d4';
+      let actedThisBeat = false;
+      let cameraRow = TOTAL_ROWS - 11;
+
+      let stats = {
+        onBeatInputs: 0,
+        totalInputs: 0,
+        vinylsEarned: 0,
+        trainsDodged: 0
+      };
+
+      // Jugador + Inventario de 2 Slots (Accesorio y Consumible)
+      const player = {
+        col: 3,
+        row: 102,
+        visualX: 3,
+        visualY: 102,
+        vibe: 100,
+        lives: 3,
+        combo: 1,
+        maxCombo: 1,
+        danceAnim: 0,
+        dancePose: 0,
+        stickyLock: 0,
+        trail: [],
+        accessory: null,   // { id, name, emoji, shield, maxShield, color }
+        consumable: null,  // { id, name, emoji, color, durationSec, ... }
+        activeEffect: null // { id, name, emoji, color, endsAt }
+      };
+
+      // =========================================================================
+      // SPRITES: lectura de manifest.js (SPRITE_MANIFEST) + carga de imágenes + helpers
+      // Si manifest.js o los PNG no existen, el juego sigue con el dibujo original.
+      // =========================================================================
+      const SPRITES = (() => {
+        const M = window.SPRITE_MANIFEST || null;
+        const cache = new Map(); // src -> { img, state: 'loading' | 'ok' | 'fail' }
+        function load(src) {
+          let e = cache.get(src);
+          if (e) return e;
+          e = { img: new Image(), state: 'loading' };
+          e.img.onload = () => { e.state = 'ok'; };
+          e.img.onerror = () => { e.state = 'fail'; };
+          e.img.src = src;
+          cache.set(src, e);
+          return e;
+        }
+
+        // ---- NPCs de baile (4 direcciones x 4 pasos x 3 modelos) ----
+        const npc = (M && M.npcs) ? M.npcs : null;
+        const DIRS = { down: 0, right: 1, up: 2, left: 3 };
+        if (npc) load(npc.atlas); // precarga del atlas maestro
+
+        function npcSheet(type) {
+          if (!npc || !npc.types[type]) return null;
+          const a = load(npc.atlas);
+          if (a.state === 'ok') return { img: a.img, ox: npc.types[type].offset[0], oy: npc.types[type].offset[1] };
+          if (a.state === 'loading') return null;
+          // Sin atlas maestro: usar la hoja individual de ese tipo de NPC
+          const sh = load(npc.types[type].sheet);
+          if (sh.state === 'ok') return { img: sh.img, ox: 0, oy: 0 };
+          return null;
+        }
+
+        // Dibuja un NPC centrado en (cx, cy). Devuelve false si no hay sprite (para usar el dibujo original).
+        // El frame sale del beat: beatStep = beatCount % 4, así todos bailan al ritmo de la música.
+        function drawNpc(type, cx, cy, size, variant, dir) {
+          const sh = npcSheet(type);
+          if (!sh) return false;
+          const fs = npc.frame;
+          const step = ((beatCount % 4) + 4) % 4;
+          const sx = sh.ox + ((DIRS[dir] !== undefined ? DIRS[dir] : 0) * npc.stepsPerDirection + step) * fs;
+          const sy = sh.oy + (((variant % 3) + 3) % 3) * fs;
+          const prev = ctx.imageSmoothingEnabled;
+          ctx.imageSmoothingEnabled = false; // pixel art nítido
+          ctx.drawImage(sh.img, sx, sy, fs, fs, cx - size / 2, cy - size / 2, size, size);
+          ctx.imageSmoothingEnabled = prev;
+          return true;
+        }
+
+        // ---- Imágenes sueltas del manifest (items, tiles, fx, etc.) ----
+        // key = nombre en M.images, ej. 'coin'. Devuelve { img, w, h } o null mientras carga / si falta.
+        function image(key) {
+          if (!M || !M.images || !M.images[key]) return null;
+          const d = M.images[key];
+          const e = load(d[0]);
+          return e.state === 'ok' ? { img: e.img, w: d[1], h: d[2] } : null;
+        }
+        function drawImage(key, cx, cy, width) {
+          const im = image(key);
+          if (!im) return false;
+          const h = width * (im.h / im.w);
+          ctx.drawImage(im.img, cx - width / 2, cy - h / 2, width, h);
+          return true;
+        }
+
+        // ---- Hojas animadas (players / enemies) ----
+        // Devuelve el recorte de un frame: { img, sx, sy, sw, sh } o null.
+        function sheetFrame(sheetKey, anim, frameIdx) {
+          if (!M || !M.sheets || !M.sheets[sheetKey]) return null;
+          const sh = M.sheets[sheetKey];
+          const a = sh.anims[anim];
+          if (!a) return null;
+          const e = load(sh.src);
+          if (e.state !== 'ok') return null;
+          return { img: e.img, sx: (frameIdx % a.n) * sh.cw, sy: a.row * sh.ch, sw: sh.cw, sh: sh.ch };
+        }
+
+        return { M, load, drawNpc, image, drawImage, sheetFrame };
+      })();
+
+      // Variante estable (0..2) según posición, para que cada NPC conserve su modelo.
+      function npcVariant(a, b) {
+        return Math.abs(((a | 0) * 31 + (b | 0) * 17)) % 3;
+      }
+      // Tamaño de sprite NPC en pantalla (1 casilla).
+      function npcSize() {
+        return Math.min(cellW, cellH) * 1.05;
+      }
+
+      function getActiveEffect() {
+        if (!player.activeEffect) return null;
+        if (performance.now() >= player.activeEffect.endsAt) {
+          player.activeEffect = null;
+          updateActiveEffectUI();
+          return null;
+        }
+        return player.activeEffect;
+      }
+
+      function hasEffect(id) {
+        const ef = getActiveEffect();
+        return !!(ef && ef.id === id);
+      }
+
+      // Entidades de la pista
+      let specialTiles = new Map();
+      let subwoofers = [];
+      let festivalDancers = [];
+      let quietNpcs = [];
+      let friendTrains = [];
+      let guards = [];
+      let danceCouples = [];
+      let moshPits = [];
+      let syncSquads = [];
+      let fanDancers = [];
+      let cameraNpcs = [];
+      let totemHolders = [];
+      let poiSpinners = [];
+      let spaceSnatchers = [];
+      let drinkNpcs = [];
+      let backToBackDuos = [];
+      let bucketCrews = [];
+      let mirrorNpcs = [];
+      let floorCollectibles = []; // { col, row, type: 'vinyl' | 'water' | 'consumable', conId? }
+      let particles = [];
+      let shockwaves = [];
+
+      function tileKey(c, r) {
+        return `${c},${r}`;
+      }
+
+      function isCellBlockedByNpc(c, r) {
+        if (subwoofers.some(s => s.col === c && s.row === r)) return true;
+        if (quietNpcs.some(q => q.col === c && q.row === r)) return true;
+        if (festivalDancers.some(fd => fd.col === c && fd.row === r)) return true;
+        if (fanDancers.some(f => f.col === c && f.row === r)) return true;
+        if (cameraNpcs.some(cam => cam.col === c && cam.row === r)) return true;
+        if (totemHolders.some(th => th.col === c && th.row === r)) return true;
+        if (poiSpinners.some(ps => ps.col === c && ps.row === r)) return true;
+        if (spaceSnatchers.some(ss => ss.col === c && ss.row === r)) return true;
+        if (drinkNpcs.some(dn => dn.col === c && dn.row === r)) return true;
+        if (backToBackDuos.some(duo => duo.row === r && (duo.colA === c || duo.colB === c))) return true;
+        if (bucketCrews.some(cr => cr.row === r && c >= cr.startCol && c < cr.startCol + 3)) return true;
+        if (mirrorNpcs.some(m => m.col === c && m.row === r)) return true;
+        if (guards.some(g => g.row === r && g.col === c)) return true;
+        if (danceCouples.some(cp => {
+          if (cp.row !== r) return false;
+          const posA = cp.targetA !== undefined ? cp.targetA : cp.colA;
+          const posB = cp.targetB !== undefined ? cp.targetB : cp.colB;
+          return c === posA || c === posB;
+        })) return true;
+        if (syncSquads.some(sq =>
+          sq.offsets.some(off => {
+            const sc = Math.max(0, Math.min(COLS - 1, sq.baseCol + off.dc + sq.stepDir));
+            const sr = sq.baseRow + off.dr;
+            return sc === c && sr === r;
+          })
+        )) return true;
+        if (friendTrains.some(tr =>
+          tr.row === r && c >= tr.startCol && c < tr.startCol + tr.length
+        )) return true;
+        return false;
+      }
+
+      // =========================================================================
+      // RENDERIZADO Y LÓGICA DEL HUB (TIENDA DE ACCESORIOS Y CONSUMIBLES)
+      // =========================================================================
+      function renderHubUI() {
+        hubWalletDisplay.textContent = `💿 ${hubState.vinyls} Vinilos`;
+
+        const eqAcc = ACCESSORIES.find(a => a.id === hubState.equippedAccId);
+        hubEqAcc.textContent = eqAcc ? `${eqAcc.emoji} ${eqAcc.name} (${eqAcc.shield}🛡)` : '🕶️ Sin Accesorio';
+
+        const eqCon = hubState.equippedConId ? CONSUMABLE_CATALOG[hubState.equippedConId] : null;
+        hubEqCon.textContent = eqCon ? `${eqCon.emoji} ${eqCon.name}` : '🧪 Sin Consumible';
+
+        // Render Accesorios
+        accessoryShopGrid.innerHTML = '';
+        ACCESSORIES.forEach(acc => {
+          const unlocked = !!hubState.unlockedAcc[acc.id];
+          const equipped = hubState.equippedAccId === acc.id;
+          const card = document.createElement('div');
+          card.className = 'shop-card' + (equipped ? ' equipped' : '');
+          card.innerHTML = `
+            <div class="shop-card-top">
+              <span>${acc.emoji}</span>
+              <span class="shop-price">${equipped ? 'EQUIPADO' : unlocked ? 'EQUIPAR' : `💿 ${acc.price}`}</span>
+            </div>
+            <div class="shop-name" style="color:${acc.color}">${acc.name}</div>
+            <div class="shop-desc">${acc.desc}</div>
+          `;
+          card.addEventListener('click', () => {
+            if (equipped) {
+              hubState.equippedAccId = null;
+            } else if (unlocked) {
+              hubState.equippedAccId = acc.id;
+            } else if (hubState.vinyls >= acc.price) {
+              hubState.vinyls -= acc.price;
+              hubState.unlockedAcc[acc.id] = true;
+              hubState.equippedAccId = acc.id;
+              audio.init();
+              audio.playSfx(true, 1.3);
+            } else {
+              showToast('FALTAN VINILOS 💿', '#ff2a55');
+              return;
+            }
+            saveHub();
+            renderHubUI();
+          });
+          accessoryShopGrid.appendChild(card);
+        });
+
+        // Render Consumibles
+        consumableShopGrid.innerHTML = '';
+        CONSUMABLE_KEYS.forEach(key => {
+          const item = CONSUMABLE_CATALOG[key];
+          const equipped = hubState.equippedConId === item.id;
+          const card = document.createElement('div');
+          card.className = 'shop-card' + (equipped ? ' equipped' : '');
+          card.innerHTML = `
+            <div class="shop-card-top">
+              <span>${item.emoji}</span>
+              <span class="shop-price">${equipped ? 'LISTO' : `💿 ${item.price}`}</span>
+            </div>
+            <div class="shop-name" style="color:${item.color}">${item.name}</div>
+            <div class="shop-desc">${item.desc}</div>
+          `;
+          card.addEventListener('click', () => {
+            if (equipped) {
+              showToast('YA TIENES ESTE CONSUMIBLE EQUIPADO', '#fee440');
+              return;
+            }
+            if (hubState.vinyls >= item.price) {
+              hubState.vinyls -= item.price;
+              hubState.equippedConId = item.id;
+              audio.init();
+              audio.playSfx(true, 1.25);
+              saveHub();
+              renderHubUI();
+            } else {
+              showToast('FALTAN VINILOS 💿', '#ff2a55');
+            }
+          });
+          consumableShopGrid.appendChild(card);
+        });
+
+        // Render Progresión de los 5 Niveles
+        tourPreview.innerHTML = '';
+        LEVEL_THEMES.forEach((lv, idx) => {
+          const el = document.createElement('div');
+          el.className = 'tour-step' + (hubState.startLevelIdx === idx ? ' selected' : '');
+          el.innerHTML = `<strong>NV ${idx + 1}</strong><div style="font-size:8.5px;opacity:0.8">${lv.name}</div><span>${lv.bpm}</span>`;
+          el.addEventListener('click', () => {
+            hubState.startLevelIdx = idx;
+            startBtn.textContent = `ENTRAR AL TOUR (NIVEL ${idx + 1})`;
+            renderHubUI();
+          });
+          tourPreview.appendChild(el);
+        });
+      }
+
+      btnDevVinyls.addEventListener('click', () => {
+        hubState.vinyls += 50;
+        saveHub();
+        renderHubUI();
+        showToast('+50 VINILOS AÑADIDOS 💿', '#fee440');
+      });
+
+      // =========================================================================
+      // HUD DE SLOTS (ACCESORIO + CONSUMIBLE) Y CORAZONES
+      // =========================================================================
+      function renderSlotsAndHearts() {
+        let heartsHtml = '';
+        const maxDisplay = Math.max(3, player.lives);
+        for (let i = 0; i < maxDisplay; i++) {
+          heartsHtml += i < player.lives
+            ? '<span class="heart-unit">❤️</span>'
+            : '<span class="heart-unit empty">🖤</span>';
+        }
+        if (player.accessory && player.accessory.shield > 0) {
+          for (let s = 0; s < player.accessory.shield; s++) {
+            heartsHtml += '<span class="shield-unit">🕶️</span>';
+          }
+        }
+        heartsPanel.innerHTML = heartsHtml;
+
+        // Slot 1: Accesorio
+        if (player.accessory && player.accessory.shield > 0) {
+          slotAccessoryEl.classList.add('has-item');
+          slotAccessoryIcon.textContent = player.accessory.emoji;
+          slotAccessorySub.textContent = `${player.accessory.shield}/${player.accessory.maxShield} 🛡`;
+        } else {
+          slotAccessoryEl.classList.remove('has-item');
+          slotAccessoryIcon.textContent = '·';
+          slotAccessorySub.textContent = 'Vacío';
+        }
+
+        // Slot 2: Consumible
+        if (player.consumable) {
+          slotConsumableEl.classList.add('has-item');
+          slotConsumableIcon.textContent = player.consumable.emoji;
+          slotConsumableSub.textContent = player.consumable.name;
+          useConsumableBtn.textContent = `${player.consumable.emoji} USAR ${player.consumable.name.toUpperCase()}`;
+          useConsumableBtn.style.borderColor = player.consumable.color;
+          useConsumableBtn.style.color = player.consumable.color;
+          useConsumableBtn.classList.remove('hidden');
+        } else {
+          slotConsumableEl.classList.remove('has-item');
+          slotConsumableIcon.textContent = '·';
+          slotConsumableSub.textContent = 'W+S';
+          useConsumableBtn.classList.add('hidden');
+        }
+      }
+
+      function updateActiveEffectUI() {
+        const ef = getActiveEffect();
+        if (!ef) {
+          activeEffectBadge.classList.add('hidden');
+          return;
+        }
+        const rem = Math.max(1, Math.ceil((ef.endsAt - performance.now()) / 1000));
+        activeEffectBadge.textContent = `${ef.emoji} ${ef.name.toUpperCase()}: ${rem}s`;
+        activeEffectBadge.style.borderColor = ef.color;
+        activeEffectBadge.style.color = ef.color;
+        activeEffectBadge.classList.remove('hidden');
+      }
+
+      function activateEquippedConsumable() {
+        if (!isPlaying || !player.consumable) return false;
+        const item = player.consumable;
+        player.consumable = null;
+
+        if (item.id === 'water') {
+          player.lives++;
+          player.vibe = Math.min(100, player.vibe + 40);
+          hubState.vinyls += 4;
+          stats.vinylsEarned += 4;
+          saveHub();
+        } else {
+          player.activeEffect = {
+            id: item.id,
+            name: item.name,
+            emoji: item.emoji,
+            color: item.color,
+            endsAt: performance.now() + item.durationSec * 1000
+          };
+        }
+
+        spawnParticles(player.col, player.row, item.color, 20);
+        spawnShockwave(player.col, player.row, item.color);
+        audio.playSfx(true, 1.4);
+        showToast(item.useMsg, item.color);
+        renderSlotsAndHearts();
+        updateActiveEffectUI();
+        updateHUD();
+        return true;
+      }
+
+      useConsumableBtn.addEventListener('click', activateEquippedConsumable);
+      slotConsumableEl.addEventListener('click', activateEquippedConsumable);
+
+      // =========================================================================
+      // GENERACIÓN DE NIVEL (5 NIVELES TEMÁTICOS, AVANCE AL FRONT ROW)
+      // =========================================================================
+      function showLevelBanner(title, sub, color) {
+        levelBanner.style.color = color;
+        levelBanner.querySelector('.lb-title').textContent = title;
+        levelBanner.querySelector('.lb-sub').textContent = sub;
+        levelBanner.classList.add('show');
+        clearTimeout(showLevelBanner._t);
+        showLevelBanner._t = setTimeout(() => levelBanner.classList.remove('show'), 2200);
+      }
+
+      function setupLevel(levelIdx, isNewRun = false) {
+        currentLevelIdx = levelIdx;
+        stage = LEVEL_THEMES[currentLevelIdx];
+        const effectiveBpm = stage.halfTime ? stage.bpm / 2 : stage.bpm;
+        beatIntervalMs = 60000 / effectiveBpm;
+        beatCount = 0;
+        actedThisBeat = false;
+        levelTransitioning = false;
+        levelTimeLeft = LEVEL_SECONDS;
+        currentSongSection = 'intro';
+
+        if (isNewRun) {
+          stats = { onBeatInputs: 0, totalInputs: 0, vinylsEarned: 0, trainsDodged: 0 };
+          player.lives = 3;
+          player.vibe = 100;
+          player.combo = 1;
+          player.maxCombo = 1;
+          player.activeEffect = null;
+
+          // Equipar Accesorio y Consumible comprados en el Hub
+          const acc = ACCESSORIES.find(a => a.id === hubState.equippedAccId);
+          player.accessory = acc
+            ? { id: acc.id, name: acc.name, emoji: acc.emoji, shield: acc.shield, maxShield: acc.shield, color: acc.color }
+            : null;
+
+          const con = hubState.equippedConId ? CONSUMABLE_CATALOG[hubState.equippedConId] : null;
+          if (con) {
+            player.consumable = Object.assign({}, con);
+            hubState.equippedConId = null; // El consumible se lleva a la pista
+            saveHub();
+          } else {
+            player.consumable = null;
+          }
+        } else {
+          // Al pasar de nivel se recupera parte de la energía
+          player.vibe = Math.min(100, player.vibe + 35);
+        }
+
+        player.col = 3;
+        player.row = 102;
+        player.visualX = player.col;
+        player.visualY = player.row;
+        player.stickyLock = 0;
+        player.trail = [];
+        cameraRow = player.row - (VISIBLE_ROWS - 4);
+
+        specialTiles.clear();
+        subwoofers = [];
+        festivalDancers = [];
+        quietNpcs = [];
+        friendTrains = [];
+        guards = [];
+        danceCouples = [];
+        moshPits = [];
+        syncSquads = [];
+        fanDancers = [];
+        cameraNpcs = [];
+        totemHolders = [];
+        poiSpinners = [];
+        spaceSnatchers = [];
+        drinkNpcs = [];
+        backToBackDuos = [];
+        bucketCrews = [];
+        mirrorNpcs = [];
+        floorCollectibles = [];
+        particles = [];
+        shockwaves = [];
+
+        // Corredor seguro ortogonal
+        const safeColsByRow = new Map();
+        let walkCol = player.col;
+        for (let r = 102; r >= 2; r--) {
+          const prevCol = walkCol;
+          const shift = Math.floor(Math.random() * 3) - 1;
+          walkCol = Math.max(1, Math.min(COLS - 2, walkCol + shift));
+          const rowSet = new Set([prevCol, walkCol]);
+          const extraCol = walkCol + (Math.random() < 0.5 ? 1 : -1);
+          if (extraCol >= 0 && extraCol < COLS) rowSet.add(extraCol);
+          safeColsByRow.set(r, rowSet);
+        }
+
+        const isSafe = (c, r) => safeColsByRow.has(r) && safeColsByRow.get(r).has(c);
+        const raverColors = ['#ff007f', '#00f5d4', '#9b5de5', '#fee440', '#ff6b00', '#3a86ff', '#ffbe0b'];
+        const diffScale = 1 + currentLevelIdx * 0.08; // Dificultad gradual en niveles 1..5
+
+        for (let r = 3; r <= 101; r++) {
+          const stepsDone = 102 - r;
+          const isBarSpillZone = (stepsDone >= 32 && stepsDone <= 38) || (stepsDone >= 67 && stepsDone <= 73);
+
+          // Vinilos (💿) y Botellas de agua (H2O) en la pista
+          if (r % 7 === 0) {
+            const safeArr = Array.from(safeColsByRow.get(r) || [3]);
+            floorCollectibles.push({
+              col: safeArr[0],
+              row: r,
+              type: r % 14 === 0 ? 'water' : 'vinyl'
+            });
+          } else if (r % 13 === 4) {
+            const sideCol = Math.random() < 0.5 ? 0 : COLS - 1;
+            floorCollectibles.push({
+              col: sideCol,
+              row: r,
+              type: 'vinyl'
+            });
+          }
+
+          // Baldosas resbalosas y pegajosas
+          for (let c = 0; c < COLS; c++) {
+            if (r >= 101) continue;
+            const roll = Math.random();
+            const slipProb = (isBarSpillZone ? 0.16 : 0.08) * diffScale;
+            const stickyProb = (isBarSpillZone ? 0.28 : 0.14) * diffScale;
+            if (roll < slipProb) {
+              specialTiles.set(tileKey(c, r), { type: 'slippery' });
+            } else if (roll < stickyProb) {
+              specialTiles.set(tileKey(c, r), { type: 'sticky' });
+            }
+          }
+
+          // Subwoofers (emiten ondas expansivas y empujan 1 casilla cada 2 beats)
+          if (npcConfig.subwoofers.enabled && r % npcConfig.subwoofers.params.everyRows.value === 3 && r < 98) {
+            const subCol = isSafe(1, r) ? 5 : 1;
+            subwoofers.push({ col: subCol, row: r, pulse: 0 });
+          }
+
+          // Trenes de Amigos
+          if (npcConfig.friendTrains.enabled && r % npcConfig.friendTrains.params.everyRows.value === (4 % npcConfig.friendTrains.params.everyRows.value) && r < 99) {
+            const len = npcConfig.friendTrains.params.length.value;
+            const startC = Math.floor(Math.random() * (COLS - len + 1));
+            friendTrains.push({
+              row: r,
+              startCol: startC,
+              visualStartCol: startC,
+              length: len,
+              dir: Math.random() < 0.5 ? 1 : -1,
+              passed: false
+            });
+            continue;
+          }
+
+          // Guardias
+          if (npcConfig.guards.enabled && r % npcConfig.guards.params.everyRows.value === (6 % npcConfig.guards.params.everyRows.value) && r < 99) {
+            const startC = 1 + Math.floor(Math.random() * (COLS - 2));
+            guards.push({
+              col: startC,
+              visualCol: startC,
+              row: r,
+              minCol: 0,
+              maxCol: COLS - 1,
+              dir: Math.random() < 0.5 ? 1 : -1
+            });
+            continue;
+          }
+
+          // Escuadrones x5
+          if (npcConfig.syncSquads.enabled && r % npcConfig.syncSquads.params.everyRows.value === (9 % npcConfig.syncSquads.params.everyRows.value) && r > 5 && r < 97) {
+            syncSquads.push({
+              baseCol: 2 + Math.floor(Math.random() * 3),
+              baseRow: r,
+              offsets: [
+                { dc: 0, dr: -1 },
+                { dc: -1, dr: 0 },
+                { dc: 0, dr: 0 },
+                { dc: 1, dr: 0 },
+                { dc: 0, dr: 1 }
+              ],
+              stepDir: 0,
+              phase: 0
+            });
+            continue;
+          }
+
+          // Moshpits
+          if (npcConfig.moshPits.enabled && r % npcConfig.moshPits.params.everyRows.value === (2 % npcConfig.moshPits.params.everyRows.value) && r > 5 && r < 96) {
+            const mCol = 2 + Math.floor(Math.random() * (COLS - 4));
+            const dancers = [];
+            for (let d = 0; d < 6; d++) dancers.push({ angle: (Math.PI * 2 * d) / 6 });
+            moshPits.push({ col: mCol, row: r, expanded: false, dancers });
+            continue;
+          }
+
+          // Parejas bailando
+          if (npcConfig.danceCouples.enabled && r % npcConfig.danceCouples.params.everyRows.value === (3 % npcConfig.danceCouples.params.everyRows.value) && r < 99) {
+            const leftCol = Math.floor(Math.random() * (COLS - 2));
+            danceCouples.push({
+              row: r,
+              colA: leftCol,
+              colB: leftCol + 2,
+              visualColA: leftCol,
+              visualColB: leftCol + 2,
+              state: 0
+            });
+            continue;
+          }
+
+          if (npcConfig.fanDancers.enabled && r % npcConfig.fanDancers.params.everyRows.value === 1 && r < 98) {
+            fanDancers.push({ col: isSafe(2, r) ? 4 : 2, row: r, open: false });
+          }
+          if (npcConfig.cameraNpcs.enabled && r % npcConfig.cameraNpcs.params.everyRows.value === 2 && r < 97) {
+            const c = isSafe(5, r) ? 1 : 5;
+            cameraNpcs.push({ col: c, row: r, dir: c < 3 ? 1 : -1 });
+          }
+          if (npcConfig.totemHolders.enabled && r % npcConfig.totemHolders.params.everyRows.value === 5 && r < 96) {
+            totemHolders.push({ col: isSafe(3, r) ? 0 : 3, row: r, color: raverColors[r % raverColors.length] });
+          }
+          if (npcConfig.poiSpinners.enabled && r % npcConfig.poiSpinners.params.everyRows.value === 3 && r < 98) {
+            poiSpinners.push({ col: isSafe(1, r) ? 5 : 1, row: r, angle: Math.random() * Math.PI * 2, wide: false });
+          }
+          if (npcConfig.spaceSnatchers.enabled && r % npcConfig.spaceSnatchers.params.everyRows.value === 5 && r < 98) {
+            const c = isSafe(4, r) ? 2 : 4;
+            spaceSnatchers.push({ col: c, visualCol: c, row: r, dir: 1 });
+          }
+          if (npcConfig.drinkNpcs.enabled && r % npcConfig.drinkNpcs.params.everyRows.value === 7 && r < 98) {
+            drinkNpcs.push({ col: isSafe(0, r) ? 6 : 0, row: r, sway: 0 });
+          }
+          if (npcConfig.backToBackDuos.enabled && r % npcConfig.backToBackDuos.params.everyRows.value === 8 && r < 97) {
+            const left = isSafe(1, r) ? 3 : 1;
+            backToBackDuos.push({ row: r, colA: left, colB: left + 1, visualA: left, visualB: left + 1, flipped: false });
+          }
+          if (npcConfig.bucketCrews.enabled && r % npcConfig.bucketCrews.params.everyRows.value === 10 && r < 96) {
+            const start = isSafe(2, r) ? 3 : 1;
+            bucketCrews.push({ row: r, startCol: Math.min(COLS - 3, start), bounce: 0 });
+          }
+          if (npcConfig.mirrorNpcs.enabled && r % npcConfig.mirrorNpcs.params.everyRows.value === 4 && r < 98) {
+            const c = isSafe(3, r) ? 2 : 3;
+            mirrorNpcs.push({ col: c, visualCol: c, row: r, visualRow: r, flash: 0 });
+          }
+
+          const quietProb = npcConfig.quietNpcs.enabled ? (npcConfig.quietNpcs.params.density.value / 100) : 0;
+          const dancerProb = npcConfig.festivalDancers.enabled ? (npcConfig.festivalDancers.params.density.value / 100) : 0;
+          for (let c = 0; c < COLS; c++) {
+            if (r >= 100) continue;
+            if (!isSafe(c, r) && !isCellBlockedByNpc(c, r)) {
+              const rand = Math.random();
+              if (rand < quietProb) {
+                quietNpcs.push({ col: c, row: r });
+              } else if (rand < quietProb + dancerProb) {
+                festivalDancers.push({
+                  col: c,
+                  row: r,
+                  color: raverColors[Math.floor(Math.random() * raverColors.length)],
+                  phase: Math.random() * Math.PI * 2,
+                  hasGlowstick: Math.random() < 0.55
+                });
+              }
+            }
+          }
+        }
+
+        stageLabel.textContent = stage.name;
+        updateAudioBadge();
+        renderSlotsAndHearts();
+        updateActiveEffectUI();
+        updateHUD();
+        showLevelBanner(`NIVEL ${currentLevelIdx + 1}: ${stage.name}`, `${stage.bpm} BPM • LLEGA AL FRONT ROW EN 2:00`, stage.primary);
+      }
+
+      // =========================================================================
+      // DAÑO Y ESCUDO DE ACCESORIOS (SHADES)
+      // =========================================================================
+      function spawnParticles(col, row, color, count = 12) {
+        const cx = (col + 0.5) * cellW;
+        const cy = (row + 0.5) * cellH;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.2 + Math.random() * 3.4;
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 2 + Math.random() * 2.5,
+            color: color || '#00f5d4',
+            life: 1.0
+          });
+        }
+      }
+
+      function spawnShockwave(col, row, color) {
+        shockwaves.push({
+          col,
+          row,
+          radius: 0.25,
+          alpha: 0.9,
+          color: color || '#00f5d4'
+        });
+      }
+
+      function damagePlayer(reason) {
+        if (player.accessory && player.accessory.shield > 0) {
+          player.accessory.shield--;
+          screenShake = 9;
+          audio.playSfx(false, 1.3);
+          spawnParticles(player.col, player.row, player.accessory.color, 18);
+          if (player.accessory.shield <= 0) {
+            showToast(`🕶️ ¡${player.accessory.name.toUpperCase()} ROTOS!`, '#38bdf8');
+            player.accessory = null;
+          } else {
+            showToast(`🕶️ ESCUDO ABSORBE (${player.accessory.shield} REST.)`, '#38bdf8');
+          }
+          renderSlotsAndHearts();
+          return;
+        }
+
+        player.lives--;
+        player.vibe = Math.max(25, player.vibe - 20);
+        player.combo = 1;
+        screenShake = 13;
+        audio.playSfx(false);
+        spawnParticles(player.col, player.row, '#ff007f', 18);
+        renderSlotsAndHearts();
+
+        if (player.lives <= 0) {
+          endRun(false, reason || 'Te quedaste sin corazones en la pista.');
+        } else {
+          showToast(`💔 -1 VIDA (${reason})`, '#ff2a55');
+        }
+      }
+
+      function showToast(text, color = '#fee440') {
+        feedbackToast.textContent = text;
+        feedbackToast.style.color = color;
+        feedbackToast.style.opacity = '1';
+        feedbackToast.style.transform = 'translateX(-50%) translateY(-4px)';
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          feedbackToast.style.opacity = '0';
+          feedbackToast.style.transform = 'translateX(-50%) translateY(0px)';
+        }, 620);
+      }
+
+      function updateHUD() {
+        vibeBarFill.style.width = `${Math.max(0, Math.min(100, player.vibe))}%`;
+        comboDisplay.textContent = `x${player.combo}`;
+        levelHudLabel.textContent = `NIVEL ${currentLevelIdx + 1}/${LEVEL_THEMES.length}`;
+        vinylHudBadge.textContent = `💿 ${hubState.vinyls}`;
+
+        const sec = Math.max(0, Math.ceil(levelTimeLeft));
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(sec % 60).padStart(2, '0');
+        timerBadge.textContent = `⏱ ${mm}:${ss}`;
+        timerBadge.classList.toggle('timer-warn', sec <= 15);
+
+        const stepsLeft = Math.max(0, player.row - 2);
+        distanceDisplay.textContent = stepsLeft === 0 ? 'FRONT ROW!' : `${stepsLeft}m`;
+        const pct = Math.max(0, Math.min(100, ((100 - stepsLeft) / 100) * 100));
+        progressFill.style.height = `${pct}%`;
+
+        songSectionBadge.textContent = currentSongSection.toUpperCase();
+        songSectionBadge.className = 'pill-badge';
+        if (currentSongSection === 'build') songSectionBadge.classList.add('buildup');
+        else if (currentSongSection === 'drop' || currentSongSection === 'drop2') songSectionBadge.classList.add('drop');
+      }
+
+      // =========================================================================
+      // LÓGICA EN CADA BEAT (SUBWOOFERS + NPCs + CAMBIO DE LUCES POR COMBO)
+      // =========================================================================
+      function onBeat() {
+        beatCount++;
+        pulseScale = (currentSongSection === 'drop' || currentSongSection === 'drop2') ? 1.25 : 1.0;
+        actedThisBeat = false;
+
+        if (navigator.vibrate) {
+          navigator.vibrate(14);
+        }
+
+        // 1. Subwoofers: cada 2 beats emiten onda expansiva y empujan 1 casilla al jugador adyacente
+        subwoofers.forEach(sub => {
+          if (beatCount % 2 === 0) {
+            sub.pulse = 1.0;
+            if (Math.abs(sub.row - player.row) < 12) {
+              spawnShockwave(sub.col, sub.row, stage.accent);
+            }
+            const dx = player.col - sub.col;
+            const dy = player.row - sub.row;
+            if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1 && !(dx === 0 && dy === 0)) {
+              if (hasEffect('energy_shot')) {
+                showToast('⚡ INMUNE AL SUBWOOFER', '#38bdf8');
+              } else {
+                const tx = Math.max(0, Math.min(COLS - 1, player.col + Math.sign(dx)));
+                const ty = Math.max(2, Math.min(104, player.row + Math.sign(dy)));
+                if ((tx !== player.col || ty !== player.row) && !isCellBlockedByNpc(tx, ty)) {
+                  player.col = tx;
+                  player.row = ty;
+                  player.stickyLock = 0;
+                  screenShake = 8;
+                  audio.playSfx(false, 0.9);
+                  showToast('🔊 ¡BASS PUSH DEL SUBWOOFER!', '#9b5de5');
+                }
+              }
+            }
+          }
+        });
+
+        // 2. Trenes de Amigos
+        const trainMoveFreq = (currentSongSection === 'drop' || currentSongSection === 'drop2')
+          ? 1
+          : npcConfig.friendTrains.params.beatStep.value;
+        if (beatCount % trainMoveFreq === 0) {
+          friendTrains.forEach(train => {
+            train.startCol += train.dir;
+            if (train.startCol + train.length > COLS) {
+              train.startCol = COLS - train.length;
+              train.dir = -1;
+            } else if (train.startCol < 0) {
+              train.startCol = 0;
+              train.dir = 1;
+            }
+          });
+        }
+
+        friendTrains.forEach(train => {
+          if (!train.passed && player.row < train.row) {
+            train.passed = true;
+            stats.trainsDodged++;
+          }
+        });
+
+        // 3. Guardias
+        if (beatCount % npcConfig.guards.params.beatStep.value === 0) {
+          guards.forEach(g => {
+            g.col += g.dir;
+            if (g.col >= g.maxCol) { g.col = g.maxCol; g.dir = -1; }
+            else if (g.col <= g.minCol) { g.col = g.minCol; g.dir = 1; }
+          });
+        }
+
+        // 4. Parejas bailando
+        if (beatCount % npcConfig.danceCouples.params.beatStep.value === 0) {
+          danceCouples.forEach(cp => {
+            cp.state = (cp.state + 1) % 3;
+            const mid = Math.round((cp.colA + cp.colB) / 2);
+            if (cp.state === 1) {
+              cp.targetA = mid;
+              cp.targetB = mid;
+            } else if (cp.state === 2) {
+              const oldA = cp.colA;
+              cp.colA = cp.colB;
+              cp.colB = oldA;
+              cp.targetA = cp.colA;
+              cp.targetB = cp.colB;
+            } else {
+              cp.targetA = cp.colA;
+              cp.targetB = cp.colB;
+            }
+          });
+        }
+
+        // 5. Moshpits
+        if (beatCount % npcConfig.moshPits.params.beatStep.value === 0) {
+          moshPits.forEach(m => {
+            m.expanded = !m.expanded;
+            if (m.expanded && Math.abs(m.row - player.row) < 12) {
+              spawnShockwave(m.col, m.row, '#ff6b00');
+            }
+          });
+        }
+
+        // 6. Escuadrones x5 & otros NPCs
+        syncSquads.forEach(sq => {
+          sq.phase = (sq.phase + 1) % 4;
+          sq.stepDir = sq.phase === 1 ? -1 : sq.phase === 3 ? 1 : 0;
+        });
+
+        fanDancers.forEach(f => {
+          if (beatCount % npcConfig.fanDancers.params.beatStep.value === 0) f.open = !f.open;
+        });
+        poiSpinners.forEach(ps => {
+          if (beatCount % npcConfig.poiSpinners.params.beatStep.value === 0) ps.wide = !ps.wide;
+        });
+        drinkNpcs.forEach(dn => { dn.sway = beatCount % 2 === 0 ? -1 : 1; });
+        bucketCrews.forEach(cr => { cr.bounce = beatCount % 2 === 0 ? 1 : 0.4; });
+
+        if (beatCount % npcConfig.spaceSnatchers.params.beatStep.value === 0) {
+          spaceSnatchers.forEach(ss => {
+            const nextC = ss.col + ss.dir;
+            if (nextC >= 0 && nextC < COLS && !(nextC === player.col && ss.row === player.row) && !isCellBlockedByNpc(nextC, ss.row)) {
+              ss.col = nextC;
+            } else {
+              ss.dir *= -1;
+            }
+          });
+        }
+
+        if (beatCount % npcConfig.backToBackDuos.params.beatStep.value === 0) {
+          backToBackDuos.forEach(duo => {
+            duo.flipped = !duo.flipped;
+            const tmp = duo.colA;
+            duo.colA = duo.colB;
+            duo.colB = tmp;
+          });
+        }
+
+        checkDynamicCollisions();
+        updateHUD();
+      }
+
+      function moveMirrorNpcs(dx, dy) {
+        const revDx = -dx;
+        const revDy = -dy;
+        if (revDx === 0 && revDy === 0) return;
+
+        mirrorNpcs.forEach(m => {
+          const nc = Math.max(0, Math.min(COLS - 1, m.col + revDx));
+          const nr = Math.max(2, Math.min(104, m.row + revDy));
+          const occupiedByPlayer = (nc === player.col && nr === player.row);
+          const occupiedByOther = isCellBlockedByNpc(nc, nr) && !(nc === m.col && nr === m.row);
+          if (!occupiedByPlayer && !occupiedByOther) {
+            m.col = nc;
+            m.row = nr;
+            m.flash = 1.0;
+          }
+        });
+      }
+
+      function advanceToNextLevel(reasonText) {
+        if (levelTransitioning) return;
+        levelTransitioning = true;
+
+        // Bonificación de vinilos por completar el nivel
+        const bonus = 5 + currentLevelIdx * 2;
+        hubState.vinyls += bonus;
+        stats.vinylsEarned += bonus;
+        saveHub();
+
+        if (currentLevelIdx < LEVEL_THEMES.length - 1) {
+          showToast(`🎉 NIVEL COMPLETADO (+${bonus} 💿)`, '#00f5d4');
+          setTimeout(() => {
+            setupLevel(currentLevelIdx + 1, false);
+            audio.start(stage.halfTime ? stage.bpm / 2 : stage.bpm);
+          }, 950);
+        } else {
+          endRun(true, '¡Completaste los 5 niveles temáticos del festival!');
+        }
+      }
+
+      function checkDynamicCollisions() {
+        const hitTrain = friendTrains.some(tr =>
+          tr.row === player.row &&
+          player.col >= tr.startCol &&
+          player.col < tr.startCol + tr.length
+        );
+        const hitGuard = guards.some(g => g.row === player.row && g.col === player.col);
+        const hitCouple = danceCouples.some(cp => {
+          if (cp.row !== player.row) return false;
+          const posA = cp.targetA !== undefined ? cp.targetA : cp.colA;
+          const posB = cp.targetB !== undefined ? cp.targetB : cp.colB;
+          return player.col === posA || player.col === posB;
+        });
+        const hitMosh = moshPits.some(m =>
+          m.expanded &&
+          Math.abs(m.col - player.col) <= 1 &&
+          Math.abs(m.row - player.row) <= 1
+        );
+        const hitSync = syncSquads.some(sq =>
+          sq.offsets.some(off => {
+            const c = Math.max(0, Math.min(COLS - 1, sq.baseCol + off.dc + sq.stepDir));
+            const r = sq.baseRow + off.dr;
+            return c === player.col && r === player.row;
+          })
+        );
+
+        if (hitTrain || hitGuard || hitCouple || hitMosh || hitSync) {
+          moveMirrorNpcs(0, -1);
+          player.stickyLock = 0;
+
+          const backRow = Math.min(103, player.row + 1);
+          if (!isCellBlockedByNpc(player.col, backRow)) {
+            player.row = backRow;
+          } else {
+            const leftFree = player.col > 0 && !isCellBlockedByNpc(player.col - 1, player.row);
+            const rightFree = player.col < COLS - 1 && !isCellBlockedByNpc(player.col + 1, player.row);
+            if (leftFree) player.col--;
+            else if (rightFree) player.col++;
+          }
+
+          const cause = hitTrain ? 'Tren de Amigos'
+            : hitGuard ? 'Guardia'
+            : hitMosh ? 'Moshpit'
+            : hitSync ? 'Escuadrón x5'
+            : 'Pareja en giro';
+          damagePlayer(cause);
+        }
+
+        // Recoger Vinilos (💿) o Botellas de Agua (H2O) en la pista
+        const itemIdx = floorCollectibles.findIndex(it => it.col === player.col && it.row === player.row);
+        if (itemIdx !== -1) {
+          const picked = floorCollectibles.splice(itemIdx, 1)[0];
+          if (picked.type === 'vinyl') {
+            const gain = hasEffect('tequila') ? 2 : 1;
+            hubState.vinyls += gain;
+            stats.vinylsEarned += gain;
+            saveHub();
+            spawnParticles(player.col, player.row, '#fee440', 14);
+            showToast(`+${gain} VINILO 💿`, '#fee440');
+          } else if (picked.type === 'water') {
+            player.vibe = Math.min(100, player.vibe + 35);
+            spawnParticles(player.col, player.row, '#00f5d4', 16);
+            spawnShockwave(player.col, player.row, '#00f5d4');
+            showToast('+35 HIDRATACIÓN 💧', '#00f5d4');
+          }
+        }
+
+        if (player.row <= 2 && isPlaying && !levelTransitioning) {
+          advanceToNextLevel();
+        }
+      }
+
+      function endRun(won, message) {
+        isPlaying = false;
+        audio.stop();
+        overlay.classList.remove('hidden');
+        overlay.querySelector('.title-badge').textContent = won
+          ? '5 NIVELES COMPLETADOS • TOUR CONQUISTADO'
+          : `NIVEL ${currentLevelIdx + 1}/5 • FIN DE LA SESIÓN`;
+        overlay.querySelector('h1').textContent = won ? '¡LEYENDA DEL FESTIVAL!' : 'FUERA DE PISTA';
+        overlay.querySelector('.subtitle').textContent = message;
+
+        const precision = stats.totalInputs > 0
+          ? Math.round((stats.onBeatInputs / stats.totalInputs) * 100)
+          : 100;
+        statPrecision.textContent = `${precision}%`;
+        statMaxCombo.textContent = `x${player.maxCombo}`;
+        statVinylsRun.textContent = `+${stats.vinylsEarned} 💿`;
+        statTrainsDodged.textContent = `${stats.trainsDodged}`;
+        statsCard.classList.add('visible');
+
+        startBtn.textContent = `ENTRAR AL TOUR (NIVEL ${hubState.startLevelIdx + 1})`;
+        renderHubUI();
+      }
+
+      // =========================================================================
+      // ACCIONES DEL JUGADOR (RITMO + CONSUMIBLES + ANIMACIÓN POR COMBO)
+      // =========================================================================
+      function handlePlayerAction(type, dx = 0, dy = 0) {
+        if (!isPlaying || levelTransitioning) return;
+        if (swipeTutorialPopup && !swipeTutorialPopup.classList.contains('hidden')) return;
+
+        stats.totalInputs++;
+        const now = performance.now();
+        const elapsed = ((now - lastBeatTime) % beatIntervalMs + beatIntervalMs) % beatIntervalMs;
+        const distToBeat = Math.min(elapsed, beatIntervalMs - elapsed);
+
+        // La Hierba amplía la tolerancia rítmica; el Caramelo permite moverse incluso en off-beat
+        const tolFactor = hasEffect('herb') ? 0.92 : 0.72;
+        const tolerance = beatIntervalMs * tolFactor;
+        const isPerfect = distToBeat <= beatIntervalMs * 0.22;
+        const allowOffBeat = hasEffect('candy');
+
+        if ((distToBeat > tolerance || actedThisBeat) && !allowOffBeat) {
+          player.combo = 1;
+          player.dancePose = 0;
+          player.vibe -= 4;
+          beatAccuracyFlash = 1.0;
+          beatAccuracyColor = '#ff2a55';
+          audio.playSfx(false);
+          showToast('OFF BEAT', '#ff6b00');
+          updateHUD();
+          if (player.vibe <= 0) {
+            player.vibe = 45;
+            damagePlayer('Sin energía rítmica');
+          }
+          return;
+        }
+
+        stats.onBeatInputs++;
+        if (!allowOffBeat) actedThisBeat = true;
+        player.combo = Math.min(32, player.combo + 1);
+        player.maxCombo = Math.max(player.maxCombo, player.combo);
+        player.vibe = Math.min(100, player.vibe + 1.8);
+        player.danceAnim = 1.0;
+        player.dancePose = (player.dancePose + 1) % 4;
+        beatAccuracyFlash = 1.0;
+        beatAccuracyColor = isPerfect ? '#fee440' : '#00f5d4';
+
+        // Si está atrapado en suelo pegajoso (salvo Shot Energético)
+        if (player.stickyLock > 0 && !hasEffect('energy_shot')) {
+          player.stickyLock--;
+          audio.playSfx(true, 1.35);
+          spawnParticles(player.col, player.row, '#a3ff12', 14);
+          showToast('¡PIES DESPEGADOS!', '#a3ff12');
+          updateHUD();
+          return;
+        }
+
+        audio.playSfx(true, isPerfect ? 1.15 : 1.0);
+
+        if (type === 'tap') {
+          spawnShockwave(player.col, player.row, stage.primary);
+          showToast(`${isPerfect ? 'PERFECT' : 'GOOD'} • COMBO x${player.combo}`, isPerfect ? '#fee440' : '#00f5d4');
+        } else if (type === 'move' || type === 'dash') {
+          const doubleJumpActive = hasEffect('cigarettes') || hasEffect('vape');
+          const maxSteps = (type === 'dash' || doubleJumpActive) ? 2 : 1;
+          let stepsTaken = 0;
+
+          for (let s = 0; s < maxSteps; s++) {
+            const nextCol = Math.max(0, Math.min(COLS - 1, player.col + dx));
+            const nextRow = Math.max(2, Math.min(104, player.row + dy));
+            if (nextCol === player.col && nextRow === player.row) break;
+
+            if (isCellBlockedByNpc(nextCol, nextRow)) {
+              moveMirrorNpcs(dx, dy);
+              if (stepsTaken === 0) {
+                showToast('¡BLOQUEADO! RODEA A LA MULTITUD', '#fee440');
+                audio.playSfx(false);
+              }
+              break;
+            }
+
+            player.trail.push({ x: player.col, y: player.row, alpha: 0.8 });
+            if (player.trail.length > 8) player.trail.shift();
+
+            player.col = nextCol;
+            player.row = nextRow;
+            stepsTaken++;
+          }
+
+          moveMirrorNpcs(dx, dy);
+
+          if (stepsTaken > 0) {
+            if (hasEffect('tequila')) {
+              screenShake = Math.max(screenShake, 7);
+            }
+            if ((type === 'dash' || doubleJumpActive) && stepsTaken === 2) {
+              spawnParticles(player.col, player.row, stage.secondary, 12);
+            }
+
+            // Verificar baldosa especial en el destino (ignorada si tiene Shot Energético)
+            const landedTile = specialTiles.get(tileKey(player.col, player.row));
+            if (landedTile && !hasEffect('energy_shot')) {
+              if (landedTile.type === 'slippery') {
+                const slideCol = Math.max(0, Math.min(COLS - 1, player.col + dx));
+                const slideRow = Math.max(2, Math.min(104, player.row + dy));
+                if ((slideCol !== player.col || slideRow !== player.row) && !isCellBlockedByNpc(slideCol, slideRow)) {
+                  player.trail.push({ x: player.col, y: player.row, alpha: 0.85 });
+                  player.col = slideCol;
+                  player.row = slideRow;
+                  spawnParticles(player.col, player.row, '#38bdf8', 14);
+                  showToast('¡RESBALÓN +1!', '#38bdf8');
+                  audio.playSfx(true, 1.5);
+                }
+              } else if (landedTile.type === 'sticky') {
+                player.stickyLock = 1;
+                spawnParticles(player.col, player.row, '#a3ff12', 12);
+                showToast('¡SUELO PEGAJOSO! (1 PULSO)', '#a3ff12');
+                audio.playSfx(false, 0.8);
+              }
+            }
+          }
+        }
+
+        checkDynamicCollisions();
+        updateHUD();
+      }
+
+      // =========================================================================
+      // CONTROLES TÁCTILES Y TECLADO (INCLUYE W+S / ▲+▼ PARA CONSUMIBLES)
+      // =========================================================================
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let holdTimer = null;
+      let holdTriggered = false;
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (!isPlaying) return;
+        const t = e.touches[0];
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+        holdTriggered = false;
+        holdTimer = setTimeout(() => {
+          holdTriggered = true;
+          handlePlayerAction('dash', 0, -1);
+        }, 270);
+      }, { passive: false });
+
+      canvas.addEventListener('touchend', (e) => {
+        if (!isPlaying) return;
+        clearTimeout(holdTimer);
+        if (holdTriggered) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - touchStartX;
+        const dy = t.clientY - touchStartY;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < 24) {
+          handlePlayerAction('tap');
+        } else if (Math.abs(dx) > Math.abs(dy)) {
+          handlePlayerAction('move', dx > 0 ? 1 : -1, 0);
+        } else {
+          handlePlayerAction('move', 0, dy > 0 ? 1 : -1);
+        }
+      }, { passive: false });
+
+      const heldKeys = new Set();
+      window.addEventListener('keydown', (e) => {
+        if (!isPlaying) return;
+        const k = e.key.toLowerCase();
+        heldKeys.add(k);
+
+        // Combo W+S o ArrowUp+ArrowDown activa el Consumible equipado
+        if ((heldKeys.has('w') && heldKeys.has('s')) || (heldKeys.has('arrowup') && heldKeys.has('arrowdown'))) {
+          if (activateEquippedConsumable()) return;
+        }
+
+        if (e.key === 'ArrowUp' || k === 'w') handlePlayerAction('move', 0, -1);
+        else if (e.key === 'ArrowDown' || k === 's') handlePlayerAction('move', 0, 1);
+        else if (e.key === 'ArrowLeft' || k === 'a') handlePlayerAction('move', -1, 0);
+        else if (e.key === 'ArrowRight' || k === 'd') handlePlayerAction('move', 1, 0);
+        else if (e.key === ' ') handlePlayerAction('tap');
+        else if (e.key === 'Shift') handlePlayerAction('dash', 0, -1);
+      });
+
+      window.addEventListener('keyup', (e) => {
+        heldKeys.delete(e.key.toLowerCase());
+      });
+
+      // Submenú de NPCs
+      function renderNpcSubmenu() {
+        npcConfigList.innerHTML = '';
+        Object.entries(npcConfig).forEach(([key, cfg]) => {
+          const card = document.createElement('div');
+          card.className = 'npc-card' + (cfg.enabled ? '' : ' disabled');
+
+          const top = document.createElement('div');
+          top.className = 'npc-card-top';
+
+          const nameEl = document.createElement('div');
+          nameEl.className = 'npc-card-name';
+          nameEl.innerHTML = `<span class="npc-dot-badge" style="background:${cfg.color}"></span>${cfg.label}`;
+
+          const toggleLabel = document.createElement('label');
+          toggleLabel.className = 'npc-toggle';
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = cfg.enabled;
+          const statusSpan = document.createElement('span');
+          statusSpan.textContent = cfg.enabled ? 'Activo' : 'Desactivado';
+          checkbox.addEventListener('change', () => {
+            cfg.enabled = checkbox.checked;
+            statusSpan.textContent = cfg.enabled ? 'Activo' : 'Desactivado';
+            card.classList.toggle('disabled', !cfg.enabled);
+          });
+          toggleLabel.appendChild(checkbox);
+          toggleLabel.appendChild(statusSpan);
+
+          top.appendChild(nameEl);
+          top.appendChild(toggleLabel);
+          card.appendChild(top);
+
+          const grid = document.createElement('div');
+          grid.className = 'npc-params-grid';
+          Object.entries(cfg.params).forEach(([pKey, pDef]) => {
+            const row = document.createElement('div');
+            row.className = 'param-row';
+            const lbl = document.createElement('div');
+            lbl.className = 'param-label';
+            const valSpan = document.createElement('span');
+            valSpan.textContent = pDef.value;
+            lbl.innerHTML = `<span>${pDef.label}</span>`;
+            lbl.appendChild(valSpan);
+
+            const slider = document.createElement('input');
+            slider.type = 'range';
+            slider.min = pDef.min;
+            slider.max = pDef.max;
+            slider.step = pDef.step;
+            slider.value = pDef.value;
+            slider.addEventListener('input', () => {
+              pDef.value = Number(slider.value);
+              valSpan.textContent = pDef.value;
+            });
+
+            row.appendChild(lbl);
+            row.appendChild(slider);
+            grid.appendChild(row);
+          });
+
+          card.appendChild(grid);
+          npcConfigList.appendChild(card);
+        });
+      }
+
+      openNpcSubmenuBtn.addEventListener('click', () => {
+        renderNpcSubmenu();
+        npcSubmenu.classList.remove('hidden');
+      });
+      closeNpcSubmenuBtn.addEventListener('click', () => npcSubmenu.classList.add('hidden'));
+      resetNpcDefaultsBtn.addEventListener('click', () => {
+        npcConfig = cloneDefaultNpcConfig();
+        renderNpcSubmenu();
+      });
+
+      const swipeTutorialPopup = document.getElementById('swipeTutorialPopup');
+      const closeTutorialBtn = document.getElementById('closeTutorialBtn');
+      let tutorialShownOnce = false;
+
+      function openSwipeTutorial() {
+        const pulseSec = (beatIntervalMs / 1000).toFixed(2);
+        const ring = swipeTutorialPopup.querySelector('.tut-beat-ring');
+        if (ring) ring.style.animationDuration = `${pulseSec}s`;
+        swipeTutorialPopup.classList.remove('hidden');
+      }
+
+      function dismissSwipeTutorial() {
+        if (!swipeTutorialPopup.classList.contains('hidden')) {
+          swipeTutorialPopup.classList.add('hidden');
+          tutorialShownOnce = true;
+        }
+      }
+
+      closeTutorialBtn.addEventListener('click', dismissSwipeTutorial);
+      swipeTutorialPopup.addEventListener('touchstart', (e) => {
+        if (e.target === swipeTutorialPopup) dismissSwipeTutorial();
+      }, { passive: true });
+
+      startBtn.addEventListener('click', () => {
+        audio.init();
+        setupLevel(hubState.startLevelIdx, true);
+        overlay.classList.add('hidden');
+        statsCard.classList.remove('visible');
+        isPlaying = true;
+        lastFrameTime = performance.now();
+        audio.start(stage.halfTime ? stage.bpm / 2 : stage.bpm);
+        if (!tutorialShownOnce) {
+          openSwipeTutorial();
+        }
+      });
+
+      // =========================================================================
+      // RENDERIZADO DE LA BARRA DE RITMO CONVERGENTE (HUD DE RITMO)
+      // =========================================================================
+      function renderBeatBar(now) {
+        const dpr = window.devicePixelRatio || 1;
+        const w = beatCanvas.width / dpr;
+        const h = beatCanvas.height / dpr;
+        bCtx.clearRect(0, 0, w, h);
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const phase = isPlaying
+          ? (((now - lastBeatTime) % beatIntervalMs + beatIntervalMs) % beatIntervalMs) / beatIntervalMs
+          : ((now % 600) / 600);
+
+        beatAccuracyFlash *= 0.88;
+
+        // Zona central de acierto (Núcleo del beat)
+        const targetRadius = 11 + pulseScale * 4;
+        bCtx.beginPath();
+        bCtx.arc(cx, cy, targetRadius, 0, Math.PI * 2);
+        bCtx.fillStyle = beatAccuracyFlash > 0.1
+          ? beatAccuracyColor
+          : (player.combo >= 8 ? stage.secondary : stage.primary);
+        bCtx.globalAlpha = 0.28 + pulseScale * 0.45 + beatAccuracyFlash * 0.4;
+        bCtx.fill();
+        bCtx.globalAlpha = 1;
+
+        bCtx.beginPath();
+        bCtx.arc(cx, cy, 6 + pulseScale * 2, 0, Math.PI * 2);
+        bCtx.fillStyle = '#ffffff';
+        bCtx.fill();
+
+        // Barras convergentes desde ambos extremos hacia el centro
+        const travel = (w * 0.46) * (1 - phase);
+        const barColor = player.combo >= 8 ? '#fee440' : player.combo >= 4 ? stage.secondary : stage.primary;
+
+        for (const dir of [-1, 1]) {
+          const bx = cx + dir * travel;
+          bCtx.fillStyle = barColor;
+          bCtx.shadowBlur = 10;
+          bCtx.shadowColor = barColor;
+          bCtx.beginPath();
+          bCtx.roundRect(bx - 3, 6, 6, h - 12, 3);
+          bCtx.fill();
+
+          // Segundo marcador de medio compás
+          const subTravel = (w * 0.46) * (1 - ((phase + 0.5) % 1));
+          const sx = cx + dir * subTravel;
+          bCtx.globalAlpha = 0.35;
+          bCtx.fillRect(sx - 1.5, 11, 3, h - 22);
+          bCtx.globalAlpha = 1;
+        }
+        bCtx.shadowBlur = 0;
+
+        // Texto de multiplicador de combo en la barra
+        bCtx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+        bCtx.font = '900 9.5px system-ui';
+        bCtx.textAlign = 'left';
+        bCtx.fillText(`COMBO x${player.combo}`, 12, cy + 3.5);
+        bCtx.textAlign = 'right';
+        bCtx.fillText(`${stage.bpm} BPM`, w - 12, cy + 3.5);
+      }
+
+      // =========================================================================
+      // RENDERIZADO PRINCIPAL (LUCES DE TILES Y ANIMACIONES SEGÚN COMBO)
+      // =========================================================================
+      function render(now) {
+        requestAnimationFrame(render);
+
+        const dt = Math.min(0.1, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+
+        if (isPlaying && !levelTransitioning) {
+          levelTimeLeft -= dt;
+          updateActiveEffectUI();
+          if (levelTimeLeft <= 0) {
+            levelTimeLeft = 0;
+            advanceToNextLevel('¡Se acabó el tiempo! Pasas al siguiente nivel.');
+          }
+          // Actualizar timer en HUD cada segundo
+          if (Math.floor(levelTimeLeft + dt) !== Math.floor(levelTimeLeft)) {
+            updateHUD();
+          }
+        }
+
+        renderBeatBar(now);
+
+        pulseScale *= 0.88;
+        screenShake *= 0.82;
+        player.danceAnim *= 0.85;
+        player.visualX += (player.col - player.visualX) * 0.36;
+        player.visualY += (player.row - player.visualY) * 0.36;
+
+        // Transición suave de animación de luces en las baldosas cuando el combo sube (x4+)
+        const targetTileAnim = (isPlaying && player.combo >= 4) ? 1 : 0;
+        tileLightAnim += (targetTileAnim - tileLightAnim) * 0.08;
+
+        const targetCamRow = Math.max(0, Math.min(TOTAL_ROWS - VISIBLE_ROWS, player.visualY - (VISIBLE_ROWS - 4.2)));
+        cameraRow += (targetCamRow - cameraRow) * 0.14;
+
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+        const proximityRatio = Math.max(0, Math.min(1, (102 - player.row) / 100));
+        const comboIntensity = Math.min(1, player.combo / 12);
+
+        ctx.save();
+        if (screenShake > 0.4) {
+          ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
+        }
+
+        // Fondo base del nivel
+        ctx.fillStyle = stage.bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Haces de luz / láseres del escenario (se intensifican con el multiplicador de combo)
+        const beamCount = player.combo >= 8 ? 6 : 4;
+        const sway = Math.sin(now * (0.0016 + comboIntensity * 0.0012)) * (W * 0.24);
+        for (let b = 0; b < beamCount; b++) {
+          const originX = W * ((b + 1) / (beamCount + 1));
+          const targetX = originX + sway * (b % 2 === 0 ? 1 : -1);
+          const grad = ctx.createLinearGradient(originX, 0, targetX, H * 0.88);
+          const isDrop = currentSongSection === 'drop' || currentSongSection === 'drop2';
+          const alpha = (0.03 + proximityRatio * 0.07 + comboIntensity * 0.11 + (isDrop ? 0.08 : 0)) * (0.65 + pulseScale * 0.35);
+          grad.addColorStop(0, b % 2 === 0 ? stage.primary : stage.secondary);
+          grad.addColorStop(1, 'transparent');
+          ctx.save();
+          ctx.globalAlpha = Math.min(0.35, alpha);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(originX - 16, 0);
+          ctx.lineTo(originX + 16, 0);
+          ctx.lineTo(targetX + 85, H * 0.88);
+          ctx.lineTo(targetX - 85, H * 0.88);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        const startRow = Math.max(0, Math.floor(cameraRow) - 1);
+        const endRow = Math.min(TOTAL_ROWS - 1, Math.ceil(cameraRow + VISIBLE_ROWS) + 1);
+
+        // 1. Cuadrícula de 7 columnas con efecto de luces reactivo al multiplicador de combo
+        for (let r = startRow; r <= endRow; r++) {
+          const screenY = (r - cameraRow) * cellH;
+          for (let c = 0; c < COLS; c++) {
+            const x = c * cellW;
+            const isChecker = (r + c) % 2 === 0;
+
+            if (r <= 1) {
+              ctx.fillStyle = 'rgba(255, 0, 127, 0.3)';
+            } else if (r === 2) {
+              ctx.fillStyle = `rgba(0, 245, 212, ${0.2 + pulseScale * 0.25})`;
+            } else {
+              const baseRgb = isChecker ? stage.floorA : stage.floorB;
+              if (tileLightAnim > 0.02) {
+                // Onda de color discoteca sincronizada al beat y al multiplicador de combo
+                const wave = 0.5 + 0.5 * Math.sin(beatCount * 1.15 + (r + c) * 0.75 + now * 0.004);
+                const altRgb = isChecker ? stage.floorB : stage.floorA;
+                const mix = wave * tileLightAnim;
+                const cr = Math.round(baseRgb[0] * (1 - mix) + altRgb[0] * mix);
+                const cg = Math.round(baseRgb[1] * (1 - mix) + altRgb[1] * mix);
+                const cb = Math.round(baseRgb[2] * (1 - mix) + altRgb[2] * mix);
+                const lumAlpha = 0.06 + tileLightAnim * (0.08 + pulseScale * 0.14);
+                ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${lumAlpha.toFixed(3)})`;
+              } else {
+                ctx.fillStyle = isChecker
+                  ? `rgba(${baseRgb[0]}, ${baseRgb[1]}, ${baseRgb[2]}, ${0.04 + pulseScale * 0.03})`
+                  : 'rgba(0, 0, 0, 0.26)';
+              }
+            }
+            ctx.fillRect(x, screenY, cellW, cellH);
+
+            // Baldosas especiales (Resbalosa y Pegajosa)
+            const st = specialTiles.get(tileKey(c, r));
+            if (st) {
+              if (st.type === 'slippery') {
+                ctx.fillStyle = `rgba(56, 189, 248, ${0.22 + pulseScale * 0.12})`;
+                ctx.fillRect(x + 2, screenY + 2, cellW - 4, cellH - 4);
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(x + cellW * 0.25, screenY + cellH * 0.7);
+                ctx.lineTo(x + cellW * 0.75, screenY + cellH * 0.3);
+                ctx.stroke();
+              } else if (st.type === 'sticky') {
+                ctx.fillStyle = `rgba(163, 255, 18, ${0.2 + pulseScale * 0.1})`;
+                ctx.fillRect(x + 2, screenY + 2, cellW - 4, cellH - 4);
+                ctx.fillStyle = '#a3ff12';
+                ctx.beginPath();
+                ctx.arc(x + cellW * 0.35, screenY + cellH * 0.4, 3, 0, Math.PI * 2);
+                ctx.arc(x + cellW * 0.68, screenY + cellH * 0.65, 2.5, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+
+            ctx.strokeStyle = player.combo >= 8
+              ? `rgba(254, 228, 64, ${0.14 + pulseScale * 0.14})`
+              : 'rgba(255, 255, 255, 0.09)';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x + 0.5, screenY + 0.5, cellW - 1, cellH - 1);
+          }
+
+          if (r > 2 && (r - 2) % 10 === 0) {
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+            ctx.font = '800 10px system-ui';
+            ctx.textAlign = 'left';
+            ctx.fillText(`${r - 2}m`, 6, screenY + cellH * 0.62);
+          }
+        }
+
+        // Cabina del DJ (Filas 0 y 1)
+        if (startRow <= 2) {
+          const djY = (0 - cameraRow) * cellH;
+          const djGrad = ctx.createLinearGradient(0, djY, W, djY + cellH * 2);
+          djGrad.addColorStop(0, stage.secondary);
+          djGrad.addColorStop(0.5, stage.primary);
+          djGrad.addColorStop(1, stage.secondary);
+          ctx.fillStyle = djGrad;
+          ctx.globalAlpha = 0.45 + pulseScale * 0.35;
+          ctx.fillRect(cellW * 0.5, djY + 4, cellW * 6, cellH * 1.8);
+          ctx.globalAlpha = 1;
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 12px system-ui';
+          ctx.textAlign = 'center';
+          ctx.fillText(`🎧 ${stage.name} • FRONT ROW (0m) 🎧`, W / 2, djY + cellH * 1.15);
+        }
+
+        // 2. Subwoofers (Cono vibrante y onda expansiva cada 2 beats)
+        subwoofers.forEach(sub => {
+          sub.pulse *= 0.86;
+          if (sub.row < startRow || sub.row > endRow) return;
+          const x = sub.col * cellW + cellW * 0.14;
+          const y = (sub.row - cameraRow) * cellH + cellH * 0.14;
+          const w = cellW * 0.72;
+          const h = cellH * 0.72;
+
+          ctx.fillStyle = '#141126';
+          ctx.strokeStyle = '#9b5de5';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(x, y, w, h, 8);
+          ctx.fill();
+          ctx.stroke();
+
+          const coneR = Math.min(w, h) * (0.28 + sub.pulse * 0.14 + pulseScale * 0.05);
+          ctx.beginPath();
+          ctx.arc(x + w / 2, y + h / 2, coneR, 0, Math.PI * 2);
+          ctx.fillStyle = sub.pulse > 0.2 ? '#fee440' : '#9b5de5';
+          ctx.fill();
+        });
+
+        // 3. Ravers del Festival
+        const timeSec = now * 0.005;
+        festivalDancers.forEach(fd => {
+          if (fd.row < startRow || fd.row > endRow) return;
+          const bounceAmp = npcConfig.festivalDancers.params.bounce.value / 100;
+          const bounceX = Math.sin(timeSec + fd.phase) * (cellW * 0.06);
+          const bounceY = Math.abs(Math.cos(timeSec * 1.4 + fd.phase)) * (cellH * bounceAmp);
+          const cx = (fd.col + 0.5) * cellW + bounceX;
+          const cy = (fd.row - cameraRow + 0.5) * cellH - bounceY;
+          const r = Math.min(cellW, cellH) * (0.27 + pulseScale * 0.04);
+
+          if (!SPRITES.drawNpc('festivalDancers', cx, cy, npcSize() * (1 + pulseScale * 0.06), npcVariant(fd.col, fd.row), 'down')) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.fillStyle = fd.color;
+            ctx.fill();
+            ctx.lineWidth = 1.8;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+            ctx.stroke();
+          }
+
+          if (fd.hasGlowstick) {
+            const gx = cx + Math.cos(timeSec * 2 + fd.phase) * (r * 0.95);
+            const gy = cy - r * 0.8 + Math.sin(timeSec * 2 + fd.phase) * 3;
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(gx - 3, gy);
+            ctx.lineTo(gx + 3, gy - 4);
+            ctx.stroke();
+          }
+        });
+
+        // 4. Trenes de Amigos
+        friendTrains.forEach(tr => {
+          if (tr.row < startRow || tr.row > endRow) return;
+          tr.visualStartCol += (tr.startCol - tr.visualStartCol) * 0.32;
+          const cy = (tr.row - cameraRow + 0.5) * cellH;
+          const r = Math.min(cellW, cellH) * (0.31 + pulseScale * 0.04);
+
+          const nextLeadCol = tr.dir > 0 ? tr.startCol + tr.length : tr.startCol - 1;
+          if (nextLeadCol >= 0 && nextLeadCol < COLS) {
+            ctx.strokeStyle = `rgba(255, 0, 127, ${0.25 + pulseScale * 0.35})`;
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([3, 3]);
+            ctx.strokeRect(nextLeadCol * cellW + 4, (tr.row - cameraRow) * cellH + 4, cellW - 8, cellH - 8);
+            ctx.setLineDash([]);
+          }
+
+          for (let i = 0; i < tr.length; i++) {
+            const cx = (tr.visualStartCol + i + 0.5) * cellW;
+            if (i < tr.length - 1) {
+              ctx.strokeStyle = '#ff007f';
+              ctx.lineWidth = 5;
+              ctx.beginPath();
+              ctx.moveTo(cx, cy);
+              ctx.lineTo(cx + cellW, cy);
+              ctx.stroke();
+            }
+            if (!SPRITES.drawNpc('friendTrains', cx, cy, npcSize() * (1 + pulseScale * 0.05), npcVariant(tr.row, i), tr.dir > 0 ? 'right' : 'left')) {
+              ctx.beginPath();
+              ctx.arc(cx, cy, r, 0, Math.PI * 2);
+              ctx.fillStyle = '#ff007f';
+              ctx.fill();
+              ctx.lineWidth = 2;
+              ctx.strokeStyle = '#ffffff';
+              ctx.stroke();
+            }
+          }
+        });
+
+        // 5. Ondas expansivas
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.radius += 0.14;
+          sw.alpha *= 0.9;
+          if (sw.alpha < 0.03) {
+            shockwaves.splice(i, 1);
+            continue;
+          }
+          const cx = (sw.col + 0.5) * cellW;
+          const cy = (sw.row - cameraRow + 0.5) * cellH;
+          ctx.beginPath();
+          ctx.arc(cx, cy, sw.radius * Math.min(cellW, cellH), 0, Math.PI * 2);
+          ctx.strokeStyle = sw.color;
+          ctx.globalAlpha = sw.alpha;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        // 6. Moshpits
+        moshPits.forEach(m => {
+          if (m.row < startRow - 2 || m.row > endRow + 2) return;
+          const cx = (m.col + 0.5) * cellW;
+          const cy = (m.row - cameraRow + 0.5) * cellH;
+          const rad = (m.expanded ? 1.45 : 0.65) * Math.min(cellW, cellH);
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.fillStyle = m.expanded ? 'rgba(255, 107, 0, 0.34)' : 'rgba(255, 107, 0, 0.13)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.setLineDash([5, 5]);
+          ctx.strokeStyle = '#ff6b00';
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          m.dancers.forEach((d, idx) => {
+            d.angle += m.expanded ? 0.09 : 0.04;
+            const orbitR = rad * 0.72;
+            const mdx = cx + Math.cos(d.angle) * orbitR;
+            const mdy = cy + Math.sin(d.angle) * orbitR;
+            if (!SPRITES.drawNpc('moshPits', mdx, mdy, npcSize() * 0.62, idx, 'down')) {
+              ctx.beginPath();
+              ctx.arc(mdx, mdy, Math.min(cellW, cellH) * 0.17, 0, Math.PI * 2);
+              ctx.fillStyle = idx % 2 === 0 ? '#ff6b00' : '#fee440';
+              ctx.fill();
+            }
+          });
+        });
+
+        // 7. Coleccionables en pista: Vinilos (💿) y Botellas de agua (H2O)
+        floorCollectibles.forEach(it => {
+          if (it.row < startRow || it.row > endRow) return;
+          const cx = (it.col + 0.5) * cellW;
+          const cy = (it.row - cameraRow + 0.5) * cellH;
+          const r = Math.min(cellW, cellH) * (0.27 + pulseScale * 0.05);
+
+          if (it.type === 'vinyl') {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(now * 0.004);
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            ctx.fillStyle = '#111827';
+            ctx.fill();
+            ctx.lineWidth = 2.2;
+            ctx.strokeStyle = '#fee440';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 0.42, 0, Math.PI * 2);
+            ctx.fillStyle = '#fee440';
+            ctx.fill();
+            ctx.restore();
+          } else {
+            ctx.fillStyle = '#00f5d4';
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#07070d';
+            ctx.font = '900 9.5px system-ui';
+            ctx.textAlign = 'center';
+            ctx.fillText('H2O', cx, cy + 3.5);
+          }
+        });
+
+        // 8. NPCs Quietos, Parejas, Escuadrones, Guardias y Variantes
+        quietNpcs.forEach(q => {
+          if (q.row < startRow || q.row > endRow) return;
+          const x = q.col * cellW + cellW * 0.18;
+          const y = (q.row - cameraRow) * cellH + cellH * 0.18;
+          const w = cellW * 0.64;
+          const h = cellH * 0.64;
+          if (!SPRITES.drawNpc('quietNpcs', (q.col + 0.5) * cellW, (q.row - cameraRow + 0.5) * cellH, npcSize(), npcVariant(q.col, q.row), 'down')) {
+            ctx.fillStyle = '#232538';
+            ctx.strokeStyle = '#8d99ae';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(x, y, w, h, 8);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = 'rgba(0, 245, 212, 0.8)';
+            ctx.fillRect(x + w * 0.34, y + h * 0.24, w * 0.32, h * 0.22);
+          }
+        });
+
+        danceCouples.forEach(cp => {
+          if (cp.row < startRow || cp.row > endRow) return;
+          const targetA = cp.targetA !== undefined ? cp.targetA : cp.colA;
+          const targetB = cp.targetB !== undefined ? cp.targetB : cp.colB;
+          cp.visualColA += (targetA - cp.visualColA) * 0.28;
+          cp.visualColB += (targetB - cp.visualColB) * 0.28;
+          const cy = (cp.row - cameraRow + 0.5) * cellH;
+          const ax = (cp.visualColA + 0.5) * cellW;
+          const bx = (cp.visualColB + 0.5) * cellW;
+          const r = Math.min(cellW, cellH) * 0.29;
+          ctx.strokeStyle = cp.state === 1 ? '#fee440' : 'rgba(255, 0, 127, 0.6)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(ax, cy);
+          ctx.lineTo(bx, cy);
+          ctx.stroke();
+          const cpVar = npcVariant(cp.row, 5);
+          if (!SPRITES.drawNpc('danceCouples', ax, cy, npcSize(), cpVar, ax <= bx ? 'right' : 'left')) {
+            ctx.beginPath();
+            ctx.arc(ax, cy, r, 0, Math.PI * 2);
+            ctx.fillStyle = '#ff007f';
+            ctx.fill();
+          }
+          if (!SPRITES.drawNpc('danceCouples', bx, cy, npcSize(), cpVar + 1, ax <= bx ? 'left' : 'right')) {
+            ctx.beginPath();
+            ctx.arc(bx, cy, r, 0, Math.PI * 2);
+            ctx.fillStyle = '#9b5de5';
+            ctx.fill();
+          }
+        });
+
+        syncSquads.forEach(sq => {
+          if (sq.baseRow < startRow - 2 || sq.baseRow > endRow + 2) return;
+          sq.offsets.forEach(off => {
+            const c = Math.max(0, Math.min(COLS - 1, sq.baseCol + off.dc + sq.stepDir));
+            const r = sq.baseRow + off.dr;
+            const cx = (c + 0.5) * cellW;
+            const cy = (r - cameraRow + 0.5) * cellH;
+            if (!SPRITES.drawNpc('syncSquads', cx, cy, npcSize(), npcVariant(sq.baseRow, 3), sq.stepDir > 0 ? 'right' : sq.stepDir < 0 ? 'left' : 'down')) {
+              ctx.beginPath();
+              ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.28, 0, Math.PI * 2);
+              ctx.fillStyle = '#fee440';
+              ctx.fill();
+            }
+          });
+        });
+
+        guards.forEach(g => {
+          if (g.row < startRow || g.row > endRow) return;
+          g.visualCol += (g.col - g.visualCol) * 0.3;
+          const x = g.visualCol * cellW + cellW * 0.14;
+          const y = (g.row - cameraRow) * cellH + cellH * 0.14;
+          if (!SPRITES.drawNpc('guards', g.visualCol * cellW + cellW * 0.5, (g.row - cameraRow + 0.5) * cellH, npcSize() * 1.08, npcVariant(g.row, 7), g.dir > 0 ? 'right' : 'left')) {
+            ctx.fillStyle = '#11131f';
+            ctx.strokeStyle = '#ff2a55';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.roundRect(x, y, cellW * 0.72, cellH * 0.72, 6);
+            ctx.fill();
+            ctx.stroke();
+          }
+        });
+
+        fanDancers.forEach(f => {
+          if (f.row < startRow || f.row > endRow) return;
+          const cx = (f.col + 0.5) * cellW;
+          const cy = (f.row - cameraRow + 0.5) * cellH;
+          if (!SPRITES.drawNpc('fanDancers', cx, cy, npcSize(), npcVariant(f.col, f.row), 'down')) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.28, 0, Math.PI * 2);
+            ctx.fillStyle = '#00bbf9';
+            ctx.fill();
+          }
+        });
+
+        cameraNpcs.forEach(cam => {
+          if (cam.row < startRow || cam.row > endRow) return;
+          const cx = (cam.col + 0.5) * cellW;
+          const cy = (cam.row - cameraRow + 0.5) * cellH;
+          if (!SPRITES.drawNpc('cameraNpcs', cx, cy, npcSize(), npcVariant(cam.col, cam.row), cam.dir > 0 ? 'right' : 'left')) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.27, 0, Math.PI * 2);
+            ctx.fillStyle = '#4cc9f0';
+            ctx.fill();
+          }
+        });
+
+        totemHolders.forEach(th => {
+          if (th.row < startRow || th.row > endRow) return;
+          const cx = (th.col + 0.5) * cellW;
+          const cy = (th.row - cameraRow + 0.5) * cellH;
+          ctx.strokeStyle = '#fff';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx, cy - cellH * 0.7);
+          ctx.stroke();
+          if (!SPRITES.drawNpc('totemHolders', cx, cy, npcSize(), npcVariant(th.col, th.row), 'down')) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.29, 0, Math.PI * 2);
+            ctx.fillStyle = th.color;
+            ctx.fill();
+          }
+        });
+
+        poiSpinners.forEach(ps => {
+          if (ps.row < startRow || ps.row > endRow) return;
+          ps.angle += 0.08;
+          const cx = (ps.col + 0.5) * cellW;
+          const cy = (ps.row - cameraRow + 0.5) * cellH;
+          if (!SPRITES.drawNpc('poiSpinners', cx, cy, npcSize(), npcVariant(ps.col, ps.row), 'down')) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.26, 0, Math.PI * 2);
+            ctx.fillStyle = '#b5179e';
+            ctx.fill();
+          }
+        });
+
+        spaceSnatchers.forEach(ss => {
+          if (ss.row < startRow || ss.row > endRow) return;
+          ss.visualCol += (ss.col - ss.visualCol) * 0.3;
+          const cx = (ss.visualCol + 0.5) * cellW;
+          const cy = (ss.row - cameraRow + 0.5) * cellH;
+          if (!SPRITES.drawNpc('spaceSnatchers', cx, cy, npcSize(), npcVariant(ss.row, 11), ss.dir > 0 ? 'right' : 'left')) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.28, 0, Math.PI * 2);
+            ctx.fillStyle = '#f72585';
+            ctx.fill();
+          }
+        });
+
+        drinkNpcs.forEach(dn => {
+          if (dn.row < startRow || dn.row > endRow) return;
+          const cx = (dn.col + 0.5) * cellW;
+          const cy = (dn.row - cameraRow + 0.5) * cellH;
+          if (!SPRITES.drawNpc('drinkNpcs', cx, cy, npcSize(), npcVariant(dn.col, dn.row), 'down')) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.26, 0, Math.PI * 2);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fill();
+          }
+        });
+
+        backToBackDuos.forEach(duo => {
+          if (duo.row < startRow || duo.row > endRow) return;
+          duo.visualA += (duo.colA - duo.visualA) * 0.3;
+          duo.visualB += (duo.colB - duo.visualB) * 0.3;
+          const cy = (duo.row - cameraRow + 0.5) * cellH;
+          [duo.visualA, duo.visualB].forEach((vc, idx) => {
+            if (!SPRITES.drawNpc('backToBackDuos', (vc + 0.5) * cellW, cy, npcSize(), npcVariant(duo.row, 13) + idx, idx === 0 ? 'left' : 'right')) {
+              ctx.beginPath();
+              ctx.arc((vc + 0.5) * cellW, cy, Math.min(cellW, cellH) * 0.27, 0, Math.PI * 2);
+              ctx.fillStyle = idx === 0 ? '#7209b7' : '#4361ee';
+              ctx.fill();
+            }
+          });
+        });
+
+        bucketCrews.forEach(cr => {
+          if (cr.row < startRow || cr.row > endRow) return;
+          const cy = (cr.row - cameraRow + 0.5) * cellH - (cr.bounce || 0) * 4;
+          for (let i = 0; i < 3; i++) {
+            if (!SPRITES.drawNpc('bucketCrews', (cr.startCol + i + 0.5) * cellW, cy, npcSize(), npcVariant(cr.row, 17) + i, 'down')) {
+              ctx.beginPath();
+              ctx.arc((cr.startCol + i + 0.5) * cellW, cy, Math.min(cellW, cellH) * 0.26, 0, Math.PI * 2);
+              ctx.fillStyle = '#ffbe0b';
+              ctx.fill();
+            }
+          }
+        });
+
+        mirrorNpcs.forEach(m => {
+          if (m.row < startRow || m.row > endRow) return;
+          m.flash *= 0.88;
+          m.visualCol += (m.col - m.visualCol) * 0.35;
+          m.visualRow += (m.row - m.visualRow) * 0.35;
+          const cx = (m.visualCol + 0.5) * cellW;
+          const cy = (m.visualRow - cameraRow + 0.5) * cellH;
+          if (SPRITES.drawNpc('mirrorNpcs', cx, cy, npcSize(), npcVariant(m.row, 19), 'down')) {
+            if (m.flash > 0.2) {
+              ctx.beginPath();
+              ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.42, 0, Math.PI * 2);
+              ctx.strokeStyle = '#ffffff';
+              ctx.lineWidth = 3;
+              ctx.stroke();
+            }
+          } else {
+            ctx.beginPath();
+            ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.3, 0, Math.PI * 2);
+            ctx.fillStyle = m.flash > 0.2 ? '#ffffff' : '#e0aaff';
+            ctx.fill();
+            ctx.fillStyle = '#07070d';
+            ctx.font = '900 9px system-ui';
+            ctx.textAlign = 'center';
+            ctx.fillText('M', cx, cy + 3);
+          }
+        });
+
+        // 9. Jugador con Animaciones Reactivas al Multiplicador de Combo
+        player.trail.forEach(tr => {
+          tr.alpha *= 0.88;
+          const tx = (tr.x + 0.5) * cellW;
+          const ty = (tr.y - cameraRow + 0.5) * cellH;
+          ctx.beginPath();
+          ctx.arc(tx, ty, Math.min(cellW, cellH) * (0.22 + comboIntensity * 0.08), 0, Math.PI * 2);
+          const trailCol = player.combo >= 8 ? '254, 228, 64' : player.combo >= 4 ? '255, 0, 127' : '0, 245, 212';
+          ctx.fillStyle = `rgba(${trailCol}, ${tr.alpha * 0.38})`;
+          ctx.fill();
+        });
+
+        // Desplazamiento de baile según pose y combo
+        const danceSwing = player.combo >= 3
+          ? Math.sin(now * 0.012 + player.dancePose) * (4 + comboIntensity * 6)
+          : 0;
+        const px = (player.visualX + 0.5) * cellW + danceSwing;
+        const py = (player.visualY - cameraRow + 0.5) * cellH - player.danceAnim * (5 + comboIntensity * 5);
+        const baseR = Math.min(cellW, cellH) * 0.35;
+        const r = baseR * (1 + pulseScale * (0.14 + comboIntensity * 0.1) + player.danceAnim * 0.16);
+
+        // Anillo orbital de combo alto (x5+)
+        if (player.combo >= 5) {
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(now * 0.006);
+          ctx.strokeStyle = player.combo >= 8 ? '#fee440' : stage.secondary;
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([6, 6]);
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 1.65, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.restore();
+        }
+
+        // Escudo visual de Shades
+        if (player.accessory && player.accessory.shield > 0) {
+          ctx.beginPath();
+          ctx.arc(px, py, r * 1.48, 0, Math.PI * 2);
+          ctx.strokeStyle = player.accessory.color;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+
+        ctx.shadowBlur = 16 + comboIntensity * 14;
+        ctx.shadowColor = player.combo >= 8 ? '#fee440' : '#00f5d4';
+        ctx.beginPath();
+        ctx.arc(px, py, r, 0, Math.PI * 2);
+        ctx.fillStyle = player.combo >= 8 ? '#fee440' : '#00f5d4';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // 10. Partículas
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const pt = particles[i];
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          pt.life -= 0.04;
+          if (pt.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          const screenPy = pt.y - cameraRow * cellH;
+          ctx.globalAlpha = pt.life;
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, screenPy, pt.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        ctx.restore();
+      }
+
+      renderHubUI();
+      renderSlotsAndHearts();
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
