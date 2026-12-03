@@ -1975,7 +1975,7 @@
           if (e) return e;
           e = { img: new Image(), state: 'loading' };
           e.img.onload = () => { e.state = 'ok'; };
-          e.img.onerror = () => { e.state = 'fail'; };
+          e.img.onerror = () => { e.state = 'fail'; console.warn('[SPRITES] No se pudo cargar:', src); };
           e.img.src = src;
           cache.set(src, e);
           return e;
@@ -2052,6 +2052,11 @@
       function npcSize() {
         return Math.min(cellW, cellH) * 1.05;
       }
+
+      // ---- Sprite del jugador ----
+      const PLAYER_SHEET = 'player1';        // 'player1' | 'player2' | 'player3' | 'player4' (hojas de manifest.js)
+      const PLAYER_SPRITE_SCALE = 1.0;       // 1.0 = mismo tamaño y densidad de píxel que los NPC (sube/baja para ajustar)
+      const playerFx = { lastCol: 3, lastRow: 102, moveUntil: 0, hurtUntil: 0, facing: 1 };
 
       function getActiveEffect() {
         if (!player.activeEffect) return null;
@@ -2641,6 +2646,7 @@
           return;
         }
 
+        playerFx.hurtUntil = performance.now() + 450;
         player.lives--;
         player.vibe = Math.max(25, player.vibe - 20);
         player.combo = 1;
@@ -3939,16 +3945,48 @@
           ctx.stroke();
         }
 
-        ctx.shadowBlur = 16 + comboIntensity * 14;
-        ctx.shadowColor = player.combo >= 8 ? '#fee440' : '#00f5d4';
-        ctx.beginPath();
-        ctx.arc(px, py, r, 0, Math.PI * 2);
-        ctx.fillStyle = player.combo >= 8 ? '#fee440' : '#00f5d4';
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#ffffff';
-        ctx.stroke();
-        ctx.shadowBlur = 0;
+        // Sprite del jugador desde la hoja del manifest (idle / walk / run / hurt).
+        // Si la hoja no carga, se dibuja el círculo original.
+        let playerSpriteDrawn = false;
+        {
+          if (player.col !== playerFx.lastCol || player.row !== playerFx.lastRow) {
+            if (player.col !== playerFx.lastCol) playerFx.facing = player.col > playerFx.lastCol ? 1 : -1;
+            playerFx.lastCol = player.col;
+            playerFx.lastRow = player.row;
+            playerFx.moveUntil = now + 260;
+          }
+          const isHurt = now < playerFx.hurtUntil;
+          const isMoving = now < playerFx.moveUntil;
+          const pAnim = isHurt ? 'hurt' : isMoving ? (player.combo >= 4 ? 'run' : 'walk') : 'idle';
+          const pFrameIdx = pAnim === 'idle' ? beatCount : Math.floor(now / 80);
+          const fr = SPRITES.sheetFrame(PLAYER_SHEET, pAnim, pFrameIdx);
+          if (fr) {
+            const dw = npcSize() * PLAYER_SPRITE_SCALE * (1 + pulseScale * 0.06);
+            const dh = dw * (fr.sh / fr.sw);
+            ctx.save();
+            ctx.translate(px, py);
+            if (playerFx.facing < 0) ctx.scale(-1, 1);
+            if (isHurt && Math.floor(now / 60) % 2 === 0) ctx.globalAlpha = 0.5;
+            ctx.shadowBlur = 16 + comboIntensity * 14;
+            ctx.shadowColor = player.combo >= 8 ? '#fee440' : '#00f5d4';
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(fr.img, fr.sx, fr.sy, fr.sw, fr.sh, -dw / 2, -dh / 2, dw, dh);
+            ctx.restore();
+            playerSpriteDrawn = true;
+          }
+        }
+        if (!playerSpriteDrawn) {
+          ctx.shadowBlur = 16 + comboIntensity * 14;
+          ctx.shadowColor = player.combo >= 8 ? '#fee440' : '#00f5d4';
+          ctx.beginPath();
+          ctx.arc(px, py, r, 0, Math.PI * 2);
+          ctx.fillStyle = player.combo >= 8 ? '#fee440' : '#00f5d4';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+        }
 
         // 10. Partículas
         for (let i = particles.length - 1; i >= 0; i--) {
