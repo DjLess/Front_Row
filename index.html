@@ -1533,8 +1533,8 @@
           waterDelta: -6,
           family: 'psychedelic',
           incompatibleWith: [],
-          desc: 'Reveals secrets on the floor and triggers psychedelic visuals (22s).',
-          useMsg: '🍄 PSYCHEDELICS! SECRETS + PSYCHO VISUALS (22s)'
+          desc: 'Reveals secrets on the floor and adds subtle psychedelic tint (22s).',
+          useMsg: '🍄 PSYCHEDELICS! SECRETS + SUBTLE TINT (22s)'
         },
         ecstasy: {
           id: 'ecstasy',
@@ -1594,7 +1594,6 @@
         }
       };
 
-      const CONSUMABLE_KEYS = Object.keys(CONSUMABLE_CATALOG);
       const FINDABLE_POOL = ['stimulants', 'psychedelics', 'ecstasy', 'alcohol', 'opioids', 'ketamine', 'marijuana', 'cigarettes', 'water'];
 
       const ACCESSORIES = [
@@ -2572,7 +2571,7 @@
       }
 
       // =========================================================================
-      // STATIC NPC PUSH & RETURN SYSTEM
+      // STATIC NPC PUSH, LANE CLEARANCE & RETURN SYSTEM
       // =========================================================================
       function getPushableStaticNpcs() {
         return [
@@ -2662,6 +2661,7 @@
           for (let k = 1; k < COLS; k++) {
             const c = npc.col + side * k;
             if (c < 0 || c >= COLS || (c === player.col && row === player.row)) break;
+            if (subwoofers.some(s => s.col === c && s.row === row)) break;
             const occupant = pushables.find(n => n !== npc && n.col === c && n.row === row);
             if (occupant) { chain.push(occupant); continue; }
             if (isCellBlockedByNpc(c, row)) break;
@@ -2735,6 +2735,26 @@
         bucketCrews = bucketCrews.filter(cr => !(cr.row === r && c >= cr.startCol && c < cr.startCol + 3));
       }
 
+      // Ensures no row has too many static blockers forming an annoying line/wall
+      function enforceCleanLanes(safeColsByRow) {
+        for (let r = GOAL_ROW + 1; r <= START_ROW - 1; r++) {
+          let staticBlockers = 0;
+          for (let c = 0; c < COLS; c++) {
+            if (isCellOccupiedStaticOnly(c, r)) staticBlockers++;
+          }
+          const maxAllowedPerRow = COLS - 2;
+          if (staticBlockers > maxAllowedPerRow) {
+            const safeSet = safeColsByRow.get(r) || new Set([3]);
+            for (let c = 0; c < COLS && staticBlockers > maxAllowedPerRow; c++) {
+              if (!safeSet.has(c) && isCellOccupiedStaticOnly(c, r)) {
+                clearStaticObstaclesAt(c, r);
+                staticBlockers--;
+              }
+            }
+          }
+        }
+      }
+
       function spawnSingerNpc(isSafe) {
         let acc = 0, start = null, end = null;
         for (const [name, frac] of SONG_FRACS) {
@@ -2757,12 +2777,13 @@
       }
 
       function ensureLevelSolvable(safeColsByRow) {
+        enforceCleanLanes(safeColsByRow);
         for (let r = GOAL_ROW; r <= START_ROW + 1; r++) {
           let blockedCount = 0;
           for (let c = 0; c < COLS; c++) {
             if (isCellOccupiedStaticOnly(c, r)) blockedCount++;
           }
-          if (blockedCount >= COLS) {
+          if (blockedCount >= COLS - 1) {
             const safeSet = safeColsByRow.get(r);
             clearStaticObstaclesAt(safeSet ? Array.from(safeSet)[0] : 3, r);
           }
@@ -2897,7 +2918,8 @@
       function spawnFriendRow(preferredRow = null, preferredDir = null) {
         const minL = Math.min(npcConfig.friendRows.params.minLen.value, npcConfig.friendRows.params.maxLen.value);
         const maxL = Math.max(npcConfig.friendRows.params.minLen.value, npcConfig.friendRows.params.maxLen.value);
-        const length = minL + Math.floor(Math.random() * (maxL - minL + 1));
+        // Cap column length to avoid tall blocking walls
+        const length = Math.min(3, minL + Math.floor(Math.random() * (maxL - minL + 1)));
         const dir = preferredDir !== null ? preferredDir : (Math.random() < 0.5 ? -1 : 1);
         const row = preferredRow !== null
           ? preferredRow
@@ -2945,7 +2967,6 @@
           player.intoxication = Math.max(0, player.intoxication - 20);
         }
 
-        // Ensure Cigarette is in inventory and must be consumed before starting the level
         if (!player.inventory.some(it => it.id === 'cigarettes')) {
           addConsumableToInventory('cigarettes', false);
         }
@@ -3051,7 +3072,7 @@
               subwoofers.push({ col: isSafe(0, r) ? 6 : 0, row: r, pulse: 0 });
             }
             if (npcConfig.friendTrains.enabled && r % npcConfig.friendTrains.params.everyRows.value === (4 % npcConfig.friendTrains.params.everyRows.value) && r < START_ROW - 3) {
-              const len = npcConfig.friendTrains.params.length.value;
+              const len = Math.min(3, npcConfig.friendTrains.params.length.value);
               friendTrains.push({ row: r, startCol: Math.floor(Math.random() * (COLS - len + 1)), visualStartCol: 0, length: len, dir: Math.random() < 0.5 ? 1 : -1, passed: false });
               friendTrains[friendTrains.length - 1].visualStartCol = friendTrains[friendTrains.length - 1].startCol;
               continue;
@@ -3111,8 +3132,8 @@
               mirrorNpcs.push({ col: c, visualCol: c, row: r, visualRow: r, flash: 0 });
             }
 
-            const quietProb = npcConfig.quietNpcs.enabled ? (npcConfig.quietNpcs.params.density.value / 100) : 0;
-            const dancerProb = npcConfig.festivalDancers.enabled ? (npcConfig.festivalDancers.params.density.value / 100) : 0;
+            const quietProb = npcConfig.quietNpcs.enabled ? (npcConfig.quietNpcs.params.density.value / 100) * 0.75 : 0;
+            const dancerProb = npcConfig.festivalDancers.enabled ? (npcConfig.festivalDancers.params.density.value / 100) * 0.75 : 0;
             for (let c = 0; c < COLS; c++) {
               if (r >= START_ROW - 2) continue;
               if (!isSafe(c, r) && !isCellBlockedByNpc(c, r)) {
@@ -3126,7 +3147,7 @@
           }
 
           if (npcConfig.friendRows.enabled) {
-            const totalRowsToSpawn = npcConfig.friendRows.params.count.value;
+            const totalRowsToSpawn = Math.min(2, npcConfig.friendRows.params.count.value);
             for (let i = 0; i < totalRowsToSpawn; i++) {
               const dir = i % 2 === 0 ? -1 : 1;
               const r = Math.max(GOAL_ROW + 6, Math.min(START_ROW - 6, Math.round(GOAL_ROW + 8 + (i + 0.5) * (34 / totalRowsToSpawn))));
@@ -3358,7 +3379,7 @@
           }
         });
 
-        // 2. Friend Columns
+        // 2. Friend Columns (safe push + automatic return so lanes stay clean)
         if (npcConfig.friendRows.enabled) {
           const rowStepFreq = (currentSongSection === 'drop' || currentSongSection === 'drop2')
             ? Math.max(1, npcConfig.friendRows.params.beatStep.value - 1)
@@ -3378,7 +3399,9 @@
               fr.row = nextLeadRow;
               const colCells = getFriendRowCells(fr);
               for (const npc of staticNpcs) {
-                if (npc.col === fr.col && colCells.some(cell => cell.row === npc.row)) pushNpcSideways(npc, fr);
+                if (npc.col === fr.col && colCells.some(cell => cell.row === npc.row)) {
+                  pushNpcSideways(npc, fr);
+                }
               }
             }
             restorePushedNpcs();
@@ -4182,9 +4205,10 @@
         const psicoActive = gameMode === 'level' && hasActiveEffect('psychedelics');
 
         ctx.save();
+        // Reduced psychedelic visual intensity: gentle slow hue shift and mild saturation
         if (psicoActive) {
-          const hueShift = Math.round((now * 0.14) % 360);
-          ctx.filter = `hue-rotate(${hueShift}deg) saturate(1.5)`;
+          const gentleHue = Math.round(Math.sin(now * 0.0012) * 35);
+          ctx.filter = `hue-rotate(${gentleHue}deg) saturate(1.18)`;
         }
         if (screenShake > 0.4) {
           ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
@@ -4296,19 +4320,19 @@
           ctx.restore();
         });
 
-        // 1c. Secrets revealed on the floor when Psychedelics are active
+        // 1c. Subtle secrets revealed on the floor when Psychedelics are active
         if (psicoActive) {
           for (let r = startRow; r <= endRow; r++) {
-            if (r > GOAL_ROW && r < START_ROW - 1 && r % 7 === 0) {
+            if (r > GOAL_ROW && r < START_ROW - 1 && r % 9 === 0) {
               const secretCol = (r * 3) % COLS;
               const sx = (secretCol + 0.5) * cellW;
               const sy = (r - cameraRow + 0.5) * cellH;
               ctx.save();
-              ctx.beginPath(); ctx.arc(sx, sy, Math.min(cellW, cellH) * 0.34, 0, Math.PI * 2);
-              ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 2.5;
-              ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
-              ctx.font = '15px system-ui'; ctx.textAlign = 'center';
-              ctx.fillText('🔮', sx, sy + 5);
+              ctx.globalAlpha = 0.7;
+              ctx.beginPath(); ctx.arc(sx, sy, Math.min(cellW, cellH) * 0.3, 0, Math.PI * 2);
+              ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 1.6; ctx.stroke();
+              ctx.font = '13px system-ui'; ctx.textAlign = 'center';
+              ctx.fillText('🔮', sx, sy + 4.5);
               ctx.restore();
             }
           }
@@ -4581,27 +4605,23 @@
         drinkNpcs.forEach(dn => {
           if (dn.row < startRow || dn.row > endRow) return;
           if (!SPRITES.drawNpc('drinkNpcs', (dn.col + 0.5) * cellW, (dn.row - cameraRow + 0.5) * cellH, npcSize(), npcVariant(dn.col, dn.row), crowdStageDir(dn.col, dn.row, 'up'))) {
-            ctx.beginPath(); ctx.arc((dn.col + 0.5) * cellW, (dn.row - cameraRow + 0.5) * cellH, Math.min(cellW, cellH) * 0.26, 0, Math.PI * 2); ctx.fillStyle = '#38bdf8'; ctx.fill();
+            ctx.beginPath(); ctx.arc((dn.col + 0.5) * cellW, (dn.row - cameraRow + 0.5) * cellH, Math.min(cellW, cellH) * 0.27, 0, Math.PI * 2); ctx.fillStyle = '#38bdf8'; ctx.fill();
           }
         });
 
         backToBackDuos.forEach(duo => {
           if (duo.row < startRow || duo.row > endRow) return;
           duo.visualA += (duo.colA - duo.visualA) * 0.3; duo.visualB += (duo.colB - duo.visualB) * 0.3;
-          const cy = (duo.row - cameraRow + 0.5) * cellH;
-          [duo.visualA, duo.visualB].forEach((vc, idx) => {
-            if (!SPRITES.drawNpc('backToBackDuos', (vc + 0.5) * cellW, cy, npcSize(), npcVariant(duo.row, 13) + idx, idx === 0 ? 'left' : 'right')) {
-              ctx.beginPath(); ctx.arc((vc + 0.5) * cellW, cy, Math.min(cellW, cellH) * 0.27, 0, Math.PI * 2); ctx.fillStyle = idx === 0 ? '#7209b7' : '#4361ee'; ctx.fill();
-            }
-          });
+          const cy = (duo.row - cameraRow + 0.5) * cellH, ax = (duo.visualA + 0.5) * cellW, bx = (duo.visualB + 0.5) * cellW, dVar = npcVariant(duo.row, 19);
+          if (!SPRITES.drawNpc('backToBackDuos', ax, cy, npcSize(), dVar, ax <= bx ? 'left' : 'right')) { ctx.beginPath(); ctx.arc(ax, cy, Math.min(cellW, cellH) * 0.27, 0, Math.PI * 2); ctx.fillStyle = '#7209b7'; ctx.fill(); }
+          if (!SPRITES.drawNpc('backToBackDuos', bx, cy, npcSize(), dVar + 1, ax <= bx ? 'right' : 'left')) { ctx.beginPath(); ctx.arc(bx, cy, Math.min(cellW, cellH) * 0.27, 0, Math.PI * 2); ctx.fillStyle = '#560bad'; ctx.fill(); }
         });
 
         bucketCrews.forEach(cr => {
           if (cr.row < startRow || cr.row > endRow) return;
-          const cy = (cr.row - cameraRow + 0.5) * cellH - (cr.bounce || 0) * 4;
           for (let i = 0; i < 3; i++) {
-            if (!SPRITES.drawNpc('bucketCrews', (cr.startCol + i + 0.5) * cellW, cy, npcSize(), npcVariant(cr.row, i + 17), 'up')) {
-              ctx.beginPath(); ctx.arc((cr.startCol + i + 0.5) * cellW, cy, Math.min(cellW, cellH) * 0.27, 0, Math.PI * 2); ctx.fillStyle = '#06d6a0'; ctx.fill();
+            if (!SPRITES.drawNpc('bucketCrews', (cr.startCol + i + 0.5) * cellW, (cr.row - cameraRow + 0.5) * cellH, npcSize(), npcVariant(cr.row, i + 7), crowdStageDir(cr.startCol + i, cr.row, 'up'))) {
+              ctx.beginPath(); ctx.arc((cr.startCol + i + 0.5) * cellW, (cr.row - cameraRow + 0.5) * cellH, Math.min(cellW, cellH) * 0.26, 0, Math.PI * 2); ctx.fillStyle = '#ffbe0b'; ctx.fill();
             }
           }
         });
@@ -4610,28 +4630,20 @@
           if (m.row < startRow || m.row > endRow) return;
           m.visualCol += (m.col - m.visualCol) * 0.32; m.visualRow += (m.row - m.visualRow) * 0.32;
           if (!SPRITES.drawNpc('mirrorNpcs', (m.visualCol + 0.5) * cellW, (m.visualRow - cameraRow + 0.5) * cellH, npcSize(), npcVariant(m.col, m.row), 'down')) {
-            ctx.beginPath(); ctx.arc((m.visualCol + 0.5) * cellW, (m.visualRow - cameraRow + 0.5) * cellH, Math.min(cellW, cellH) * 0.29, 0, Math.PI * 2); ctx.fillStyle = '#e0aaff'; ctx.fill();
+            ctx.beginPath(); ctx.arc((m.visualCol + 0.5) * cellW, (m.visualRow - cameraRow + 0.5) * cellH, Math.min(cellW, cellH) * 0.28, 0, Math.PI * 2); ctx.fillStyle = '#e0aaff'; ctx.fill();
           }
         });
 
-        syncSquads.forEach(sq => {
-          if (sq.baseRow < startRow - 2 || sq.baseRow > endRow + 2) return;
-          sq.offsets.forEach((off, idx) => {
-            const c = Math.max(0, Math.min(COLS - 1, sq.baseCol + off.dc + sq.stepDir)), r = sq.baseRow + off.dr;
-            if (!SPRITES.drawNpc('syncSquads', (c + 0.5) * cellW, (r - cameraRow + 0.5) * cellH, npcSize(), npcVariant(sq.baseRow, idx + 19), sq.stepDir < 0 ? 'left' : sq.stepDir > 0 ? 'right' : 'up')) {
-              ctx.beginPath(); ctx.arc((c + 0.5) * cellW, (r - cameraRow + 0.5) * cellH, Math.min(cellW, cellH) * 0.28, 0, Math.PI * 2); ctx.fillStyle = '#fee440'; ctx.fill();
-            }
-          });
-        });
-
+        // 8. Player & Particles
         drawPlayerAndParticles(now, cameraRow);
+
         ctx.restore();
       }
 
-      // Boot start menu
+      // Start on playable Hub
       renderStartMenuUI();
       renderSlotsAndHearts();
-      updateHUD();
+      enterPlayableHub('UNLOCK ITEMS AND CLIMB THE STAIRS');
       requestAnimationFrame(render);
     })();
   </script>
