@@ -705,6 +705,62 @@
       font-size: 9px;
     }
 
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #e4defa;
+      position: relative;
+    }
+
+    .toggle-row input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      flex: 0 0 auto;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #e4defa;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .toggle-row input:checked + .toggle-switch {
+      background: rgba(0, 245, 212, 0.35);
+      border-color: var(--neon-cyan);
+    }
+
+    .toggle-row input:checked + .toggle-switch::after {
+      transform: translateX(18px);
+      background: var(--neon-cyan);
+    }
+
     .menu-primary-actions {
       display: flex;
       flex-direction: column;
@@ -1214,6 +1270,12 @@
       <div class="zone-label">Zona 1 • Selecciona Nivel de Inicio</div>
       <div class="tour-preview" id="tourPreview"></div>
 
+      <label class="toggle-row" for="diagonalToggle" title="Swipe en diagonal. Teclado: Y U B N o numpad 7 9 1 3">
+        <span>↗ Movimiento diagonal</span>
+        <input type="checkbox" id="diagonalToggle">
+        <span class="toggle-switch"></span>
+      </label>
+
       <div class="menu-primary-actions">
         <button id="startBtn" type="button">JUGAR NIVEL 1</button>
         <div class="secondary-menu-row">
@@ -1303,6 +1365,7 @@
       const hubWalletDisplay = document.getElementById('hubWalletDisplay');
       const btnDevVinyls = document.getElementById('btnDevVinyls');
       const tourPreview = document.getElementById('tourPreview');
+      const diagonalToggle = document.getElementById('diagonalToggle');
 
       // =========================================================================
       // CATÁLOGO COMPLETO DE CONSUMIBLES (SIN CURVAS TEMPORALES NI TRAMOS)
@@ -1453,7 +1516,8 @@
         unlockedAcc: {},
         unlockedCon: { water: true, alcohol: true, cigarettes: true },
         equippedAccId: null,
-        startLevelIdx: 0
+        startLevelIdx: 0,
+        diagonalMoves: false
       };
 
       function saveHub() {
@@ -1462,7 +1526,8 @@
             vinyls: hubState.vinyls,
             unlockedAcc: hubState.unlockedAcc,
             unlockedCon: hubState.unlockedCon,
-            equippedAccId: hubState.equippedAccId
+            equippedAccId: hubState.equippedAccId,
+            diagonalMoves: hubState.diagonalMoves
           }));
         } catch (e) {}
       }
@@ -1478,6 +1543,7 @@
               hubState.unlockedCon = Object.assign({ water: true, alcohol: true, cigarettes: true }, d.unlockedCon);
             }
             hubState.equippedAccId = d.equippedAccId || null;
+            hubState.diagonalMoves = d.diagonalMoves === true;
           }
         } catch (e) {}
       }
@@ -1601,7 +1667,7 @@
         subwoofers: { label: 'Subwoofers (Onda & Empuje)', color: '#9b5de5', enabled: true, params: { everyRows: { label: 'Cada N filas', min: 5, max: 18, step: 1, value: 9 } } },
         festivalDancers: { label: 'Ravers Bailando', color: '#00f5d4', enabled: true, params: { density: { label: 'Densidad (%)', min: 10, max: 85, step: 5, value: 42 }, bounce: { label: 'Rebote', min: 0, max: 20, step: 2, value: 8 } } },
         quietNpcs: { label: 'Quietos (Celular)', color: '#8d99ae', enabled: true, params: { density: { label: 'Densidad (%)', min: 5, max: 55, step: 5, value: 22 } } },
-        friendTrains: { label: 'Trenes de Amigos (Lateral)', color: '#ff007f', enabled: true, params: { everyRows: { label: 'Cada N filas', min: 5, max: 16, step: 1, value: 8 }, length: { label: 'Largo (NPCs)', min: 2, max: 5, step: 1, value: 3 }, beatStep: { label: 'Vel. (cada N beats)', min: 1, max: 4, step: 1, value: 2 } } },
+        friendTrains: { label: 'Trenes de Amigos (Lateral)', color: '#ff007f', enabled: true, params: { everyRows: { label: 'Cada N filas', min: 5, max: 16, step: 1, value: 8 }, length: { label: 'Largo (NPCs)', min: 2, max: 5, step: 1, value: 3 }, beatStep: { label: 'Vel. (cada N beats)', min: 1, max: 4, step: 1, value: 3 } } },
         friendRows: { label: 'Columnas de Amigos (Frente / Salida)', color: '#ff4d94', enabled: true, params: { count: { label: 'Cantidad en pista', min: 1, max: 5, step: 1, value: 2 }, minLen: { label: 'Mín. NPCs', min: 3, max: 5, step: 1, value: 3 }, maxLen: { label: 'Máx. NPCs', min: 3, max: 5, step: 1, value: 4 }, beatStep: { label: 'Vel. (cada N beats)', min: 1, max: 4, step: 1, value: 2 } } },
         guards: { label: 'Guardias Patrullando', color: '#ff2a55', enabled: true, params: { everyRows: { label: 'Cada N filas', min: 6, max: 20, step: 1, value: 10 }, beatStep: { label: 'Vel. (cada N beats)', min: 1, max: 4, step: 1, value: 2 } } },
         danceCouples: { label: 'Parejas en Giro', color: '#9b5de5', enabled: true, params: { everyRows: { label: 'Cada N filas', min: 5, max: 15, step: 1, value: 7 }, beatStep: { label: 'Giro (cada N beats)', min: 1, max: 4, step: 1, value: 2 } } },
@@ -1615,7 +1681,8 @@
         drinkNpcs: { label: 'Spiller / Bartender', color: '#38bdf8', enabled: true, params: { everyRows: { label: 'Cada N filas', min: 5, max: 16, step: 1, value: 8 }, beatStep: { label: 'Derrame (cada N beats)', min: 2, max: 8, step: 1, value: 4 } } },
         backToBackDuos: { label: 'Dúo Back-to-Back', color: '#7209b7', enabled: true, params: { everyRows: { label: 'Cada N filas', min: 6, max: 20, step: 1, value: 11 }, beatStep: { label: 'Cambio (cada N beats)', min: 1, max: 4, step: 1, value: 2 } } },
         bucketCrews: { label: 'Crew Bucket Hat', color: '#ffbe0b', enabled: true, params: { everyRows: { label: 'Cada N filas', min: 8, max: 24, step: 1, value: 14 } } },
-        mirrorNpcs: { label: 'Espejo (Inverso)', color: '#e0aaff', enabled: true, params: { everyRows: { label: 'Cada N filas', min: 6, max: 22, step: 1, value: 10 } } }
+        mirrorNpcs: { label: 'Espejo (Inverso)', color: '#e0aaff', enabled: true, params: { everyRows: { label: 'Cada N filas', min: 6, max: 22, step: 1, value: 10 } } },
+        singer: { label: 'Cantante (Coro Vocal)', color: '#ff007f', enabled: true, params: {} }
       };
 
       function cloneDefaultNpcConfig() {
@@ -1629,6 +1696,9 @@
       const MUSIC_FOLDER = 'assets/music/';
       const MUSIC_INSTRUMENTS = ['kick', 'hat', 'clap', 'bass', 'lead'];
       const MUSIC_VOLUME = { kick: 0.9, hat: 0.65, clap: 0.72, bass: 0.72, lead: 0.55 };
+      // Sección de la canción donde se escucha el coro "vocal" (y donde aparece el cantante en el mapa)
+      const VOCAL_SECTION = 'break';
+      const VOCAL_VOLUME = 0.55;
       const SONG_FRACS = [['intro', 0.14], ['build', 0.07], ['drop', 0.25], ['break', 0.12], ['build', 0.07], ['drop2', 0.35]];
 
       const audio = {
@@ -1769,6 +1839,59 @@
             if (S === 'drop2' && bar % 2 === 1) l += 12;
             if (!this.playSample('lead', time)) this.playLead(mm, time, 440 * Math.pow(2, (l - 69) / 12));
           }
+          if (S === VOCAL_SECTION) this.vocalStep(m, step, bar, time, effectiveBpm);
+        },
+        // Coro vocal provisional: 3 notas por compás (pasos 0, 8 y 12) sobre las notas del lead del nivel
+        vocalStep(m, step, bar, time, bpm) {
+          const slot = step === 0 ? 0 : step === 8 ? 1 : step === 12 ? 2 : -1;
+          if (slot < 0) return;
+          const scale = Array.from(new Set(m.lead.filter(n => n > 0))).sort((a, b) => a - b);
+          if (!scale.length) return;
+          let note = scale[(bar * 3 + slot * 2) % scale.length];
+          while (note < 64) note += 12;
+          while (note > 80) note -= 12;
+          const sixteenth = 60 / bpm / 4;
+          const lens = [7, 3, 4];
+          const vowels = ['a', 'o', 'e', 'a', 'u', 'o'];
+          this.playVocal(time, 440 * Math.pow(2, (note - 69) / 12), lens[slot] * sixteenth, vowels[(bar * 3 + slot) % vowels.length]);
+        },
+        // Voz sintetizada: dientes de sierra con vibrato a través de 3 filtros de formantes (vocal a/o/e/u)
+        playVocal(time, freq, dur, vowel = 'a') {
+          if (!this.ctx) return;
+          const formants = ({ a: [800, 1150, 2900], o: [450, 800, 2830], e: [400, 1600, 2700], u: [325, 700, 2700] })[vowel] || [800, 1150, 2900];
+          const formantGain = [1, 0.55, 0.3];
+          const out = this.ctx.createGain();
+          out.gain.setValueAtTime(0.0001, time);
+          out.gain.exponentialRampToValueAtTime(VOCAL_VOLUME, time + 0.06);
+          out.gain.setValueAtTime(VOCAL_VOLUME, time + Math.max(0.07, dur - 0.12));
+          out.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+          out.connect(this.ctx.destination);
+          const src = this.ctx.createGain();
+          src.gain.value = 1.4;
+          formants.forEach((fq, i) => {
+            const bp = this.ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(fq, time);
+            bp.Q.value = 7 + i * 3;
+            const g = this.ctx.createGain();
+            g.gain.value = formantGain[i];
+            src.connect(bp); bp.connect(g); g.connect(out);
+          });
+          const lfo = this.ctx.createOscillator();
+          lfo.frequency.value = 5.4;
+          const lfoGain = this.ctx.createGain();
+          lfoGain.gain.value = 14;
+          lfo.connect(lfoGain);
+          [-6, 6].forEach(d => {
+            const osc = this.ctx.createOscillator();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, time);
+            osc.detune.setValueAtTime(d, time);
+            lfoGain.connect(osc.detune);
+            osc.connect(src);
+            osc.start(time); osc.stop(time + dur + 0.02);
+          });
+          lfo.start(time); lfo.stop(time + dur + 0.02);
         },
         playKick(time) {
           const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
@@ -2171,6 +2294,7 @@
       let backToBackDuos = [];
       let bucketCrews = [];
       let mirrorNpcs = [];
+      let singerNpcs = [];
       let floorCollectibles = [];
       let particles = [];
       let shockwaves = [];
@@ -2232,6 +2356,7 @@
         backToBackDuos = [];
         bucketCrews = [];
         mirrorNpcs = [];
+        singerNpcs = [];
         floorCollectibles = [];
         particles = [];
         shockwaves = [];
@@ -2349,6 +2474,7 @@
         if (backToBackDuos.some(duo => duo.row === r && (duo.colA === c || duo.colB === c))) return true;
         if (bucketCrews.some(cr => cr.row === r && c >= cr.startCol && c < cr.startCol + 3)) return true;
         if (mirrorNpcs.some(m => m.col === c && m.row === r)) return true;
+        if (singerNpcs.some(sg => sg.col === c && sg.row === r)) return true;
         return false;
       }
 
@@ -2410,6 +2536,37 @@
         return false;
       }
 
+      // Empuje lateral de la multitud al paso del tren vertical: el NPC se corre a un costado (misma fila),
+      // empujando en cadena a los NPC vecinos si hace falta; luego restorePushedNpcs() los devuelve a su lugar.
+      function pushNpcSideways(npc, fr) {
+        const row = npc.row;
+        const pushables = getPushableStaticNpcs();
+        let best = null;
+        for (const side of (npc.col >= COLS / 2 ? [1, -1] : [-1, 1])) {
+          const chain = [npc];
+          let ok = false;
+          for (let k = 1; k < COLS; k++) {
+            const c = npc.col + side * k;
+            if (c < 0 || c >= COLS || (c === player.col && row === player.row)) break;
+            const occupant = pushables.find(n => n !== npc && n.col === c && n.row === row);
+            if (occupant) { chain.push(occupant); continue; }
+            if (isCellBlockedByNpc(c, row)) break;
+            ok = true;
+            break;
+          }
+          if (ok && (!best || chain.length < best.chain.length)) best = { side, chain };
+        }
+        if (!best) return pushNpcAside(npc, fr);
+        for (let j = best.chain.length - 1; j >= 0; j--) {
+          const n = best.chain[j];
+          if (n.homeCol === undefined) { n.homeCol = n.col; n.homeRow = n.row; }
+          n.col += best.side;
+          n.pushedByRow = fr;
+          n.returnWaitBeats = 2;
+        }
+        return true;
+      }
+
       function restorePushedNpcs() {
         for (const npc of getPushableStaticNpcs()) {
           if (npc.homeCol === undefined) continue;
@@ -2464,6 +2621,28 @@
         bucketCrews = bucketCrews.filter(cr => !(cr.row === r && c >= cr.startCol && c < cr.startCol + 3));
       }
 
+      // Cantante con micrófono: aparece en la fila del mapa que corresponde al momento del coro vocal
+      function spawnSingerNpc(isSafe) {
+        let acc = 0, start = null, end = null;
+        for (const [name, frac] of SONG_FRACS) {
+          if (name === VOCAL_SECTION && start === null) { start = acc; end = acc + frac; }
+          acc += frac;
+        }
+        if (start === null) return;
+        const baseRow = START_ROW - Math.round(LEVEL_STEPS * ((start + end) / 2));
+        for (const off of [0, -1, 1, -2, 2]) {
+          const r = baseRow + off;
+          if (r < GOAL_ROW + 3 || r > START_ROW - 3) continue;
+          for (const c of [5, 1, 4, 2, 6, 0]) {
+            if (isSafe(c, r)) continue;
+            clearStaticObstaclesAt(c, r);
+            if (isCellBlockedByNpc(c, r) || moshPits.some(mp => mp.col === c && mp.row === r)) continue;
+            singerNpcs.push({ col: c, row: r });
+            return;
+          }
+        }
+      }
+
       function ensureLevelSolvable(safeColsByRow) {
         for (let r = GOAL_ROW; r <= START_ROW + 1; r++) {
           let blockedCount = 0;
@@ -2503,6 +2682,12 @@
         });
         startBtn.textContent = `JUGAR NIVEL ${hubState.startLevelIdx + 1}`;
       }
+
+      diagonalToggle.checked = hubState.diagonalMoves;
+      diagonalToggle.addEventListener('change', () => {
+        hubState.diagonalMoves = diagonalToggle.checked;
+        saveHub();
+      });
 
       btnDevVinyls.addEventListener('click', () => {
         hubState.vinyls += 50;
@@ -2680,6 +2865,7 @@
           backToBackDuos = [];
           bucketCrews = [];
           mirrorNpcs = [];
+          singerNpcs = [];
           floorCollectibles = [];
           particles = [];
           shockwaves = [];
@@ -2738,7 +2924,7 @@
             }
 
             if (npcConfig.subwoofers.enabled && r % npcConfig.subwoofers.params.everyRows.value === 3 && r < START_ROW - 3) {
-              subwoofers.push({ col: isSafe(1, r) ? 5 : 1, row: r, pulse: 0 });
+              subwoofers.push({ col: isSafe(0, r) ? 6 : 0, row: r, pulse: 0 });
             }
             if (npcConfig.friendTrains.enabled && r % npcConfig.friendTrains.params.everyRows.value === (4 % npcConfig.friendTrains.params.everyRows.value) && r < START_ROW - 3) {
               const len = npcConfig.friendTrains.params.length.value;
@@ -2824,7 +3010,23 @@
             }
           }
 
+          if (npcConfig.singer.enabled) spawnSingerNpc(isSafe);
+
           if (ensureLevelSolvable(safeColsByRow)) break;
+        }
+
+        // Garantía final: siempre debe existir un camino desde el inicio hasta el Front Row
+        if (!hasPathToFrontRow()) {
+          safeColsByRow.forEach((cols, r) => cols.forEach(c => {
+            clearStaticObstaclesAt(c, r);
+            singerNpcs = singerNpcs.filter(sg => !(sg.col === c && sg.row === r));
+          }));
+          if (!hasPathToFrontRow()) {
+            for (let r = GOAL_ROW; r <= START_ROW + 1; r++) {
+              clearStaticObstaclesAt(3, r);
+              singerNpcs = singerNpcs.filter(sg => !(sg.col === 3 && sg.row === r));
+            }
+          }
         }
 
         stageLabel.textContent = stage.name;
@@ -3043,16 +3245,17 @@
               const fr = friendRows[i];
               const nextLeadRow = fr.row + fr.dir;
               const tailRowAfterStep = nextLeadRow - fr.dir * (fr.length - 1);
-              if ((fr.dir === -1 && tailRowAfterStep < GOAL_ROW) || (fr.dir === 1 && tailRowAfterStep > START_ROW)) {
-                friendRows.splice(i, 1); spawnFriendRow(); continue;
+              // Al llegar a un extremo del mapa el tren cumplió su propósito y desaparece
+              if ((fr.dir === -1 && nextLeadRow <= GOAL_ROW) || (fr.dir === 1 && nextLeadRow >= START_ROW)) {
+                friendRows.splice(i, 1); continue;
               }
-              if (subwoofers.some(s => s.row === nextLeadRow && s.col === fr.col)) {
+              if (subwoofers.some(s => s.row === nextLeadRow && s.col === fr.col) || singerNpcs.some(sg => sg.row === nextLeadRow && sg.col === fr.col)) {
                 fr.dir *= -1; fr.row = tailRowAfterStep + fr.dir; continue;
               }
               fr.row = nextLeadRow;
               const colCells = getFriendRowCells(fr);
               for (const npc of staticNpcs) {
-                if (npc.col === fr.col && colCells.some(cell => cell.row === npc.row)) pushNpcAside(npc, fr);
+                if (npc.col === fr.col && colCells.some(cell => cell.row === npc.row)) pushNpcSideways(npc, fr);
               }
             }
             restorePushedNpcs();
@@ -3060,7 +3263,7 @@
         }
 
         // 3. Trenes de Amigos
-        const trainMoveFreq = (currentSongSection === 'drop' || currentSongSection === 'drop2') ? 1 : npcConfig.friendTrains.params.beatStep.value;
+        const trainMoveFreq = (currentSongSection === 'drop' || currentSongSection === 'drop2') ? Math.max(1, npcConfig.friendTrains.params.beatStep.value - 1) : npcConfig.friendTrains.params.beatStep.value;
         if (beatCount % trainMoveFreq === 0) {
           friendTrains.forEach(train => {
             train.startCol += train.dir;
@@ -3291,6 +3494,20 @@
         spawnShockwave(player.col, player.row, stage.primary);
         spawnParticles(player.col, player.row, stage.primary, 16);
         if (showHype) showToast('🎧 ¡A BAILAR AL FRONT ROW!', stage.primary);
+        applyStartingCigarette();
+      }
+
+      // Buff del personaje: siempre fuma un cigarro al partir el nivel (efecto del ítem Cigarros, sin gastar inventario)
+      function applyStartingCigarette() {
+        if (gameMode !== 'level') return;
+        const def = CONSUMABLE_CATALOG.cigarettes;
+        if (!def) return;
+        const effect = { id: def.id, name: def.name, emoji: def.emoji, color: def.color, endsAt: performance.now() + def.durationSec * 1000 };
+        const idx = player.activeEffects.findIndex(ef => ef.id === def.id);
+        if (idx !== -1) player.activeEffects[idx] = effect; else player.activeEffects.push(effect);
+        spawnParticles(player.col, player.row, def.color, 16);
+        updateActiveEffectsUI();
+        setTimeout(() => showToast(`${def.emoji} BUFF DEL PERSONAJE: DOBLE SALTO (${def.durationSec}s)`, def.color), 450);
       }
 
       // =========================================================================
@@ -3470,6 +3687,7 @@
         const t = e.changedTouches[0];
         const dx = t.clientX - touchStartX, dy = t.clientY - touchStartY;
         if (Math.hypot(dx, dy) < 24) handlePlayerAction('tap');
+        else if (hubState.diagonalMoves && Math.min(Math.abs(dx), Math.abs(dy)) >= Math.max(Math.abs(dx), Math.abs(dy)) * 0.414) handlePlayerAction('move', dx > 0 ? 1 : -1, dy > 0 ? 1 : -1);
         else if (Math.abs(dx) > Math.abs(dy)) handlePlayerAction('move', dx > 0 ? 1 : -1, 0);
         else handlePlayerAction('move', 0, dy > 0 ? 1 : -1);
       }, { passive: false });
@@ -3491,6 +3709,11 @@
           e.preventDefault();
           cycleSelectedConsumable();
           return;
+        }
+
+        if (hubState.diagonalMoves) {
+          const dk = ({ y: [-1, -1], u: [1, -1], b: [-1, 1], n: [1, 1] })[k] || ({ '7': [-1, -1], '9': [1, -1], '1': [-1, 1], '3': [1, 1] })[e.key];
+          if (dk) { handlePlayerAction('move', dk[0], dk[1]); return; }
         }
 
         if (e.key === 'ArrowUp' || k === 'w') handlePlayerAction('move', 0, -1);
@@ -4059,7 +4282,7 @@
         });
 
         // 4. Trenes
-        const trainMoveFreqDraw = (currentSongSection === 'drop' || currentSongSection === 'drop2') ? 1 : npcConfig.friendTrains.params.beatStep.value;
+        const trainMoveFreqDraw = (currentSongSection === 'drop' || currentSongSection === 'drop2') ? Math.max(1, npcConfig.friendTrains.params.beatStep.value - 1) : npcConfig.friendTrains.params.beatStep.value;
         friendTrains.forEach(tr => {
           if (tr.row < startRow || tr.row > endRow) return;
           if (nextBeatCount % trainMoveFreqDraw === 0) {
@@ -4187,6 +4410,43 @@
           if (th.row < startRow || th.row > endRow) return;
           if (!SPRITES.drawNpc('totemHolders', (th.col + 0.5) * cellW, (th.row - cameraRow + 0.5) * cellH, npcSize(), npcVariant(th.col, th.row), 'up')) {
             ctx.beginPath(); ctx.arc((th.col + 0.5) * cellW, (th.row - cameraRow + 0.5) * cellH, Math.min(cellW, cellH) * 0.29, 0, Math.PI * 2); ctx.fillStyle = th.color; ctx.fill();
+          }
+        });
+
+        singerNpcs.forEach(sg => {
+          if (sg.row < startRow || sg.row > endRow) return;
+          const cx = (sg.col + 0.5) * cellW, cy = (sg.row - cameraRow + 0.5) * cellH;
+          const sz = npcSize();
+          const singing = gameMode === 'level' && currentSongSection === VOCAL_SECTION;
+          const bob = singing ? Math.abs(Math.sin(now * 0.012)) * sz * 0.06 : 0;
+          const glow = ctx.createRadialGradient(cx, cy, 2, cx, cy, sz * 0.95);
+          glow.addColorStop(0, singing ? 'rgba(255, 0, 127, 0.45)' : 'rgba(255, 0, 127, 0.18)');
+          glow.addColorStop(1, 'rgba(255, 0, 127, 0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath(); ctx.arc(cx, cy, sz * 0.95, 0, Math.PI * 2); ctx.fill();
+          if (!SPRITES.drawNpc('singer', cx, cy - bob, sz, 1, 'down') && !SPRITES.drawNpc('festivalDancers', cx, cy - bob, sz, 1, 'down')) {
+            ctx.beginPath(); ctx.arc(cx, cy - bob, sz * 0.28, 0, Math.PI * 2); ctx.fillStyle = '#ff007f'; ctx.fill();
+          }
+          // Micrófono (cerca de la boca al cantar)
+          const mx = cx + sz * (singing ? 0.14 : 0.2), my = cy + sz * (singing ? -0.02 : 0.04) - bob;
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = '#2b2b3a'; ctx.lineWidth = Math.max(2, sz * 0.05);
+          ctx.beginPath(); ctx.moveTo(mx, my + sz * 0.13); ctx.lineTo(mx, my + sz * 0.02); ctx.stroke();
+          ctx.fillStyle = '#e8ebff'; ctx.strokeStyle = '#ff007f'; ctx.lineWidth = Math.max(1.5, sz * 0.03);
+          ctx.beginPath(); ctx.arc(mx, my, sz * 0.065, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.restore();
+          if (singing) {
+            ctx.save();
+            ctx.font = `900 ${Math.round(sz * 0.26)}px system-ui`;
+            ctx.textAlign = 'center';
+            for (let i = 0; i < 3; i++) {
+              const ph = (now * 0.0007 + i / 3) % 1;
+              ctx.globalAlpha = 1 - ph;
+              ctx.fillStyle = i % 2 ? '#fee440' : '#ff4d94';
+              ctx.fillText(i % 2 ? '♫' : '♪', cx + sz * (0.18 + 0.12 * Math.sin(ph * 6 + i)), cy - sz * (0.3 + 0.5 * ph));
+            }
+            ctx.restore();
           }
         });
 
