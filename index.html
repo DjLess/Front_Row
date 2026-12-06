@@ -42,52 +42,122 @@
       z-index: 1;
     }
 
-    /* Top HUD */
+    /* Top HUD — Arcade / Rhythm Vertical Mobile */
     #hud {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      padding: 10px 14px 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      pointer-events: none;
-      z-index: 12;
-      background: linear-gradient(to bottom, rgba(7, 7, 13, 0.94) 0%, rgba(7, 7, 13, 0) 100%);
-    }
-
-    .hud-group {
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 6px;
+      pointer-events: none;
+      z-index: 12;
+      background: linear-gradient(to bottom, rgba(7, 7, 13, 0.90) 0%, rgba(7, 7, 13, 0.45) 72%, rgba(7, 7, 13, 0) 100%);
     }
 
-    .hud-label {
-      font-size: 9.5px;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      opacity: 0.78;
-    }
-
-    .hud-value {
-      font-size: 17px;
-      font-weight: 800;
-      text-shadow: 0 0 12px rgba(0, 245, 212, 0.55);
-    }
-
-    .hud-sub-row {
+    .hud-arcade-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
-      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .hud-arcade-stats {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+      overflow: hidden;
+    }
+
+    .arcade-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(14, 11, 30, 0.92);
+      border: 1.5px solid rgba(0, 245, 212, 0.45);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65), inset 0 0 8px rgba(0, 245, 212, 0.08);
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      white-space: nowrap;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .arcade-chip .chip-lbl {
+      font-size: 8.5px;
+      font-weight: 800;
+      opacity: 0.72;
+      text-transform: uppercase;
+    }
+
+    .arcade-chip.dist {
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      text-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
+    }
+
+    .arcade-chip.timer {
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .arcade-chip.timer.timer-warn {
+      background: rgba(255, 42, 85, 0.34);
+      border-color: #ff2a55;
+      color: #ffccd5;
+      animation: pulseWarn 0.55s infinite alternate;
+    }
+
+    .arcade-chip.vinyl {
+      border-color: rgba(254, 228, 64, 0.6);
+      color: var(--neon-amber);
+    }
+
+    .arcade-chip.combo-mini {
+      border-color: rgba(255, 0, 127, 0.5);
+      color: #ff85c0;
+      font-size: 10.5px;
+      padding: 4px 6px;
+    }
+
+    .arcade-chip.hud-pop {
+      animation: hudChipPop 0.26s ease-out;
+    }
+
+    @keyframes hudChipPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.18); box-shadow: 0 0 16px rgba(0, 245, 212, 0.85); }
+      100% { transform: scale(1); }
+    }
+
+    .hud-secondary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .hud-stage-tag {
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: rgba(244, 244, 248, 0.78);
+      white-space: nowrap;
     }
 
     .pill-badge {
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
-      letter-spacing: 1px;
-      padding: 2px 8px;
+      letter-spacing: 0.9px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(0, 245, 212, 0.14);
       border: 1px solid rgba(0, 245, 212, 0.35);
@@ -114,13 +184,6 @@
       color: var(--neon-amber);
     }
 
-    .pill-badge.timer-warn {
-      background: rgba(255, 42, 85, 0.28);
-      border-color: #ff2a55;
-      color: #ffccd5;
-      animation: pulseWarn 0.6s infinite alternate;
-    }
-
     @keyframes pulseWarn {
       from { transform: scale(1); }
       to { transform: scale(1.08); }
@@ -130,77 +193,151 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      flex: 1;
+      max-width: 185px;
     }
 
     .meter-row {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
-    .meter-tag {
-      font-size: 9px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      min-width: 58px;
+    .meter-icon {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      line-height: 1;
+      filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.85));
     }
 
     .meter-track {
-      width: 96px;
-      height: 7px;
-      background: rgba(255, 255, 255, 0.15);
+      position: relative;
+      flex: 1;
+      height: 14px;
+      background: rgba(7, 7, 13, 0.86);
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.7);
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    #vibeBarFill {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, #38bdf8, var(--neon-cyan));
-      transition: width 0.12s ease-out;
+    .meter-track::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, transparent 0, transparent calc(25% - 1px), rgba(255, 255, 255, 0.28) calc(25% - 1px), rgba(255, 255, 255, 0.28) 25%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .meter-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+      text-shadow: 0 1px 2px #000, 0 0 5px #000;
+      z-index: 2;
     }
 
     #intoxBarFill {
       width: 0%;
       height: 100%;
-      background: linear-gradient(90deg, var(--neon-amber), var(--neon-orange), var(--neon-pink));
+      background: linear-gradient(90deg, #facc15, #fb923c, #ff2a55);
       transition: width 0.12s ease-out;
     }
 
-    /* Slot HUD Row (Accessories + Menu Button) */
+    .meter-track.intox-high {
+      border-color: #ff2a55;
+      animation: meterAlert 0.5s infinite alternate;
+    }
+
+    .meter-track.bar-flash {
+      animation: barFlashAnim 0.32s ease-out;
+    }
+
+    @keyframes barFlashAnim {
+      0% { transform: scale(1); box-shadow: 0 0 0 rgba(255, 0, 127, 0); }
+      45% { transform: scale(1.06); box-shadow: 0 0 16px rgba(255, 0, 127, 0.95); border-color: #ff007f; }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes meterAlert {
+      from { box-shadow: 0 0 6px rgba(255, 42, 85, 0.4); }
+      to { box-shadow: 0 0 16px rgba(255, 42, 85, 1); }
+    }
+
+    /* Bottle icon (water) used in the HUD / inventory */
+    .bottle-svg {
+      display: block;
+    }
+
+    /* Bottom Arcade Dock: positioned BELOW the beat bar */
     #necroHudRow {
       position: fixed;
-      top: 76px;
-      left: 12px;
-      right: 12px;
+      left: 8px;
+      right: 8px;
+      bottom: calc(8px + env(safe-area-inset-bottom, 0px));
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
+      justify-content: center;
+      align-items: stretch;
+      gap: 7px;
       pointer-events: none;
-      z-index: 12;
+      z-index: 15;
     }
 
     #itemSlotsPanel {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       pointer-events: auto;
     }
 
+    .dock-vinyl-btn {
+      pointer-events: auto;
+      width: 56px;
+      height: 62px;
+      flex: 0 0 auto;
+      background: rgba(14, 10, 30, 0.94);
+      border: 1.5px solid rgba(254, 228, 64, 0.75);
+      color: var(--neon-amber);
+      border-radius: 12px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+    }
+
+    .dock-vinyl-btn:active {
+      transform: scale(0.94);
+    }
+
     .necro-slot {
-      width: 68px;
-      min-height: 64px;
-      background: rgba(14, 10, 30, 0.88);
-      border: 1.5px solid rgba(155, 93, 229, 0.42);
-      border-radius: 11px;
-      padding: 5px 4px;
+      width: 58px;
+      height: 62px;
+      background: rgba(14, 10, 30, 0.92);
+      border: 1.5px solid rgba(155, 93, 229, 0.45);
+      border-radius: 12px;
+      padding: 4px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
       transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
       cursor: pointer;
+      position: relative;
     }
 
     .necro-slot.has-item {
@@ -218,7 +355,7 @@
     }
 
     .necro-slot-title {
-      font-size: 7.5px;
+      font-size: 7px;
       font-weight: 800;
       letter-spacing: 0.6px;
       text-transform: uppercase;
@@ -226,16 +363,17 @@
     }
 
     .necro-slot-icon {
-      font-size: 19px;
-      line-height: 1.1;
+      font-size: 18px;
+      line-height: 1.05;
     }
 
     .necro-slot-sub {
-      font-size: 8px;
-      font-weight: 800;
+      font-size: 7.5px;
+      font-weight: 900;
       color: #e4defa;
       text-align: center;
       line-height: 1.05;
+      text-transform: uppercase;
     }
 
     #hudMenuTrigger {
@@ -244,10 +382,10 @@
       border: 1.5px solid rgba(0, 245, 212, 0.48);
       color: var(--neon-cyan);
       border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 11px;
+      padding: 4px 10px;
+      font-size: 15px;
       font-weight: 900;
-      letter-spacing: 0.8px;
+      letter-spacing: 0;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
     }
@@ -268,10 +406,10 @@
       border: 1.5px solid rgba(254, 228, 64, 0.48);
       color: var(--neon-amber);
       border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 11px;
+      padding: 4px 10px;
+      font-size: 15px;
       font-weight: 900;
-      letter-spacing: 0.6px;
+      letter-spacing: 0;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
     }
@@ -343,69 +481,104 @@
       opacity: 0.78;
     }
 
-    /* Item Column (left, grows bottom-up; most recently picked item is at the bottom) */
+    /* Item Column: horizontal inventory inside the bottom dock (under beat bar) */
     #itemColumn {
-      position: fixed;
-      left: 8px;
-      bottom: 66px;
-      max-height: calc(100vh - 230px);
       display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      gap: 6px;
-      overflow: hidden;
-      z-index: 26;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 7px;
       pointer-events: none;
     }
 
     .inv-item {
       pointer-events: auto;
-      width: 54px;
-      height: 54px;
+      width: 64px;
+      height: 62px;
       flex: 0 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 1px;
-      background: rgba(14, 10, 30, 0.9);
-      border: 1.5px solid rgba(251, 146, 60, 0.6);
+      justify-content: space-between;
+      padding: 4px 4px;
+      background: rgba(14, 10, 30, 0.94);
+      border: 1.5px solid rgba(251, 146, 60, 0.65);
       border-radius: 12px;
       color: #e4defa;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
       cursor: pointer;
-      transition: transform 0.1s;
+      transition: transform 0.1s, box-shadow 0.15s;
+      position: relative;
+      overflow: hidden;
     }
 
     .inv-item.selected {
-      box-shadow: 0 0 14px rgba(0, 245, 212, 0.55), 0 4px 14px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 0 14px rgba(0, 245, 212, 0.6), 0 4px 14px rgba(0, 0, 0, 0.75);
+    }
+
+    .inv-item.holding {
+      transform: scale(0.95);
+    }
+
+    .inv-hold-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--neon-amber);
+      transition: width 2s linear;
+      pointer-events: none;
+    }
+
+    .inv-item.holding .inv-hold-bar {
+      width: 100%;
     }
 
     .inv-item.tut-highlight {
       animation: cigPulseHighlight 0.75s infinite alternate;
       border-width: 2.5px;
-      border-color: #fb923c !important;
+      border-color: #22d3ee !important;
       z-index: 28;
     }
 
     @keyframes cigPulseHighlight {
-      from { transform: scale(1); box-shadow: 0 0 12px rgba(251, 146, 60, 0.65); }
-      to { transform: scale(1.1); box-shadow: 0 0 24px rgba(251, 146, 60, 1); }
+      from { transform: scale(1); box-shadow: 0 0 12px rgba(34, 211, 238, 0.65); }
+      to { transform: scale(1.1); box-shadow: 0 0 24px rgba(34, 211, 238, 1); }
     }
 
     .inv-item:active {
-      transform: scale(0.92);
-    }
-
-    .inv-item-icon {
-      font-size: 22px;
-      line-height: 1.05;
+      transform: scale(0.93);
     }
 
     .inv-item-name {
-      max-width: 50px;
-      font-size: 7.5px;
+      max-width: 58px;
+      font-size: 7px;
       font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      opacity: 0.78;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .inv-item-icon {
+      font-size: 20px;
+      line-height: 1.05;
+    }
+
+    .inv-item-icon .bottle-svg {
+      width: 15px;
+      height: 23px;
+    }
+
+    .inv-item-tag {
+      max-width: 58px;
+      font-size: 7.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
       line-height: 1;
       white-space: nowrap;
       overflow: hidden;
@@ -417,29 +590,63 @@
     }
 
     #itemColumn.compact .inv-item {
-      width: 44px;
-      height: 44px;
+      width: 52px;
+      height: 56px;
     }
 
-    #itemColumn.compact .inv-item-icon {
-      font-size: 18px;
+    /* Long-press 2s Item Explanation Popover */
+    #itemHoldTooltip {
+      position: fixed;
+      left: 50%;
+      bottom: calc(130px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      width: min(300px, 88vw);
+      background: linear-gradient(160deg, rgba(20, 14, 44, 0.98), rgba(9, 9, 20, 0.99));
+      border: 2px solid var(--neon-cyan);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.85), 0 0 20px rgba(0, 245, 212, 0.45);
+      z-index: 29;
+      pointer-events: auto;
+      text-align: center;
+      animation: tooltipPop 0.16s ease-out;
     }
 
-    #itemColumn.compact .inv-item-name {
+    #itemHoldTooltip.hidden {
       display: none;
     }
 
-    /* Speech Balloon next to Cigarette in Inventory */
+    @keyframes tooltipPop {
+      from { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.96); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+
+    .hold-tip-header {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .hold-tip-body {
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: #e4defa;
+    }
+
+    /* Speech balloon above the bottom dock (water-bottle tutorial) */
     #cigaretteBalloon {
       position: fixed;
-      left: 74px;
-      bottom: 66px;
-      max-width: 215px;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+      max-width: 250px;
       background: linear-gradient(155deg, rgba(24, 16, 48, 0.97), rgba(11, 10, 24, 0.99));
-      border: 2px solid #fb923c;
+      border: 2px solid #22d3ee;
       border-radius: 14px;
       padding: 10px 12px;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.8), 0 0 18px rgba(251, 146, 60, 0.45);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.8), 0 0 18px rgba(34, 211, 238, 0.45);
       z-index: 27;
       pointer-events: auto;
       cursor: pointer;
@@ -453,30 +660,32 @@
     #cigaretteBalloon::before {
       content: '';
       position: absolute;
-      left: -10px;
-      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -11px;
       width: 0;
       height: 0;
-      border-top: 8px solid transparent;
-      border-bottom: 8px solid transparent;
-      border-right: 10px solid #fb923c;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 10px solid #22d3ee;
     }
 
     #cigaretteBalloon::after {
       content: '';
       position: absolute;
-      left: -7px;
-      bottom: 19px;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -8px;
       width: 0;
       height: 0;
-      border-top: 7px solid transparent;
-      border-bottom: 7px solid transparent;
-      border-right: 8px solid #15102c;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 8px solid #15102c;
     }
 
     @keyframes balloonFloat {
-      from { transform: translateX(0px); }
-      to { transform: translateX(5px); }
+      from { transform: translateX(-50%) translateY(0px); }
+      to { transform: translateX(-50%) translateY(-5px); }
     }
 
     .balloon-tag {
@@ -484,7 +693,7 @@
       font-weight: 900;
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: #fb923c;
+      color: #22d3ee;
       margin-bottom: 3px;
     }
 
@@ -501,7 +710,8 @@
     /* Active Effects List */
     #activeEffectsBar {
       position: fixed;
-      top: 146px;
+      top: auto;
+      bottom: calc(122px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
       z-index: 13;
@@ -529,10 +739,10 @@
     #progressTrack {
       position: fixed;
       right: 8px;
-      top: 52%;
+      top: 50%;
       transform: translateY(-50%);
       width: 6px;
-      height: 40vh;
+      height: 38vh;
       background: rgba(255, 255, 255, 0.12);
       border-radius: 999px;
       z-index: 10;
@@ -552,22 +762,23 @@
       transition: height 0.15s ease-out;
     }
 
-    /* Bottom Rhythm HUD */
+    /* Bottom Rhythm HUD: sits right ABOVE the consumables dock */
     #beatBarContainer {
       position: fixed;
-      bottom: 14px;
+      bottom: calc(78px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
-      width: min(320px, 84vw);
-      height: 42px;
-      background: rgba(7, 7, 13, 0.82);
+      width: min(330px, 88vw);
+      height: 36px;
+      background: rgba(7, 7, 13, 0.86);
       border-radius: 999px;
-      border: 1.5px solid rgba(0, 245, 212, 0.35);
-      box-shadow: 0 0 18px rgba(0, 0, 0, 0.7);
-      z-index: 12;
+      border: 1.5px solid rgba(0, 245, 212, 0.42);
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.78);
+      z-index: 14;
       pointer-events: none;
       overflow: hidden;
       backdrop-filter: blur(6px);
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
 
     #beatBarCanvas {
@@ -578,19 +789,24 @@
 
     #feedbackToast {
       position: fixed;
-      top: 174px;
+      top: calc(78px + env(safe-area-inset-top, 0px));
+      bottom: auto;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 900;
-      letter-spacing: 1.1px;
+      letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--neon-amber);
-      text-shadow: 0 0 14px rgba(254, 228, 64, 0.9);
+      background: rgba(10, 8, 24, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-shadow: 0 0 10px rgba(254, 228, 64, 0.75);
       pointer-events: none;
       z-index: 15;
       opacity: 0;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.18s ease, transform 0.18s ease;
       white-space: nowrap;
     }
 
@@ -631,7 +847,7 @@
 
     #introSkipBadge {
       position: fixed;
-      bottom: 68px;
+      bottom: 128px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 19;
@@ -1157,19 +1373,36 @@
       opacity: 0.75;
     }
 
+    .tut-dirs {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: rgba(0, 245, 212, 0.36);
+      letter-spacing: 3px;
+      pointer-events: none;
+    }
+
     .tut-hand {
       position: absolute;
       left: 50%;
       bottom: 14px;
-      font-size: 28px;
+      font-size: 26px;
       transform: translateX(-50%);
-      animation: tutSwipeUp 1.04s infinite ease-in-out;
+      animation: tutSwipeOmni 2.2s infinite ease-in-out;
     }
 
-    @keyframes tutSwipeUp {
-      0%, 15% { transform: translate(-50%, 0px) scale(1); opacity: 0.85; }
-      55% { transform: translate(-50%, -44px) scale(1.12); opacity: 1; }
-      85%, 100% { transform: translate(-50%, -44px) scale(0.95); opacity: 0; }
+    @keyframes tutSwipeOmni {
+      0%, 10% { transform: translate(-50%, 0px) scale(1); opacity: 0.9; }
+      28% { transform: translate(-50%, -36px) scale(1.1); opacity: 1; }
+      42% { transform: translate(-50%, -18px) scale(0.95); opacity: 0.9; }
+      62% { transform: translate(-24px, -38px) scale(1.1); opacity: 1; }
+      78% { transform: translate(-50%, -18px) scale(0.88); opacity: 1; }
+      90% { transform: translate(-50%, -18px) scale(1.15); opacity: 1; }
+      100% { transform: translate(-50%, 0px) scale(1); opacity: 0.85; }
     }
 
     .tut-btn {
@@ -1191,62 +1424,70 @@
 
   <canvas id="gameCanvas"></canvas>
 
-  <!-- Top HUD -->
+  <!-- Top HUD: Arcade / Rhythm Mobile Layout -->
   <div id="hud">
-    <div class="hud-group">
-      <span class="hud-label" id="levelHudLabel">ZONE 1 • LV 1/4</span>
+    <div class="hud-arcade-row">
+      <div class="hud-arcade-stats">
+        <div class="arcade-chip dist" id="distChip" title="Distance to Front Row">
+          <span>🎯</span><span id="distanceDisplay">50m</span>
+        </div>
+        <div class="arcade-chip timer" id="timerBadge" title="Time Remaining">
+          <span>⏱</span><span id="timerText">01:30</span>
+        </div>
+        <div class="arcade-chip vinyl" id="vinylHudBadge" title="Vinyls">
+          <span>💿</span><span id="vinylText">30</span>
+        </div>
+        <div class="arcade-chip combo-mini" id="comboChip" title="Beat Combo">
+          <span id="comboDisplay">x1</span>
+        </div>
+      </div>
+
+      <div class="hud-top-actions">
+        <button id="hudPauseTrigger" type="button" title="Pause (P / Esc)">⏸</button>
+        <button id="hudMenuTrigger" type="button" title="Menu">☰</button>
+      </div>
+    </div>
+
+    <div class="hud-secondary-row">
       <div class="bars-stack">
         <div class="meter-row">
-          <span class="meter-tag" id="vibeMeterLabel" style="color:#00f5d4;">💧 100%</span>
-          <div class="meter-track"><div id="vibeBarFill"></div></div>
-        </div>
-        <div class="meter-row">
-          <span class="meter-tag" id="intoxMeterLabel" style="color:#fb923c;">🥂 0%</span>
-          <div class="meter-track"><div id="intoxBarFill"></div></div>
+          <span class="meter-icon">🥂</span>
+          <div class="meter-track" id="intoxTrack">
+            <div id="intoxBarFill"></div>
+            <span class="meter-text" id="intoxMeterLabel">INTOX 0%</span>
+          </div>
         </div>
       </div>
-      <div class="hud-sub-row">
-        <span class="pill-badge" id="timerBadge">⏱ 01:30</span>
-        <span class="pill-badge vinyl" id="vinylHudBadge">💿 30</span>
-      </div>
-    </div>
-
-    <div class="hud-group" style="align-items: center;">
-      <span class="hud-label" id="stageLabel">WAREHOUSE</span>
-      <span class="hud-value" id="comboDisplay">x1</span>
-      <span class="pill-badge" id="songSectionBadge">INTRO</span>
-    </div>
-
-    <div class="hud-group" style="align-items: flex-end;">
-      <span class="hud-label" id="goalHudLabel">Front Row</span>
-      <span class="hud-value" id="distanceDisplay">50m</span>
-      <span class="pill-badge" id="audioModeBadge">SYNTH</span>
+      <span class="hud-stage-tag" id="levelHudLabel">ZONE 1 • LV 1/4</span>
     </div>
   </div>
 
-  <!-- Slot HUD Row (Accessory + Menu Button) -->
+  <!-- Long-press 2s Item Explanation Tooltip -->
+  <div id="itemHoldTooltip" class="hidden" role="tooltip">
+    <div class="hold-tip-header" id="holdTipTitle">ITEM</div>
+    <div class="hold-tip-body" id="holdTipDesc">Hold 2s for info.</div>
+  </div>
+
+  <!-- Bottom dock (below beat bar): +100 vinyls (hub) • accessory • consumables -->
   <div id="necroHudRow">
+    <button type="button" class="dock-vinyl-btn" id="btnDevVinyls" style="display:none;">+100<br>💿</button>
     <div id="itemSlotsPanel">
-      <div id="slotAccessory" class="necro-slot slot-accessory" title="Accessory (Passive)">
-        <span class="necro-slot-title">Accessory</span>
+      <div id="slotAccessory" class="necro-slot slot-accessory" title="Hold 2s for info">
+        <span class="necro-slot-title">Shield</span>
         <span id="slotAccessoryIcon" class="necro-slot-icon">·</span>
         <span id="slotAccessorySub" class="necro-slot-sub">Empty</span>
       </div>
     </div>
-    <div class="hud-top-actions">
-      <button id="hudPauseTrigger" type="button" title="Pause (P / Esc)">⏸ PAUSE</button>
-      <button id="hudMenuTrigger" type="button">☰ MENU</button>
-    </div>
+    <div id="itemColumn"></div>
   </div>
 
   <div id="activeEffectsBar"></div>
-  <div id="itemColumn"></div>
 
-  <!-- Speech Balloon next to Cigarette in Inventory -->
+  <!-- Guided Tutorial Balloon -->
   <div id="cigaretteBalloon" class="hidden" role="status">
-    <div class="balloon-tag">🚬 Consume to Start</div>
-    <div class="balloon-text">
-      Tap the <strong>Cigarette</strong> (or press <strong>C</strong>) to smoke it and start the level!
+    <div class="balloon-tag" id="balloonTag">Tutorial • Step 2/4</div>
+    <div class="balloon-text" id="balloonText">
+      Tap the <strong>Water Bottle</strong> (or press <strong>C</strong>) to drink it!
     </div>
   </div>
 
@@ -1302,20 +1543,20 @@
     </div>
   </div>
 
-  <!-- Tutorial Pop-up: Swipe following the beat -->
+  <!-- Tutorial Pop-up: Step 1 (After Map Panorama) -->
   <div id="swipeTutorialPopup" class="hidden" role="dialog" aria-modal="true">
     <div class="tut-card">
-      <div class="tut-badge">How to Play • Rhythm</div>
-      <div class="tut-title">SWIPE TO THE BEAT</div>
+      <div class="tut-badge">Tutorial • Step 1/4</div>
+      <div class="tut-title">MOVE &amp; TAP ON BEAT</div>
       <p class="tut-desc">
-        Swipe (<strong>↑ ↓ ← →</strong>) or tap to the <strong>BPM</strong>. Pick 1 of the 3 starting items on the floor (<strong>💧 Water, 🍺 Alcohol, 🚬 Cigarettes</strong>) and use consumables with <strong>C</strong> or <strong>W+S</strong>.
+        Swipe <strong>vertically (↑ ↓)</strong>, <strong>horizontally (← →)</strong>, or <strong>diagonally (↖ ↗ ↙ ↘)</strong>, or simply <strong>TAP</strong> in place to dance. The key is staying on the <strong>BPM</strong>!
       </p>
       <div class="tut-stage">
+        <div class="tut-dirs">↖ ↑ ↗<br>← • →<br>↙ ↓ ↘</div>
         <div class="tut-beat-ring"></div>
-        <div class="tut-swipe-trail"></div>
         <div class="tut-hand">👆</div>
       </div>
-      <button type="button" class="tut-btn" id="closeTutorialBtn">GOT IT, LET'S DANCE!</button>
+      <button type="button" class="tut-btn" id="closeTutorialBtn">NEXT: HYDRATION →</button>
     </div>
   </div>
 
@@ -1333,12 +1574,11 @@
       </div>
 
       <p class="subtitle" id="menuSubtitle">
-        Reach the <strong>Front Row (50m)</strong> while managing <strong>Hydration (💧)</strong> and <strong>Intoxication (🥂)</strong>. No time curves: each consumable applies directly while active.
+        Reach the <strong>Front Row (50m)</strong> while managing <strong>Hydration (water bottle)</strong> and <strong>Intoxication (🥂)</strong>. No time curves: each consumable applies directly while active.
       </p>
 
       <div class="wallet-pill-menu">
         <span id="hubWalletDisplay">💿 30 Vinyls</span>
-        <button type="button" class="mini-btn" id="btnDevVinyls">+50 💿</button>
       </div>
 
       <div id="statsCard">
@@ -1422,19 +1662,21 @@
       const resetNpcDefaultsBtn = document.getElementById('resetNpcDefaultsBtn');
       const npcSubmenu = document.getElementById('npcSubmenu');
       const npcConfigList = document.getElementById('npcConfigList');
-      const vibeBarFill = document.getElementById('vibeBarFill');
       const intoxBarFill = document.getElementById('intoxBarFill');
-      const vibeMeterLabel = document.getElementById('vibeMeterLabel');
+      const intoxTrack = document.getElementById('intoxTrack');
       const intoxMeterLabel = document.getElementById('intoxMeterLabel');
       const comboDisplay = document.getElementById('comboDisplay');
+      const comboChip = document.getElementById('comboChip');
+      const distChip = document.getElementById('distChip');
       const distanceDisplay = document.getElementById('distanceDisplay');
-      const stageLabel = document.getElementById('stageLabel');
       const levelHudLabel = document.getElementById('levelHudLabel');
-      const goalHudLabel = document.getElementById('goalHudLabel');
       const timerBadge = document.getElementById('timerBadge');
+      const timerText = document.getElementById('timerText');
       const vinylHudBadge = document.getElementById('vinylHudBadge');
-      const songSectionBadge = document.getElementById('songSectionBadge');
-      const audioModeBadge = document.getElementById('audioModeBadge');
+      const vinylText = document.getElementById('vinylText');
+      const itemHoldTooltip = document.getElementById('itemHoldTooltip');
+      const holdTipTitle = document.getElementById('holdTipTitle');
+      const holdTipDesc = document.getElementById('holdTipDesc');
       const feedbackToast = document.getElementById('feedbackToast');
       const progressTrack = document.getElementById('progressTrack');
       const progressFill = document.getElementById('progressFill');
@@ -1457,6 +1699,49 @@
       const diagonalToggle = document.getElementById('diagonalToggle');
 
       const cigaretteBalloon = document.getElementById('cigaretteBalloon');
+      const balloonTag = document.getElementById('balloonTag');
+      const balloonText = document.getElementById('balloonText');
+      // Tutorial phases: 'none' | 'swipe_popup' | 'drink_water' | 'collect_shades' | 'choose_starter'
+      let tutorialPhase = 'none';
+      let tutorialShadesPickup = null;
+
+      // =========================================================================
+      // WATER BOTTLE GRAPHIC (DOM svg + canvas drawing)
+      // =========================================================================
+      const WATER_BOTTLE_SVG = '<svg class="bottle-svg" viewBox="0 0 24 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<rect x="8.5" y="1" width="7" height="4.5" rx="1.2" fill="#e0f2fe" stroke="#0c4a6e" stroke-width="1"/>' +
+        '<path d="M9.5 5.5h5v3.2c0 1.6 4.5 3 4.5 7.3V36a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V16c0-4.3 4.5-5.7 4.5-7.3z" fill="#7dd3fc" fill-opacity="0.35" stroke="#0c4a6e" stroke-width="1.2" stroke-linejoin="round"/>' +
+        '<path d="M5.6 20h12.8V36a2.4 2.4 0 0 1-2.4 2.4H8A2.4 2.4 0 0 1 5.6 36z" fill="#22d3ee"/>' +
+        '<rect x="5.6" y="25" width="12.8" height="5.5" fill="#0ea5e9"/>' +
+        '<path d="M8 13v21" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.6" stroke-linecap="round"/>' +
+        '</svg>';
+
+      function drawWaterBottle(g, cx, cy, h) {
+        const w = h * 0.6, s = h / 40;
+        g.save();
+        g.translate(cx - w / 2, cy - h / 2);
+        g.scale(s, s);
+        g.translate(-2, 0);
+        g.lineJoin = 'round';
+        g.lineWidth = 1.4;
+        g.strokeStyle = '#0c4a6e';
+        g.fillStyle = '#e0f2fe';
+        g.beginPath(); g.roundRect(8.5, 1, 7, 4.5, 1.2); g.fill(); g.stroke();
+        g.beginPath();
+        g.moveTo(9.5, 5.5); g.lineTo(14.5, 5.5); g.lineTo(14.5, 8.7);
+        g.bezierCurveTo(14.5, 10.3, 19, 11.7, 19, 16); g.lineTo(19, 36);
+        g.arcTo(19, 39, 16, 39, 3); g.lineTo(8, 39); g.arcTo(5, 39, 5, 36, 3);
+        g.lineTo(5, 16); g.bezierCurveTo(5, 11.7, 9.5, 10.3, 9.5, 8.7); g.closePath();
+        g.fillStyle = 'rgba(125, 211, 252, 0.4)'; g.fill(); g.stroke();
+        g.fillStyle = '#22d3ee';
+        g.beginPath(); g.moveTo(5.6, 20); g.lineTo(18.4, 20); g.lineTo(18.4, 36);
+        g.arcTo(18.4, 38.4, 16, 38.4, 2.4); g.lineTo(8, 38.4); g.arcTo(5.6, 38.4, 5.6, 36, 2.4); g.closePath(); g.fill();
+        g.fillStyle = '#0ea5e9'; g.fillRect(5.6, 25, 12.8, 5.5);
+        g.strokeStyle = 'rgba(255, 255, 255, 0.75)'; g.lineWidth = 1.8; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(8, 13); g.lineTo(8, 34); g.stroke();
+        g.restore();
+      }
+
 
       // =========================================================================
       // CONSUMABLES CATALOG (NO TIME CURVES OR BANDS)
@@ -1468,8 +1753,9 @@
       const CONSUMABLE_CATALOG = {
         water: {
           id: 'water',
+          shortTag: 'HYDRATE',
           name: 'Water',
-          emoji: '💧',
+          emoji: '',
           price: 15,
           color: '#22d3ee',
           durationSec: 0,
@@ -1478,10 +1764,11 @@
           family: 'clean',
           incompatibleWith: [],
           desc: '+38 Hydration and -22 Intoxication.',
-          useMsg: '💧 WATER! +38 HYDRATION / -22 INTOX.'
+          useMsg: 'WATER BOTTLE! +38 HYDRATION / -22 INTOX.'
         },
         alcohol: {
           id: 'alcohol',
+          shortTag: 'SHIELD',
           name: 'Alcohol',
           emoji: '🍺',
           price: 20,
@@ -1496,6 +1783,7 @@
         },
         cigarettes: {
           id: 'cigarettes',
+          shortTag: 'JUMP x2',
           name: 'Cigarettes',
           emoji: '🚬',
           price: 20,
@@ -1510,6 +1798,7 @@
         },
         stimulants: {
           id: 'stimulants',
+          shortTag: 'SPEED',
           name: 'Stimulants',
           emoji: '⚡',
           price: 30,
@@ -1524,6 +1813,7 @@
         },
         psychedelics: {
           id: 'psychedelics',
+          shortTag: 'VISION',
           name: 'Psychedelics',
           emoji: '🍄',
           price: 30,
@@ -1538,6 +1828,7 @@
         },
         ecstasy: {
           id: 'ecstasy',
+          shortTag: 'BONUS',
           name: 'Ecstasy',
           emoji: '🍬',
           price: 30,
@@ -1552,6 +1843,7 @@
         },
         opioids: {
           id: 'opioids',
+          shortTag: 'SLOWMO',
           name: 'Opioids',
           emoji: '💊',
           price: 35,
@@ -1566,6 +1858,7 @@
         },
         ketamine: {
           id: 'ketamine',
+          shortTag: 'FLOAT',
           name: 'Kreatine',
           emoji: '❄️',
           price: 35,
@@ -1580,6 +1873,7 @@
         },
         marijuana: {
           id: 'marijuana',
+          shortTag: 'CHILL',
           name: 'Zaza',
           emoji: '🌿',
           price: 25,
@@ -1609,7 +1903,9 @@
         unlockedCon: { water: true, alcohol: true, cigarettes: true },
         equippedAccId: null,
         startLevelIdx: 0,
-        diagonalMoves: false
+        diagonalMoves: true,
+        diagonalChosen: false,
+        tutorialWaterDone: false
       };
 
       function saveHub() {
@@ -1619,7 +1915,9 @@
             unlockedAcc: hubState.unlockedAcc,
             unlockedCon: hubState.unlockedCon,
             equippedAccId: hubState.equippedAccId,
-            diagonalMoves: hubState.diagonalMoves
+            diagonalMoves: hubState.diagonalMoves,
+            diagonalChosen: hubState.diagonalChosen,
+            tutorialWaterDone: hubState.tutorialWaterDone
           }));
         } catch (e) {}
       }
@@ -1635,7 +1933,10 @@
               hubState.unlockedCon = Object.assign({ water: true, alcohol: true, cigarettes: true }, d.unlockedCon);
             }
             hubState.equippedAccId = d.equippedAccId || null;
-            hubState.diagonalMoves = d.diagonalMoves === true;
+            // Diagonal is ON by default; a saved value only counts if the player chose it explicitly
+            hubState.diagonalChosen = d.diagonalChosen === true;
+            hubState.diagonalMoves = hubState.diagonalChosen ? d.diagonalMoves === true : true;
+            hubState.tutorialWaterDone = d.tutorialWaterDone === true;
           }
         } catch (e) {}
       }
@@ -2067,13 +2368,7 @@
       };
 
       function updateAudioBadge() {
-        if (gameMode === 'hub') {
-          audioModeBadge.textContent = 'HUB LOUNGE';
-          return;
-        }
-        const lv = currentLevelIdx + 1;
-        const hasWav = MUSIC_INSTRUMENTS.some(inst => audio.samples[inst + '_' + lv] instanceof AudioBuffer);
-        audioModeBadge.textContent = hasWav ? 'WAV + SYNTH' : 'SYNTH';
+        // Song section & audio mode kept hidden in arcade HUD
       }
 
       // =========================================================================
@@ -2118,7 +2413,7 @@
       let isPlaying = false;
       let isPaused = false;
       let levelTransitioning = false;
-      let mustConsumeCigarette = false;
+      let mustConsumeCigarette = false; // now means: must drink the tutorial water bottle (first run only)
       let cameraIntro = {
         active: false, elapsed: 0, duration: 2.35, startRow: 0, endRow: START_ROW - (VISIBLE_ROWS - 4.2), highlightUntil: 0
       };
@@ -2221,13 +2516,34 @@
         showToast(`🤢 ${reason}`, '#ff2a55');
       }
 
-      function setCigarettePromptActive(active) {
-        mustConsumeCigarette = active;
-        if (cigaretteBalloon) {
-          cigaretteBalloon.classList.toggle('hidden', !active);
+      function setTutorialPhase(phase) {
+        tutorialPhase = phase;
+        mustConsumeCigarette = (phase === 'drink_water');
+
+        if (!cigaretteBalloon) return;
+
+        if (phase === 'drink_water') {
+          balloonTag.textContent = 'Tutorial • Step 2/4';
+          balloonText.innerHTML = 'Tap the <strong>Water Bottle</strong> below (or press <strong>C</strong>) to stay hydrated!';
+          cigaretteBalloon.classList.remove('hidden');
+        } else if (phase === 'collect_shades') {
+          balloonTag.textContent = 'Tutorial • Step 3/4';
+          balloonText.innerHTML = 'Move forward on the beat and grab the <strong>🕶️ Shades</strong> (<strong>2 shield hits</strong>)!';
+          cigaretteBalloon.classList.remove('hidden');
+        } else if (phase === 'choose_starter') {
+          balloonTag.textContent = 'Tutorial • Step 4/4';
+          balloonText.innerHTML = 'Step on <strong>1 of the 3 items</strong> (Water, 🍺 Alcohol, or 🚬 Cigarettes) to start!';
+          cigaretteBalloon.classList.remove('hidden');
+        } else {
+          cigaretteBalloon.classList.add('hidden');
         }
+
         lastInvSig = null;
         renderSlotsAndHearts();
+      }
+
+      function setCigarettePromptActive(active) {
+        setTutorialPhase(active ? 'drink_water' : 'none');
       }
 
       function activateSelectedConsumable() {
@@ -2235,9 +2551,9 @@
         if (swipeTutorialPopup && !swipeTutorialPopup.classList.contains('hidden')) return false;
 
         if (mustConsumeCigarette) {
-          const cigIdx = player.inventory.findIndex(it => it.id === 'cigarettes');
-          if (cigIdx !== -1) {
-            player.selectedInvIdx = cigIdx;
+          const waterIdx = player.inventory.findIndex(it => it.id === 'water');
+          if (waterIdx !== -1) {
+            player.selectedInvIdx = waterIdx;
           }
         }
 
@@ -2252,8 +2568,14 @@
         }
         lastInvSig = null;
 
-        if (mustConsumeCigarette && item.id === 'cigarettes') {
-          setCigarettePromptActive(false);
+        if (tutorialPhase === 'drink_water' && item.id === 'water') {
+          // Spawn tutorial Shades right in front of the player
+          tutorialShadesPickup = {
+            col: player.col,
+            row: Math.max(GOAL_ROW + 1, player.row - 1),
+            accId: 'shades_1'
+          };
+          setTutorialPhase('collect_shades');
         }
 
         if (item.id === 'water') {
@@ -2453,6 +2775,7 @@
 
         specialTiles.clear();
         starterPickups = [];
+        tutorialShadesPickup = null;
         subwoofers = [];
         festivalDancers = [];
         quietNpcs = [];
@@ -2492,8 +2815,6 @@
         if (introSkipBadge) introSkipBadge.classList.add('hidden');
         cameraRow = 0;
 
-        stageLabel.textContent = 'BACKSTAGE HUB';
-        goalHudLabel.textContent = 'Access';
         progressTrack.style.display = 'none';
         updateAudioBadge();
         renderSlotsAndHearts();
@@ -2820,15 +3141,17 @@
       diagonalToggle.checked = hubState.diagonalMoves;
       diagonalToggle.addEventListener('change', () => {
         hubState.diagonalMoves = diagonalToggle.checked;
+        hubState.diagonalChosen = true;
         saveHub();
       });
 
       btnDevVinyls.addEventListener('click', () => {
-        hubState.vinyls += 50;
+        hubState.vinyls += 100;
         saveHub();
         renderStartMenuUI();
         updateHUD();
-        showToast('+50 VINYLS ADDED 💿', '#fee440');
+        showToast('+100 VINYLS ADDED 💿', '#fee440');
+        btnDevVinyls.blur(); // avoid Space (tap) re-triggering the focused button
       });
 
       function renderSlotsAndHearts() {
@@ -2856,19 +3179,32 @@
         inv.forEach((item, idx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          const isCigHighlight = mustConsumeCigarette && item.id === 'cigarettes';
+          const isCigHighlight = mustConsumeCigarette && item.id === 'water';
           btn.className = 'inv-item' + (idx === player.selectedInvIdx ? ' selected' : '') + (isCigHighlight ? ' tut-highlight' : '');
           btn.dataset.idx = String(idx);
-          btn.title = item.name;
           btn.style.borderColor = item.color;
-          const icon = document.createElement('span');
-          icon.className = 'inv-item-icon';
-          icon.textContent = item.emoji;
+
           const name = document.createElement('span');
           name.className = 'inv-item-name';
           name.textContent = item.name;
-          btn.appendChild(icon);
+
+          const icon = document.createElement('span');
+          icon.className = 'inv-item-icon';
+          if (item.id === 'water') icon.innerHTML = WATER_BOTTLE_SVG;
+          else icon.textContent = item.emoji;
+
+          const tag = document.createElement('span');
+          tag.className = 'inv-item-tag';
+          tag.style.color = item.color;
+          tag.textContent = item.shortTag || item.name;
+
+          const holdBar = document.createElement('span');
+          holdBar.className = 'inv-hold-bar';
+
           btn.appendChild(name);
+          btn.appendChild(icon);
+          btn.appendChild(tag);
+          btn.appendChild(holdBar);
           itemColumn.appendChild(btn);
         });
       }
@@ -2888,7 +3224,108 @@
         });
       }
 
+      let itemHoldTimer = null;
+      let itemHoldShown = false;
+      let holdingBtnEl = null;
+
+      function showHoldTooltip(title, desc, color = '#00f5d4') {
+        if (!itemHoldTooltip) return;
+        holdTipTitle.textContent = title;
+        holdTipTitle.style.color = color;
+        holdTipDesc.textContent = desc;
+        itemHoldTooltip.style.borderColor = color;
+        itemHoldTooltip.classList.remove('hidden');
+        clearTimeout(showHoldTooltip._hideT);
+        showHoldTooltip._hideT = setTimeout(() => {
+          itemHoldTooltip.classList.add('hidden');
+        }, 3600);
+      }
+
+      function hideHoldTooltip() {
+        if (itemHoldTooltip) itemHoldTooltip.classList.add('hidden');
+      }
+
+      function clearItemHoldState() {
+        clearTimeout(itemHoldTimer);
+        itemHoldTimer = null;
+        if (holdingBtnEl) {
+          holdingBtnEl.classList.remove('holding');
+          holdingBtnEl = null;
+        }
+      }
+
+      function startItemHold(btn, item) {
+        clearItemHoldState();
+        itemHoldShown = false;
+        holdingBtnEl = btn;
+        btn.classList.add('holding');
+        itemHoldTimer = setTimeout(() => {
+          itemHoldShown = true;
+          if (holdingBtnEl) holdingBtnEl.classList.remove('holding');
+          if (navigator.vibrate) navigator.vibrate(25);
+          showHoldTooltip(`${item.emoji || '💧'} ${item.name} • ${item.shortTag || ''}`, item.desc, item.color);
+        }, 2000);
+      }
+
+      itemColumn.addEventListener('pointerdown', (e) => {
+        const btn = e.target.closest('.inv-item');
+        if (!btn) return;
+        const idx = Number(btn.dataset.idx);
+        const item = player.inventory[idx];
+        if (!item) return;
+        startItemHold(btn, item);
+      });
+
+      itemColumn.addEventListener('pointerup', (e) => {
+        const wasTooltipShown = itemHoldShown;
+        clearItemHoldState();
+        if (wasTooltipShown) {
+          e.preventDefault();
+          e.stopPropagation();
+          itemHoldShown = false;
+        }
+      });
+
+      itemColumn.addEventListener('pointerleave', () => {
+        clearItemHoldState();
+      });
+
+      itemColumn.addEventListener('pointercancel', () => {
+        clearItemHoldState();
+      });
+
+      itemColumn.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+      });
+
+      slotAccessoryEl.addEventListener('pointerdown', () => {
+        clearItemHoldState();
+        itemHoldShown = false;
+        itemHoldTimer = setTimeout(() => {
+          itemHoldShown = true;
+          const accInfo = player.accessory
+            ? ACCESSORIES.find(a => a.id === player.accessory.id)
+            : null;
+          showHoldTooltip(
+            accInfo ? `${accInfo.emoji} ${accInfo.name}` : '🕶️ Accessory Slot',
+            accInfo ? `${accInfo.desc} (${player.accessory.shield}/${player.accessory.maxShield} charges left)` : 'Equip Shades in the Backstage Hub to block bumps passively.',
+            accInfo ? accInfo.color : '#38bdf8'
+          );
+        }, 2000);
+      });
+
+      slotAccessoryEl.addEventListener('pointerup', () => clearItemHoldState());
+      slotAccessoryEl.addEventListener('pointerleave', () => clearItemHoldState());
+      slotAccessoryEl.addEventListener('pointercancel', () => clearItemHoldState());
+
+      itemHoldTooltip.addEventListener('click', hideHoldTooltip);
+
       itemColumn.addEventListener('click', (e) => {
+        if (itemHoldShown) {
+          itemHoldShown = false;
+          return;
+        }
+        hideHoldTooltip();
         const btn = e.target.closest('.inv-item');
         if (!btn) return;
         const idx = Number(btn.dataset.idx);
@@ -2946,7 +3383,6 @@
         currentSongSection = 'intro';
         updateGridScale();
         progressTrack.style.display = 'block';
-        goalHudLabel.textContent = 'Front Row';
 
         if (isNewRun) {
           stats = { onBeatInputs: 0, totalInputs: 0, vinylsEarned: 0, trainsDodged: 0, totalStepsClimbed: 0, levelsCleared: 0 };
@@ -2967,12 +3403,17 @@
           player.intoxication = Math.max(0, player.intoxication - 20);
         }
 
-        if (!player.inventory.some(it => it.id === 'cigarettes')) {
-          addConsumableToInventory('cigarettes', false);
+        // First-run guided tutorial (triggers right AFTER camera map intro finishes)
+        const needsTutorial = !hubState.tutorialWaterDone;
+        tutorialShadesPickup = null;
+        if (needsTutorial) {
+          if (!player.inventory.some(it => it.id === 'water')) {
+            addConsumableToInventory('water', false);
+          }
+          const waterIndex = player.inventory.findIndex(it => it.id === 'water');
+          if (waterIndex !== -1) player.selectedInvIdx = waterIndex;
         }
-        const cigIndex = player.inventory.findIndex(it => it.id === 'cigarettes');
-        if (cigIndex !== -1) player.selectedInvIdx = cigIndex;
-        setCigarettePromptActive(true);
+        setTutorialPhase('none');
 
         player.col = 3;
         player.row = START_ROW;
@@ -3031,12 +3472,18 @@
 
           const isSafe = (c, r) => safeColsByRow.has(r) && safeColsByRow.get(r).has(c);
 
-          const starterRow = START_ROW - 2;
+          const starterRow = !hubState.tutorialWaterDone ? START_ROW - 3 : START_ROW - 2;
           starterPickups = [
             { col: 1, row: starterRow, consumableId: 'water' },
             { col: 3, row: starterRow, consumableId: 'alcohol' },
             { col: 5, row: starterRow, consumableId: 'cigarettes' }
           ];
+          if (!hubState.tutorialWaterDone) {
+            if (!safeColsByRow.has(START_ROW - 1)) safeColsByRow.set(START_ROW - 1, new Set());
+            safeColsByRow.get(START_ROW - 1).add(3);
+            if (!safeColsByRow.has(START_ROW - 2)) safeColsByRow.set(START_ROW - 2, new Set());
+            [1, 2, 3, 4, 5].forEach(sc => safeColsByRow.get(START_ROW - 2).add(sc));
+          }
           starterPickups.forEach(sp => {
             if (!safeColsByRow.has(sp.row)) safeColsByRow.set(sp.row, new Set());
             safeColsByRow.get(sp.row).add(sp.col);
@@ -3173,7 +3620,6 @@
           }
         }
 
-        stageLabel.textContent = stage.name;
         updateAudioBadge();
         renderSlotsAndHearts();
         updateActiveEffectsUI();
@@ -3221,6 +3667,7 @@
 
         playerFx.hurtUntil = performance.now() + 450;
         player.vibe = Math.max(0, player.vibe - 18);
+        pulseHudElement(intoxTrack, 'bar-flash');
         player.combo = 1;
         screenShake = 11;
         audio.playSfx(false);
@@ -3307,43 +3754,59 @@
         }, 850);
       }
 
+      function pulseHudElement(el, cls = 'hud-pop') {
+        if (!el) return;
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+      }
+
+      let lastHudCombo = 1;
+      let lastHudVinyls = hubState.vinyls;
+      let lastHudSteps = LEVEL_STEPS;
+
       function updateHUD() {
-        const vibePct = Math.max(0, Math.min(100, player.vibe));
         const intoxPct = Math.max(0, Math.min(100, player.intoxication));
-        vibeBarFill.style.width = `${vibePct}%`;
         intoxBarFill.style.width = `${intoxPct}%`;
-        vibeMeterLabel.textContent = `💧 ${Math.ceil(vibePct)}%`;
-        intoxMeterLabel.textContent = `🥂 ${Math.round(intoxPct)}%`;
+        intoxMeterLabel.textContent = `INTOX ${Math.round(intoxPct)}%`;
+        intoxTrack.classList.toggle('intox-high', intoxPct >= 70);
+        btnDevVinyls.style.display = gameMode === 'hub' ? '' : 'none';
 
         comboDisplay.textContent = `x${player.combo}`;
-        vinylHudBadge.textContent = `💿 ${hubState.vinyls}`;
+        if (player.combo !== lastHudCombo) {
+          if (player.combo > lastHudCombo) pulseHudElement(comboChip);
+          lastHudCombo = player.combo;
+        }
+
+        vinylText.textContent = `${hubState.vinyls}`;
+        if (hubState.vinyls !== lastHudVinyls) {
+          pulseHudElement(vinylHudBadge);
+          lastHudVinyls = hubState.vinyls;
+        }
 
         if (gameMode === 'hub') {
-          levelHudLabel.textContent = `ROGUELIKE HUB`;
-          timerBadge.textContent = '⏱ FREE';
+          levelHudLabel.textContent = `HUB • ${stage.bpm} BPM`;
+          timerText.textContent = 'FREE';
           timerBadge.classList.remove('timer-warn');
           distanceDisplay.textContent = 'ZONE 1 ↑';
-          songSectionBadge.textContent = 'SHOPS';
-          songSectionBadge.className = 'pill-badge';
           return;
         }
 
-        levelHudLabel.textContent = `ZONE 1 • LV ${currentLevelIdx + 1}/4`;
+        levelHudLabel.textContent = `ZONE 1 • LV ${currentLevelIdx + 1}/4 • ${stage.name}`;
         const sec = Math.max(0, Math.ceil(levelTimeLeft));
         const mm = String(Math.floor(sec / 60)).padStart(2, '0');
         const ss = String(sec % 60).padStart(2, '0');
-        timerBadge.textContent = `⏱ ${mm}:${ss}`;
+        timerText.textContent = `${mm}:${ss}`;
         timerBadge.classList.toggle('timer-warn', sec <= 15);
 
         const stepsLeft = Math.max(0, player.row - GOAL_ROW);
-        distanceDisplay.textContent = stepsLeft === 0 ? 'FRONT ROW!' : `${stepsLeft}m`;
+        distanceDisplay.textContent = stepsLeft === 0 ? '0m!' : `${stepsLeft}m`;
+        if (stepsLeft !== lastHudSteps) {
+          if (stepsLeft < lastHudSteps) pulseHudElement(distChip);
+          lastHudSteps = stepsLeft;
+        }
         const pct = Math.max(0, Math.min(100, ((LEVEL_STEPS - stepsLeft) / LEVEL_STEPS) * 100));
         progressFill.style.height = `${pct}%`;
-
-        songSectionBadge.textContent = currentSongSection.toUpperCase();
-        songSectionBadge.className = 'pill-badge';
-        if (currentSongSection === 'build') songSectionBadge.classList.add('buildup');
-        else if (currentSongSection === 'drop' || currentSongSection === 'drop2') songSectionBadge.classList.add('drop');
       }
 
       // =========================================================================
@@ -3355,7 +3818,7 @@
         actedThisBeat = false;
         if (navigator.vibrate) navigator.vibrate(14);
         if (gameMode === 'hub') { updateHUD(); return; }
-        if (mustConsumeCigarette) { updateHUD(); return; }
+        if (tutorialPhase !== 'none') { updateHUD(); return; }
 
         // 1. Subwoofers
         subwoofers.forEach(sub => {
@@ -3546,6 +4009,20 @@
       function checkDynamicCollisions() {
         if (gameMode === 'hub') return;
 
+        if (tutorialShadesPickup && tutorialShadesPickup.col === player.col && tutorialShadesPickup.row === player.row) {
+          const acc = ACCESSORIES.find(a => a.id === tutorialShadesPickup.accId) || ACCESSORIES[0];
+          tutorialShadesPickup = null;
+          player.accessory = { id: acc.id, name: acc.name, emoji: acc.emoji, shield: acc.shield, maxShield: acc.shield, color: acc.color };
+          renderSlotsAndHearts();
+          spawnShockwave(player.col, player.row, acc.color);
+          spawnParticles(player.col, player.row, acc.color, 18);
+          audio.playSfx(true, 1.4);
+          showToast(`🕶️ ${acc.name.toUpperCase()} (+${acc.shield} SHIELD)!`, acc.color);
+          if (tutorialPhase === 'collect_shades') {
+            setTutorialPhase('choose_starter');
+          }
+        }
+
         const starterIdx = starterPickups.findIndex(sp => sp.col === player.col && sp.row === player.row);
         if (starterIdx !== -1) {
           const chosen = starterPickups[starterIdx];
@@ -3555,7 +4032,14 @@
           spawnShockwave(player.col, player.row, def.color);
           spawnParticles(player.col, player.row, def.color, 18);
           audio.playSfx(true, 1.35);
-          showToast(`${def.emoji} PICKED ${def.name.toUpperCase()} • OTHER 2 VANISHED`, def.color);
+          if (tutorialPhase === 'choose_starter' || !hubState.tutorialWaterDone) {
+            hubState.tutorialWaterDone = true;
+            saveHub();
+            setTutorialPhase('none');
+            showToast(`🎧 ${def.emoji} ${def.name.toUpperCase()} READY — REACH THE FRONT ROW!`, '#00f5d4');
+          } else {
+            showToast(`${def.emoji} PICKED ${def.name.toUpperCase()} • OTHER 2 VANISHED`, def.color);
+          }
         }
 
         const hitTrain = friendTrains.some(tr => tr.row === player.row && player.col >= tr.startCol && player.col < tr.startCol + tr.length);
@@ -3636,8 +4120,9 @@
         player.dancePose = 1;
         spawnShockwave(player.col, player.row, stage.primary);
         spawnParticles(player.col, player.row, stage.primary, 16);
-        if (mustConsumeCigarette) {
-          showToast('🚬 CONSUME YOUR CIGARETTE TO START!', '#fb923c');
+        if (!hubState.tutorialWaterDone && gameMode === 'level') {
+          setTutorialPhase('swipe_popup');
+          openSwipeTutorial();
         } else if (showHype) {
           showToast('🎧 DANCE TO THE FRONT ROW!', stage.primary);
         }
@@ -3653,7 +4138,7 @@
 
         if (mustConsumeCigarette) {
           audio.playSfx(false, 0.95);
-          showToast('🚬 SMOKE YOUR CIGARETTE FIRST!', '#fb923c');
+          showToast('DRINK YOUR WATER BOTTLE FIRST!', '#22d3ee');
           return;
         }
 
@@ -3922,6 +4407,10 @@
         if (!swipeTutorialPopup.classList.contains('hidden')) {
           swipeTutorialPopup.classList.add('hidden');
           tutorialShownOnce = true;
+          if (tutorialPhase === 'swipe_popup') {
+            setTutorialPhase('drink_water');
+            showToast('💧 TAP THE WATER BOTTLE TO DRINK!', '#22d3ee');
+          }
         }
       }
 
@@ -3936,7 +4425,6 @@
         isPlaying = true;
         lastFrameTime = performance.now();
         audio.start(stage.halfTime ? stage.bpm / 2 : stage.bpm);
-        if (!tutorialShownOnce) openSwipeTutorial();
       });
 
       goToHubBtn.addEventListener('click', () => {
@@ -4111,6 +4599,101 @@
           ctx.strokeStyle = player.accessory.color; ctx.lineWidth = 2.5; ctx.stroke();
         }
 
+        // Diegetic Overhead Indicators: Water Droplet (<= 80%) + Shades Shield (next to droplet)
+        const showWaterDrop = (gameMode === 'level' && player.vibe <= 80);
+        const showShieldOverhead = !!(player.accessory && player.accessory.shield > 0);
+        if (showWaterDrop || showShieldOverhead) {
+          const overheadY = py - r * 1.68 - Math.sin(now * 0.006) * 2;
+          const bothVisible = showWaterDrop && showShieldOverhead;
+          const dropCx = bothVisible ? px - r * 0.52 : px;
+          const shieldCx = bothVisible ? px + r * 0.56 : px;
+
+          if (showWaterDrop) {
+            const waterFrac = Math.max(0, Math.min(1, player.vibe / 80));
+            const fadeIn = Math.min(1, (80 - player.vibe) / 12 + 0.35);
+            const isCritical = player.vibe <= 25;
+            const dropPulse = isCritical ? (1 + 0.14 * Math.sin(now * 0.02)) : 1;
+            const dropH = Math.min(cellW, cellH) * 0.42 * dropPulse;
+            const dropW = dropH * 0.68;
+
+            ctx.save();
+            ctx.globalAlpha = fadeIn;
+
+            const buildDropPath = () => {
+              ctx.beginPath();
+              ctx.moveTo(dropCx, overheadY - dropH * 0.55);
+              ctx.bezierCurveTo(
+                dropCx + dropW * 0.62, overheadY - dropH * 0.05,
+                dropCx + dropW * 0.55, overheadY + dropH * 0.48,
+                dropCx, overheadY + dropH * 0.48
+              );
+              ctx.bezierCurveTo(
+                dropCx - dropW * 0.55, overheadY + dropH * 0.48,
+                dropCx - dropW * 0.62, overheadY - dropH * 0.05,
+                dropCx, overheadY - dropH * 0.55
+              );
+              ctx.closePath();
+            };
+
+            buildDropPath();
+            ctx.fillStyle = 'rgba(7, 12, 26, 0.85)';
+            ctx.fill();
+
+            ctx.save();
+            buildDropPath();
+            ctx.clip();
+            const topY = overheadY - dropH * 0.55;
+            const botY = overheadY + dropH * 0.48;
+            const fillTop = botY - (botY - topY) * waterFrac;
+            ctx.fillStyle = isCritical ? '#ff2a55' : (player.vibe <= 45 ? '#38bdf8' : '#22d3ee');
+            ctx.fillRect(dropCx - dropW, fillTop, dropW * 2, botY - fillTop + 2);
+            ctx.restore();
+
+            buildDropPath();
+            ctx.lineWidth = 1.8;
+            ctx.strokeStyle = isCritical ? '#ff6b8b' : '#7dd3fc';
+            ctx.stroke();
+
+            if (player.vibe <= 50) {
+              ctx.fillStyle = '#ffffff';
+              ctx.font = '900 8px system-ui';
+              ctx.textAlign = 'center';
+              ctx.fillText(`${Math.ceil(player.vibe)}%`, dropCx, overheadY - dropH * 0.68);
+            }
+            ctx.restore();
+          }
+
+          if (showShieldOverhead) {
+            const shRad = Math.min(cellW, cellH) * 0.21;
+            const accCol = player.accessory.color || '#38bdf8';
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(shieldCx, overheadY, shRad, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(7, 12, 26, 0.88)';
+            ctx.fill();
+            ctx.lineWidth = 1.8;
+            ctx.strokeStyle = accCol;
+            ctx.stroke();
+
+            ctx.font = '11px system-ui';
+            ctx.textAlign = 'center';
+            ctx.fillText(player.accessory.emoji || '🕶️', shieldCx, overheadY + 3.5);
+
+            // Shield charge pips (e.g., 2 hits)
+            const maxS = player.accessory.maxShield || 2;
+            const curS = player.accessory.shield;
+            const pipSpacing = 5.5;
+            const startPipX = shieldCx - ((maxS - 1) * pipSpacing) / 2;
+            for (let p = 0; p < maxS; p++) {
+              ctx.beginPath();
+              ctx.arc(startPipX + p * pipSpacing, overheadY + shRad + 4.5, 2, 0, Math.PI * 2);
+              ctx.fillStyle = p < curS ? accCol : 'rgba(255,255,255,0.22)';
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+        }
+
         let playerSpriteDrawn = false;
         if (player.col !== playerFx.lastCol || player.row !== playerFx.lastRow) {
           if (player.col !== playerFx.lastCol) playerFx.facing = player.col > playerFx.lastCol ? 1 : -1;
@@ -4175,7 +4758,7 @@
               cameraRow = cameraIntro.startRow + (cameraIntro.endRow - cameraIntro.startRow) * ease;
               if (t >= 1) finishCameraIntro(true);
             }
-          } else if (!mustConsumeCigarette) {
+          } else if (tutorialPhase === 'none') {
             levelTimeLeft -= dt;
             player.intoxication = Math.max(0, player.intoxication - 1.6 * dt);
             const baseDehydration = currentLevelIdx === 0 ? 0.65 : 1.05;
@@ -4301,6 +4884,23 @@
           }
         }
 
+        // 1a. Tutorial Shades Pickup on floor
+        if (tutorialShadesPickup && tutorialShadesPickup.row >= startRow && tutorialShadesPickup.row <= endRow) {
+          const acc = ACCESSORIES.find(a => a.id === tutorialShadesPickup.accId) || ACCESSORIES[0];
+          const scx = (tutorialShadesPickup.col + 0.5) * cellW;
+          const scy = (tutorialShadesPickup.row - cameraRow + 0.5) * cellH - Math.sin(now * 0.007) * 3.5;
+          const srad = Math.min(cellW, cellH) * 0.4;
+          ctx.save();
+          ctx.beginPath(); ctx.arc(scx, scy, srad * (1.1 + pulseScale * 0.12), 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(14, 24, 48, 0.94)'; ctx.fill();
+          ctx.lineWidth = 2.6; ctx.strokeStyle = '#38bdf8'; ctx.stroke();
+          ctx.font = '19px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(acc.emoji, scx, scy + 6.5);
+          ctx.font = '900 8.5px system-ui'; ctx.fillStyle = '#38bdf8';
+          ctx.fillText('2 SHIELD', scx, scy + srad + 10);
+          ctx.restore();
+        }
+
         // 1b. Starter items on floor (Water, Alcohol, Cigarettes)
         starterPickups.forEach(sp => {
           if (sp.row < startRow || sp.row > endRow) return;
@@ -4314,7 +4914,8 @@
           ctx.fillStyle = 'rgba(15, 12, 34, 0.92)'; ctx.fill();
           ctx.lineWidth = 2.4; ctx.strokeStyle = def.color; ctx.stroke();
           ctx.font = '18px system-ui'; ctx.textAlign = 'center';
-          ctx.fillText(def.emoji, cx, cy + 6);
+          if (def.id === 'water') drawWaterBottle(ctx, cx, cy, rad * 1.35);
+          else ctx.fillText(def.emoji, cx, cy + 6);
           ctx.font = '900 8.5px system-ui'; ctx.fillStyle = '#ffffff';
           ctx.fillText(def.name.toUpperCase(), cx, cy + rad + 10);
           ctx.restore();
@@ -4493,7 +5094,9 @@
             ctx.beginPath(); ctx.arc(0, 0, r * 0.42, 0, Math.PI * 2); ctx.fillStyle = '#fee440'; ctx.fill(); ctx.restore();
           } else {
             ctx.beginPath(); ctx.arc(cx, cy, r * 1.15, 0, Math.PI * 2); ctx.fillStyle = 'rgba(14, 11, 30, 0.9)'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = it.item.color; ctx.stroke();
-            ctx.font = '16px system-ui'; ctx.textAlign = 'center'; ctx.fillText(it.item.emoji, cx, cy + 5.5);
+            ctx.font = '16px system-ui'; ctx.textAlign = 'center';
+            if (it.item.id === 'water') drawWaterBottle(ctx, cx, cy, r * 2);
+            else ctx.fillText(it.item.emoji, cx, cy + 5.5);
           }
         });
 
