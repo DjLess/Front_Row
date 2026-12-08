@@ -2371,6 +2371,9 @@
 
       let cellW = 0;
       let cellH = 0;
+      let secretRoomOrder = null;
+      let secretRoom = null;
+      let roomState = null;
 
       function updateGridScale() {
         const activeCols = gameMode === 'hub' ? HUB_COLS : COLS;
@@ -3807,6 +3810,7 @@
           }
         }
 
+        setupSecretRoomForLevel(levelIdx, isNewRun);
         generateLevelMissions(currentLevelIdx);
         renderSlotsAndHearts();
         updateActiveEffectsUI();
@@ -4029,6 +4033,7 @@
         actedThisBeat = false;
         if (navigator.vibrate) navigator.vibrate(14);
         if (gameMode === 'hub') { updateHUD(); return; }
+        if (roomState) { updateHUD(); return; }
         if (tutorialPhase !== 'none') { updateHUD(); return; }
 
         // 1. Subwoofers
@@ -4379,6 +4384,11 @@
           return;
         }
 
+        if (roomState) {
+          if (gameMode === 'level') { handleRoomAction(type, dx, dy); return; }
+          roomState = null;
+        }
+
         if (gameMode === 'hub') {
           player.danceAnim = 1.0;
           player.dancePose = (player.dancePose + 1) % 4;
@@ -4480,6 +4490,7 @@
 
           for (let s = 0; s < maxSteps; s++) {
             let stepDx = dx;
+            if (s === 0 && secretRoomTryEnter(dx)) return;
             if (hasActiveEffect('alcohol') && s === 0 && Math.random() < 0.22) {
               stepDx = Math.max(-1, Math.min(1, dx + (Math.random() < 0.5 ? -1 : 1)));
             }
@@ -5039,6 +5050,432 @@
       }
 
       // =========================================================================
+      // SECRET ROOMS — hidden side rooms (SHOP / RHYTHM / VIP / BACKSTAGE), one per level.
+      // A hanging sign marks a border tile; swipe outward from it to enter, outward from the door to leave.
+      // The level timer keeps running while inside. Existing code only gets small hooks.
+      // =========================================================================
+      const SR_META = {
+        shop: { name: 'SECRET SHOP', sign: 'SHOP', emoji: '🛒', color: '#fee440' },
+        rhythm: { name: 'RHYTHM CHALLENGE', sign: 'RHYTHM', emoji: '🎯', color: '#ff007f' },
+        vip: { name: 'VIP ROOM', sign: 'VIP', emoji: '⭐', color: '#e879f9' },
+        backstage: { name: 'BACKSTAGE', sign: 'BACKSTAGE', emoji: '🎤', color: '#00f5d4' }
+      };
+      const SR_COLS = 7, SR_ROWS = 9, SR_MAX_ROW = 6, SR_ARROWS = 20, SR_APPROACH = 4;
+      const SR_LANE_COLORS = ['#00f5d4', '#ff007f', '#fee440', '#9b5de5'];
+
+      const srRgba = (hex, a) => {
+        if (!hex || hex[0] !== '#') return hex;
+        const h = hex.length === 4 ? hex.slice(1).split('').map(x => x + x).join('') : hex.slice(1);
+        const n = parseInt(h, 16);
+        return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+      };
+      const srShuffle = (arr) => {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+        return a;
+      };
+      const srPool = () => FINDABLE_POOL.filter(id => id === 'water' || id === 'alcohol' || id === 'cigarettes' || !!hubState.unlockedCon[id]);
+      const srAccObj = (acc) => ({ id: acc.id, name: acc.name, emoji: acc.emoji, shield: acc.shield, maxShield: acc.shield, color: acc.color });
+      function srText(t, x, y, font, color, align = 'center', maxW) {
+        ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align;
+        if (maxW) ctx.fillText(t, x, y, maxW); else ctx.fillText(t, x, y);
+      }
+
+      // ---- Level setup: picks this level's room, side and row, and keeps the sign tile reachable
+      function setupSecretRoomForLevel(levelIdx, isNewRun) {
+        roomState = null;
+        if (isNewRun || !secretRoomOrder || secretRoomOrder.length < ZONE_1_LEVELS.length) {
+          secretRoomOrder = srShuffle(['shop', 'rhythm', 'vip', 'backstage']);
+        }
+        const side = Math.random() < 0.5 ? 0 : COLS - 1;
+        const minRow = GOAL_ROW + 6, maxRow = START_ROW - 8;
+        const busy = new Set(MILESTONE_CONFIG.map(m => START_ROW - m.meters));
+        [friendTrains, guards, spaceSnatchers, mirrorNpcs, moshPits].forEach(arr => arr.forEach(e => busy.add(e.row)));
+        syncSquads.forEach(s => { busy.add(s.baseRow - 1); busy.add(s.baseRow); busy.add(s.baseRow + 1); });
+        let row = Math.round((minRow + maxRow) / 2);
+        for (let i = 0; i < 80; i++) {
+          const r = minRow + Math.floor(Math.random() * (maxRow - minRow + 1));
+          if (!busy.has(r)) { row = r; break; }
+        }
+        const inner = side === 0 ? 1 : COLS - 2;
+        [[side, row], [inner, row], [side, row - 1], [side, row + 1]].forEach(([c, r]) => {
+          clearStaticObstaclesAt(c, r);
+          singerNpcs = singerNpcs.filter(sg => !(sg.col === c && sg.row === r));
+        });
+        specialTiles.delete(tileKey(side, row));
+        secretRoom = { type: secretRoomOrder[levelIdx % secretRoomOrder.length], side, row, done: false, wasOn: false, layout: null };
+      }
+
+      // ---- Hanging sign on the border tile (drawn in the level, under the player)
+      function drawSecretRoomSign(now, camRow) {
+        const sr = secretRoom;
+        if (!sr || gameMode !== 'level' || tutorialPhase !== 'none') return;
+        if (sr.row < camRow - 2 || sr.row > camRow + VISIBLE_ROWS + 1) return;
+        const meta = SR_META[sr.type], left = sr.side === 0, done = sr.done, col = done ? '#8d99ae' : meta.color;
+        const pulse = 0.5 + 0.5 * Math.sin(now * 0.006);
+        const y0 = (sr.row - camRow) * cellH, edge = left ? 0 : COLS * cellW, dir = left ? 1 : -1;
+        ctx.save();
+        const g = ctx.createLinearGradient(edge, 0, edge + dir * cellW * 0.45, 0);
+        g.addColorStop(0, col); g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.globalAlpha = done ? 0.2 : 0.3 + pulse * 0.3; ctx.fillStyle = g;
+        ctx.fillRect(left ? 0 : edge - cellW * 0.45, y0, cellW * 0.45, cellH);
+        ctx.globalAlpha = done ? 0.5 : 0.5 + pulse * 0.5; ctx.fillStyle = col;
+        const ax = edge + dir * cellW * 0.16, ay = y0 + cellH * 0.76, as = cellW * 0.11;
+        ctx.beginPath(); ctx.moveTo(ax - dir * as, ay); ctx.lineTo(ax + dir * as * 0.8, ay - as); ctx.lineTo(ax + dir * as * 0.8, ay + as); ctx.closePath(); ctx.fill();
+        ctx.globalAlpha = 1;
+        const sw = cellW * 1.85, sh = cellH * 0.42, top = cellH * 0.34, sx = left ? 3 : edge - sw - 3;
+        ctx.translate(sx + sw / 2, y0 - cellH * 0.3);
+        ctx.rotate(Math.sin(now * 0.002 + sr.row) * 0.025);
+        ctx.translate(-sw / 2, 0);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)'; ctx.lineWidth = 1.5; ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+        [0.18, 0.82].forEach(f => {
+          ctx.beginPath(); ctx.moveTo(sw * f, 0); ctx.lineTo(sw * f, top); ctx.stroke();
+          ctx.beginPath(); ctx.arc(sw * f, 0, 2, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = 'rgba(10, 8, 24, 0.94)'; ctx.strokeStyle = col; ctx.lineWidth = 2;
+        ctx.shadowColor = col; ctx.shadowBlur = done ? 0 : 8 + pulse * 6;
+        ctx.beginPath(); ctx.roundRect(0, top, sw, sh, 7); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+        srText(`${done ? '✔' : meta.emoji} ${meta.sign}`, sw / 2, top + sh * 0.47, `900 ${Math.max(8, Math.min(11, cellW * 0.19))}px system-ui`, done ? '#a8b0c0' : '#ffffff', 'center', sw - 8);
+        srText(done ? 'ROOM EMPTY' : (left ? '◀ SECRET ROOM' : 'SECRET ROOM ▶'), sw / 2, top + sh * 0.84, `900 ${Math.max(6, Math.min(8, cellW * 0.13))}px system-ui`, col, 'center', sw - 8);
+        ctx.restore();
+        const on = player.col === sr.side && player.row === sr.row;
+        if (on && !sr.wasOn) showToast(done ? 'ROOM EMPTY' : `${meta.emoji} SWIPE ${left ? '◀' : '▶'} TO ENTER`, col);
+        sr.wasOn = on;
+      }
+
+      // ---- Room layouts (defined for a left-side door, mirrored for right-side doors)
+      function srBuildLayout(sr) {
+        const mx = c => sr.side === 0 ? c : SR_COLS - 1 - c;
+        const L = { doorCol: sr.side, stands: [], npcs: [], amps: [], blocked: [] };
+        if (sr.type === 'shop') {
+          srShuffle(srPool()).slice(0, 3).forEach((id, i) => {
+            const it = CONSUMABLE_CATALOG[id];
+            L.stands.push({ col: mx(2 + i), row: 3, kind: 'item', item: it, price: it.price });
+          });
+          const cur = player.accessory ? player.accessory.maxShield : 0;
+          const better = ACCESSORIES.filter(a => a.shield > cur);
+          if (better.length) {
+            const a = better[Math.floor(Math.random() * better.length)];
+            L.stands.push({ col: mx(5), row: 3, kind: 'acc', item: a, price: a.price });
+          } else if (player.accessory) {
+            L.stands.push({ col: mx(5), row: 3, kind: 'refill', item: { name: 'Shield Refill', emoji: '🛡️', color: '#38bdf8', desc: 'Fully restores your shield.' }, price: 25 });
+          }
+          L.npcs.push({ col: mx(3), row: 2, type: 'drinkNpcs', dir: 'down' });
+        } else if (sr.type === 'vip') {
+          [
+            { g: 'hydrate', emoji: '🍾', name: 'VIP Service', color: '#38bdf8', desc: '+45 Hydration and -25 Intoxication.' },
+            { g: 'shield', emoji: '🕶️', name: 'VIP Shades', color: '#e879f9', desc: player.accessory ? 'Fully restores your shield.' : 'Equips Shades (absorbs 2 hits).' },
+            { g: 'stash', emoji: '🎁', name: 'VIP Stash', color: '#fee440', desc: 'A random item for your inventory.' }
+          ].forEach((it, i) => L.stands.push({ col: mx(2 + i), row: 3, kind: 'gift', item: it }));
+          L.npcs.push({ col: mx(1), row: 3, type: 'guards', dir: 'down' }, { col: mx(5), row: 3, type: 'guards', dir: 'down' });
+        } else if (sr.type === 'backstage') {
+          const ids = srShuffle(srPool());
+          const loot = srShuffle([ids[0], ids[1], 'vinyls']);
+          [[2, 3], [4, 3], [3, 6]].forEach(([c, r], i) => L.stands.push({ col: mx(c), row: r, kind: 'crate', loot: loot[i], item: { color: '#00f5d4' } }));
+          L.amps.push({ col: mx(5), row: 2 }, { col: mx(5), row: 5 });
+        }
+        L.blocked = L.npcs.concat(L.amps);
+        return L;
+      }
+
+      // ---- Enter / leave
+      function secretRoomTryEnter(dx) {
+        const sr = secretRoom;
+        if (!sr || roomState || gameMode !== 'level' || tutorialPhase !== 'none') return false;
+        if (player.col !== sr.side || player.row !== sr.row || dx !== (sr.side === 0 ? -1 : 1)) return false;
+        if (sr.done) { audio.playSfx(false, 0.8); showToast('ROOM EMPTY', '#8d99ae'); return true; }
+        if (!sr.layout) sr.layout = srBuildLayout(sr);
+        const meta = SR_META[sr.type], door = sr.layout.doorCol;
+        aimState.active = false;
+        roomState = { lay: sr.layout, col: door, row: 4, vx: door, vy: 4, focus: null, rh: sr.type === 'rhythm' ? srMakeRhythm() : null };
+        player.trail = [];
+        playerFx.facing = sr.side === 0 ? 1 : -1;
+        cellW = window.innerWidth / SR_COLS; cellH = window.innerHeight / SR_ROWS;
+        audio.playSfx(true, 1.3);
+        showToast(`${meta.emoji} ${meta.name}`, meta.color);
+        updateHUD();
+        return true;
+      }
+
+      function srLeave() {
+        roomState = null;
+        player.trail = [];
+        updateGridScale();
+        audio.playSfx(true, 1.1);
+        showToast('↩ BACK ON THE DANCEFLOOR', stage.primary);
+        updateHUD();
+      }
+
+      // ---- Input inside a room
+      function handleRoomAction(type, dx, dy) {
+        const rs = roomState, now = performance.now();
+        if (rs.rh) { srRhythmInput(type, dx, dy, now); return; }
+        if (type === 'tap') { srTap(); return; }
+        if (type !== 'move') return;
+        if (rs.col === rs.lay.doorCol && rs.row === 4 && dx === (rs.lay.doorCol === 0 ? -1 : 1)) { srLeave(); return; }
+        const nc = Math.max(0, Math.min(SR_COLS - 1, rs.col + dx)), nr = Math.max(1, Math.min(SR_MAX_ROW, rs.row + dy));
+        if ((nc === rs.col && nr === rs.row) || rs.lay.blocked.some(b => b.col === nc && b.row === nr)) { audio.playSfx(false, 0.9); return; }
+        player.trail.push({ x: rs.col, y: rs.row, alpha: 0.7 });
+        if (player.trail.length > 6) player.trail.shift();
+        rs.col = nc; rs.row = nr;
+        if (dx) playerFx.facing = dx > 0 ? 1 : -1;
+        playerFx.moveUntil = performance.now() + 160;
+        audio.playSfx(true, 1.05);
+        rs.focus = rs.lay.stands.find(s => s.col === nc && s.row === nr) || null;
+        if (rs.focus && rs.focus.kind === 'crate') srOpenCrate(rs.focus);
+      }
+
+      function srTap() {
+        const rs = roomState, st = rs.focus;
+        if (!st) return;
+        if (st.kind === 'crate') { srOpenCrate(st); return; }
+        if (st.kind === 'gift') {
+          if (rs.lay.stands.some(s => s.taken)) { audio.playSfx(false, 0.8); showToast('GIFT ALREADY CHOSEN', '#8d99ae'); return; }
+          st.taken = true; secretRoom.done = true;
+          const g = st.item.g;
+          if (g === 'hydrate') {
+            player.vibe = Math.min(100, player.vibe + 45); player.intoxication = Math.max(0, player.intoxication - 25);
+            showToast('🍾 +45 HYDRATION', st.item.color);
+          } else if (g === 'shield') {
+            if (player.accessory) player.accessory.shield = player.accessory.maxShield; else player.accessory = srAccObj(ACCESSORIES[0]);
+            renderSlotsAndHearts(); showToast('🕶️ SHIELD READY', st.item.color);
+          } else addConsumableToInventory(rollFindableConsumableId(), true);
+          spawnParticles(st.col, st.row, st.item.color, 20); spawnShockwave(st.col, st.row, st.item.color);
+          audio.playSfx(true, 1.4); updateHUD();
+          return;
+        }
+        if (st.sold) { audio.playSfx(false, 0.8); showToast('SOLD OUT', '#8d99ae'); return; }
+        if (hubState.vinyls < st.price) { audio.playSfx(false); showToast(`NEED ${st.price} 💿`, '#ff2a55'); return; }
+        hubState.vinyls -= st.price; st.sold = true;
+        if (st.kind === 'item') addConsumableToInventory(st.item.id, true);
+        else if (st.kind === 'acc') { player.accessory = srAccObj(st.item); renderSlotsAndHearts(); showToast(`${st.item.emoji} ${st.item.name.toUpperCase()} EQUIPPED`, st.item.color); }
+        else if (player.accessory) { player.accessory.shield = player.accessory.maxShield; renderSlotsAndHearts(); showToast('🛡️ SHIELD RESTORED', st.item.color); }
+        saveHub(); updateHUD();
+        spawnParticles(st.col, st.row, st.item.color, 18); spawnShockwave(st.col, st.row, st.item.color); audio.playSfx(true, 1.4);
+      }
+
+      function srOpenCrate(st) {
+        if (st.opened) return;
+        st.opened = true;
+        if (st.loot === 'vinyls') {
+          const gain = 8 + currentLevelIdx * 3;
+          hubState.vinyls += gain; stats.vinylsEarned += gain; levelRunMetrics.vinylsCollected += gain; saveHub();
+          showToast(`+${gain} 💿 STASH`, '#fee440');
+        } else addConsumableToInventory(st.loot, true);
+        spawnParticles(st.col, st.row, '#00f5d4', 18); spawnShockwave(st.col, st.row, '#00f5d4'); audio.playSfx(true, 1.35);
+        if (roomState.lay.stands.every(s => s.opened)) secretRoom.done = true;
+        updateHUD();
+      }
+
+      // ---- Rhythm challenge (20 arrows, one per beat, DDR style: left / down / up / right)
+      function srMakeRhythm() {
+        const arrows = []; let prev = -1, run = 0;
+        for (let i = 0; i < SR_ARROWS; i++) {
+          let d = Math.floor(Math.random() * 4);
+          if (d === prev && run >= 2) d = (d + 1 + Math.floor(Math.random() * 3)) % 4;
+          run = d === prev ? run + 1 : 1; prev = d;
+          arrows.push({ dir: d, res: null, at: 0 });
+        }
+        return { done: false, first: beatCount + 9, arrows, resolved: 0, perfects: 0, goods: 0, misses: 0, judge: null, doneAt: 0, summary: null };
+      }
+      const srTarget = (k) => lastBeatTime + (roomState.rh.first + k - beatCount) * beatIntervalMs;
+
+      function srRhythmInput(type, dx, dy, now) {
+        const rh = roomState.rh;
+        if (rh.done) { if (now >= rh.doneAt + 300) srLeave(); return; }
+        if (type !== 'move') return;
+        const k = rh.arrows.findIndex(a => a.res === null);
+        if (k < 0) return;
+        const t = srTarget(k), off = Math.abs(now - t) / beatIntervalMs;
+        if (off > 0.5) return;
+        const w = rh.arrows[k].dir;
+        const ok = (w === 0 && dx < 0) || (w === 3 && dx > 0) || (w === 1 && dy > 0) || (w === 2 && dy < 0);
+        if (!ok) srResolve(k, 'miss', now, 'WRONG WAY');
+        else if (off <= 0.15) srResolve(k, 'perfect', now);
+        else if (off <= 0.32) srResolve(k, 'good', now);
+        else srResolve(k, 'miss', now, now < t ? 'TOO EARLY' : 'TOO LATE');
+      }
+
+      function srResolve(k, res, now, label) {
+        const rh = roomState.rh, a = rh.arrows[k];
+        if (a.res !== null) return;
+        a.res = res; a.at = now; rh.resolved++;
+        if (res === 'perfect') rh.perfects++; else if (res === 'good') rh.goods++; else rh.misses++;
+        rh.judge = { text: label || res.toUpperCase(), color: res === 'perfect' ? '#fee440' : res === 'good' ? '#00f5d4' : '#ff2a55', at: now };
+        if (res === 'miss') audio.playSfx(false, 0.9);
+        else { audio.playSfx(true, res === 'perfect' ? 1.3 : 1.1); player.danceAnim = res === 'perfect' ? 1.25 : 0.9; player.dancePose = (player.dancePose + 1) % 4; }
+        if (rh.resolved >= SR_ARROWS) srFinishRhythm(now);
+      }
+
+      function srFinishRhythm(now) {
+        const rh = roomState.rh, acc = (rh.perfects + rh.goods) / SR_ARROWS;
+        const rank = acc >= 0.9 ? 'S' : acc >= 0.75 ? 'A' : acc >= 0.55 ? 'B' : 'C';
+        const vinyls = Math.round(rh.perfects * 0.5 + rh.goods * 0.25) + (rank === 'S' ? 3 : 0), vibe = Math.round(acc * 25);
+        hubState.vinyls += vinyls; stats.vinylsEarned += vinyls; levelRunMetrics.vinylsCollected += vinyls;
+        stats.score += rh.perfects * 50 + rh.goods * 20;
+        player.vibe = Math.min(100, player.vibe + vibe);
+        let bonus = null;
+        if (rh.perfects >= 16) { const id = rollFindableConsumableId(); addConsumableToInventory(id, false); bonus = CONSUMABLE_CATALOG[id]; }
+        saveHub(); updateHUD();
+        secretRoom.done = true; rh.done = true; rh.doneAt = now + 700;
+        rh.summary = { rank, vinyls, vibe, bonus };
+        audio.playSfx(true, 1.5);
+      }
+
+      function srUpdate(now) {
+        const rh = roomState.rh;
+        if (!rh || rh.done || !isPlaying || isPaused) return;
+        for (let k = 0; k < SR_ARROWS; k++) {
+          if (rh.arrows[k].res !== null) continue;
+          if ((now - srTarget(k)) / beatIntervalMs > 0.32) srResolve(k, 'miss', now, 'MISS'); else break;
+        }
+      }
+
+      // ---- Room rendering (own 7x9 grid, like the hub)
+      function srArrow(cx, cy, s, dir, fill, stroke) {
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate([-Math.PI / 2, Math.PI, 0, Math.PI / 2][dir]);
+        ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(s * 0.95, -s * 0.05); ctx.lineTo(s * 0.4, -s * 0.05); ctx.lineTo(s * 0.4, s * 0.85);
+        ctx.lineTo(-s * 0.4, s * 0.85); ctx.lineTo(-s * 0.4, -s * 0.05); ctx.lineTo(-s * 0.95, -s * 0.05); ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        ctx.strokeStyle = stroke; ctx.lineWidth = 2.4; ctx.stroke(); ctx.restore();
+      }
+
+      function renderSecretRoom(now) {
+        const rs = roomState, meta = SR_META[secretRoom.type], rh = rs.rh;
+        const W = window.innerWidth, H = window.innerHeight;
+        cellW = W / SR_COLS; cellH = H / SR_ROWS;
+        srUpdate(now);
+        ctx.fillStyle = stage.bg; ctx.fillRect(0, 0, W, H);
+        for (let r = 0; r < SR_ROWS; r++) {
+          for (let c = 0; c < SR_COLS; c++) {
+            const rgb = (r + c) % 2 === 0 ? stage.floorA : stage.floorB;
+            ctx.fillStyle = r === 0 ? srRgba(meta.color, 0.22) : `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${0.14 + pulseScale * 0.05})`;
+            ctx.fillRect(c * cellW, r * cellH, cellW, cellH);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)'; ctx.lineWidth = 1; ctx.strokeRect(c * cellW + 0.5, r * cellH + 0.5, cellW - 1, cellH - 1);
+          }
+        }
+        ctx.fillStyle = srRgba(meta.color, 0.05 + pulseScale * 0.05); ctx.fillRect(0, cellH, W, cellH * 8);
+        const pulse = 0.5 + 0.5 * Math.sin(now * 0.006);
+        if (rh) srRenderRhythm(now, W, meta, rh, pulse); else srRenderStandRoom(now, W, H, meta, rs, pulse);
+        const sx = player.visualX, sy = player.visualY;
+        rs.vx += (rs.col - rs.vx) * 0.38; rs.vy += (rs.row - rs.vy) * 0.38;
+        player.visualX = rh ? 3 : rs.vx; player.visualY = rh ? 6.3 : rs.vy;
+        drawPlayerAndParticles(now, 0);
+        player.visualX = sx; player.visualY = sy;
+      }
+
+      function srRenderStandRoom(now, W, H, meta, rs, pulse) {
+        const L = rs.lay, type = secretRoom.type;
+        srText(`${meta.emoji} ${meta.name}`, W / 2, cellH * 1.42, '900 11px system-ui', meta.color);
+        srText({ shop: 'STEP ON AN ITEM • TAP TO BUY', vip: 'STEP ON A GIFT • TAP TO TAKE ONE', backstage: 'STEP ON THE FLIGHT CASES TO OPEN THEM' }[type], W / 2, cellH * 1.42 + 13, '900 8.5px system-ui', 'rgba(255, 255, 255, 0.7)');
+        if (type === 'vip') {
+          ctx.fillStyle = 'rgba(190, 24, 93, 0.28)'; ctx.fillRect(0, 4.18 * cellH, W, cellH * 0.64);
+          ctx.fillStyle = 'rgba(254, 228, 64, 0.5)'; ctx.fillRect(0, 4.18 * cellH, W, 2); ctx.fillRect(0, 4.82 * cellH - 2, W, 2);
+        }
+        const dl = L.doorCol === 0, dx0 = L.doorCol * cellW, dy0 = 4 * cellH;
+        ctx.fillStyle = srRgba(meta.color, 0.16 + pulse * 0.14); ctx.fillRect(dx0, dy0, cellW, cellH);
+        ctx.strokeStyle = meta.color; ctx.lineWidth = 2; ctx.strokeRect(dx0 + 2, dy0 + 2, cellW - 4, cellH - 4);
+        srText('EXIT', dx0 + cellW / 2, dy0 + cellH * 0.18, '900 8px system-ui', '#ffffff');
+        srText(dl ? '◀' : '▶', dx0 + cellW * (dl ? 0.22 : 0.78), dy0 + cellH * 0.62, '900 15px system-ui', meta.color);
+        L.npcs.forEach(n => {
+          const cx = (n.col + 0.5) * cellW, cy = (n.row + 0.5) * cellH;
+          if (!SPRITES.drawNpc(n.type, cx, cy, npcSize(), 0, n.dir)) {
+            ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.28, 0, Math.PI * 2); ctx.fillStyle = meta.color; ctx.fill();
+          }
+        });
+        L.amps.forEach(a => {
+          const x = a.col * cellW + 5, y = a.row * cellH + 5, w = cellW - 10, h = cellH - 10;
+          ctx.fillStyle = '#12101f'; ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.roundRect(x, y, w, h, 6); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = meta.color;
+          [0.3, 0.7].forEach(f => { ctx.beginPath(); ctx.arc(x + w / 2, y + h * f, w * (0.26 + pulseScale * 0.05), 0, Math.PI * 2); ctx.stroke(); });
+        });
+        const anyTaken = L.stands.some(s => s.taken);
+        L.stands.forEach(st => {
+          const x = st.col * cellW + 4, y = st.row * cellH + 4, w = cellW - 8, h = cellH - 8, cx = x + w / 2;
+          const off = st.sold || st.opened || (st.kind === 'gift' && anyTaken && !st.taken), foc = rs.focus === st;
+          ctx.fillStyle = off ? 'rgba(15, 12, 34, 0.55)' : 'rgba(15, 12, 34, 0.9)';
+          ctx.strokeStyle = off ? 'rgba(255, 255, 255, 0.2)' : st.item.color; ctx.lineWidth = foc ? 3.2 : 1.7;
+          if (foc) { ctx.shadowColor = st.item.color; ctx.shadowBlur = 12; }
+          ctx.beginPath(); ctx.roundRect(x, y, w, h, 10); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+          ctx.globalAlpha = off ? 0.45 : 1;
+          if (st.kind === 'crate') {
+            srText(st.opened ? '📭' : '🧰', cx, y + h * 0.5, '20px system-ui', '#ffffff');
+            srText(st.opened ? 'EMPTY' : 'OPEN', cx, y + h * 0.86, '900 8px system-ui', meta.color);
+          } else {
+            srText(st.item.emoji || '💧', cx, y + h * 0.42, '20px system-ui', '#ffffff');
+            srText(st.item.name.toUpperCase(), cx, y + h * 0.64, '900 7px system-ui', '#ffffff', 'center', w - 4);
+            srText(st.kind === 'gift' ? (st.taken ? 'TAKEN' : 'FREE') : st.sold ? 'SOLD' : `${st.price}💿`, cx, y + h * 0.86, '900 8.5px system-ui', '#fee440');
+          }
+          ctx.globalAlpha = 1;
+        });
+        const f = rs.focus;
+        if (f && f.kind !== 'crate') {
+          const hint = f.kind === 'gift' ? (anyTaken ? 'GIFT ALREADY CHOSEN' : 'TAP TO TAKE IT') : f.sold ? 'SOLD OUT' : hubState.vinyls >= f.price ? `TAP TO BUY • ${f.price} 💿` : `NEED ${f.price - hubState.vinyls} MORE 💿`;
+          const px = W * 0.04, pw = W * 0.92, ph = 56, py = H - 124 - ph - 4;
+          ctx.fillStyle = 'rgba(10, 8, 24, 0.94)'; ctx.strokeStyle = f.item.color; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 12); ctx.fill(); ctx.stroke();
+          srText(`${f.item.emoji || '💧'} ${f.item.name.toUpperCase()}`, W / 2, py + 17, '900 11px system-ui', f.item.color, 'center', pw - 16);
+          srText(f.item.desc, W / 2, py + 33, '600 9.5px system-ui', 'rgba(255, 255, 255, 0.85)', 'center', pw - 16);
+          srText(hint, W / 2, py + 48, '900 9px system-ui', '#fee440', 'center', pw - 16);
+        }
+      }
+
+      function srRenderRhythm(now, W, meta, rh, pulse) {
+        const beatMs = beatIntervalMs, laneW = Math.min(cellW * 1.15, W / 4.6), x0 = (W - laneW * 4) / 2;
+        const topY = cellH * 1.7, hitY = cellH * 5.5, s = laneW * 0.34;
+        srText(`${meta.emoji} ${meta.name}`, W / 2, cellH * 1.2, '900 11px system-ui', meta.color);
+        srText(`${rh.resolved}/${SR_ARROWS}  •  ★ ${rh.perfects}  ✓ ${rh.goods}  ✗ ${rh.misses}`, W / 2, cellH * 1.2 + 13, '900 9px system-ui', 'rgba(255, 255, 255, 0.75)');
+        for (let i = 0; i < 4; i++) {
+          ctx.fillStyle = srRgba(SR_LANE_COLORS[i], 0.08); ctx.fillRect(x0 + i * laneW, topY - 14, laneW, hitY - topY + s * 2.2);
+          srArrow(x0 + laneW * (i + 0.5), hitY, s, i, null, srRgba(SR_LANE_COLORS[i], 0.45 + pulseScale * 0.4));
+        }
+        const t0 = srTarget(0) - now;
+        if (!rh.done) {
+          if (t0 > beatMs * SR_APPROACH) {
+            srText('GET READY', W / 2, cellH * 3.4, '900 22px system-ui', '#ffffff');
+            srText('SWIPE EACH ARROW ON THE BEAT', W / 2, cellH * 3.4 + 20, '900 9.5px system-ui', meta.color);
+          } else if (t0 > 0 && t0 <= beatMs * 3) {
+            srText(String(Math.ceil(t0 / beatMs)), W / 2, cellH * 3.9, '900 64px system-ui', 'rgba(255, 255, 255, 0.18)');
+          }
+        }
+        rh.arrows.forEach((a, k) => {
+          const dt = srTarget(k) - now, cx = x0 + laneW * (a.dir + 0.5), y = hitY - (dt / (beatMs * SR_APPROACH)) * (hitY - topY);
+          if (a.res === null) {
+            if (dt > beatMs * SR_APPROACH) return;
+            ctx.globalAlpha = Math.min(1, (y - topY) / (cellH * 0.6) + 0.15);
+            srArrow(cx, y, s, a.dir, srRgba(SR_LANE_COLORS[a.dir], 0.9), '#ffffff'); ctx.globalAlpha = 1;
+            return;
+          }
+          const age = now - a.at;
+          if (age > 520) return;
+          ctx.globalAlpha = 1 - age / 520;
+          if (a.res === 'miss') srArrow(cx, y, s, a.dir, 'rgba(120, 120, 140, 0.7)', 'rgba(255, 255, 255, 0.3)');
+          else {
+            ctx.beginPath(); ctx.arc(cx, hitY, s * (1 + (age / 520) * 1.6), 0, Math.PI * 2);
+            ctx.strokeStyle = a.res === 'perfect' ? '#fee440' : '#00f5d4'; ctx.lineWidth = 3; ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+        });
+        if (rh.judge && now - rh.judge.at < 700) {
+          const age = now - rh.judge.at;
+          ctx.globalAlpha = 1 - age / 700;
+          srText(rh.judge.text, W / 2, hitY - s * 2.3 - age * 0.02, '900 18px system-ui', rh.judge.color);
+          ctx.globalAlpha = 1;
+        }
+        if (rh.done && now >= rh.doneAt) {
+          const m = rh.summary, pw = W * 0.86, ph = 200, px = (W - pw) / 2, py = cellH * 2.3;
+          ctx.fillStyle = 'rgba(10, 8, 24, 0.95)'; ctx.strokeStyle = meta.color; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 16); ctx.fill(); ctx.stroke();
+          srText(`RANK ${m.rank}`, W / 2, py + 52, '900 38px system-ui', m.rank === 'S' ? '#fee440' : meta.color);
+          srText(`PERFECT ${rh.perfects}  •  GOOD ${rh.goods}  •  MISS ${rh.misses}`, W / 2, py + 82, '900 10px system-ui', '#ffffff', 'center', pw - 16);
+          srText(`+${m.vinyls} 💿   +${m.vibe} HYDRATION`, W / 2, py + 108, '900 13px system-ui', '#fee440', 'center', pw - 16);
+          if (m.bonus) srText(`🎁 BONUS: ${m.bonus.emoji || '💧'} ${m.bonus.name.toUpperCase()}`, W / 2, py + 134, '900 11px system-ui', '#00f5d4', 'center', pw - 16);
+          if (Math.floor(now / 500) % 2 === 0) srText('TAP OR SWIPE TO LEAVE', W / 2, py + 176, '900 10px system-ui', 'rgba(255, 255, 255, 0.8)');
+        }
+      }
+
+      // =========================================================================
       // PLAYER & PARTICLES RENDERING (WITH I-FRAMES BLINK)
       // =========================================================================
       function drawPlayerAndParticles(now, camOffsetRow) {
@@ -5148,6 +5585,16 @@
           ctx.save();
           if (screenShake > 0.2) { ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake); screenShake *= 0.85; }
           renderHubScene(now);
+          ctx.restore();
+          renderBeatBar(now);
+          requestAnimationFrame(render);
+          return;
+        }
+
+        if (roomState) {
+          ctx.save();
+          if (screenShake > 0.2) { ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake); screenShake *= 0.85; }
+          renderSecretRoom(now);
           ctx.restore();
           renderBeatBar(now);
           requestAnimationFrame(render);
@@ -5547,6 +5994,7 @@
           }
         });
 
+        drawSecretRoomSign(now, cameraRow);
         drawSwipeAimOverlay(now, cameraRow);
         drawPlayerAndParticles(now, cameraRow);
 
