@@ -1607,6 +1607,7 @@
   </div>
 
   <script src="manifest.js"></script>
+  <script src="player_anims.js"></script>
   <script>
     (() => {
       const canvas = document.getElementById('gameCanvas');
@@ -2623,6 +2624,7 @@
         levelTimeLeft = Math.max(1, levelTimeLeft - 4);
         screenShake = 15;
         playerFx.hurtUntil = performance.now() + 650;
+        startPlayerAction('fall');
         audio.playSfx(false, 0.65);
         spawnParticles(player.col, player.row, '#ff007f', 24);
         spawnShockwave(player.col, player.row, '#ff007f');
@@ -2695,6 +2697,9 @@
           player.selectedInvIdx = Math.max(0, player.inventory.length - 1);
         }
         lastInvSig = null;
+
+        if (item.id === 'cigarettes') startPlayerAction('smoke');
+        else if (item.id === 'water' || item.id === 'alcohol') startPlayerAction('drink');
 
         if (tutorialPhase === 'drink_water' && item.id === 'water') {
           tutorialShadesPickup = {
@@ -2849,9 +2854,14 @@
         return Math.min(cellW, cellH) * 1.02;
       }
 
-      const PLAYER_SHEET = 'player1';
+      const PLAYER_SHEET = (window.PlayerAnims && window.PlayerAnims.sheet) || 'player1';
       const PLAYER_SPRITE_SCALE = 1.0;
-      const playerFx = { lastCol: 3, lastRow: START_ROW, moveUntil: 0, hurtUntil: 0, facing: 1 };
+      const playerFx = { lastCol: 3, lastRow: START_ROW, moveUntil: 0, hurtUntil: 0, facing: 1, dir: 'up', action: null, actionStart: 0 };
+      const PLAYER_DANCE_MIN_COMBO = 4; // combo mínimo para que el jugador baile (animación dance)
+      // Inicia una acción de una sola vez: 'smoke' | 'drink' | 'fall' | 'celebrate' (definidas en player_anims.js)
+      function startPlayerAction(name) { playerFx.action = name; playerFx.actionStart = performance.now(); }
+      // Precarga la hoja de player1 para que no parpadee al empezar
+      if (window.PlayerAnims) SPRITES.sheetFrame(window.PlayerAnims.sheet, 'idle_down', 0);
 
       // Dancefloor entities
       let specialTiles = new Map();
@@ -4206,6 +4216,7 @@
         if (levelTransitioning) return;
         levelTransitioning = true;
         aimState.active = false;
+        startPlayerAction('celebrate');
 
         const bonus = (8 + currentLevelIdx * 3) + (hasActiveEffect('ecstasy') ? 5 : 0);
         hubState.vinyls += bonus;
@@ -4536,6 +4547,7 @@
                   player.row = slideRow;
                   spawnParticles(player.col, player.row, '#38bdf8', 14);
                   showToast('SLIP +1!', '#38bdf8');
+                  startPlayerAction('fall');
                   audio.playSfx(true, 1.5);
                 }
               } else if (landedTile.type === 'sticky') {
@@ -5190,6 +5202,7 @@
         roomState = { lay: sr.layout, col: door, row: 4, vx: door, vy: 4, focus: null, rh: sr.type === 'rhythm' ? srMakeRhythm() : null };
         player.trail = [];
         playerFx.facing = sr.side === 0 ? 1 : -1;
+        playerFx.dir = sr.side === 0 ? 'right' : 'left';
         cellW = window.innerWidth / SR_COLS; cellH = window.innerHeight / SR_ROWS;
         audio.playSfx(true, 1.3);
         showToast(`${meta.emoji} ${meta.name}`, meta.color);
@@ -5219,6 +5232,10 @@
         if (player.trail.length > 6) player.trail.shift();
         rs.col = nc; rs.row = nr;
         if (dx) playerFx.facing = dx > 0 ? 1 : -1;
+        if (window.PlayerAnims) {
+          const d8 = window.PlayerAnims.dirFromDelta(dx, dy);
+          if (d8) playerFx.dir = d8;
+        }
         playerFx.moveUntil = performance.now() + 160;
         audio.playSfx(true, 1.05);
         rs.focus = rs.lay.stands.find(s => s.col === nc && s.row === nr) || null;
@@ -5513,12 +5530,25 @@
         const spSize = Math.min(cellW, cellH) * PLAYER_SPRITE_SCALE;
         const moving = now < playerFx.moveUntil;
         const hurt = now < playerFx.hurtUntil;
-        const animName = hurt ? 'hurt' : moving ? 'run' : 'idle';
-        const frameIdx = moving ? Math.floor((now - (playerFx.moveUntil - 160)) / 40) : beatCount;
-        const sf = SPRITES.sheetFrame(PLAYER_SHEET, animName, Math.max(0, frameIdx));
+        let animName, frameIdx, sheetKey = PLAYER_SHEET, flipX = playerFx.facing < 0;
+        if (window.PlayerAnims) {
+          const r = window.PlayerAnims.resolve({
+            now, moving, hurt, moveStart: playerFx.moveUntil - 160, beatCount,
+            dir: playerFx.dir, dancing: player.combo >= PLAYER_DANCE_MIN_COMBO,
+            action: playerFx.action, actionStart: playerFx.actionStart
+          });
+          animName = r.anim; frameIdx = r.frameIdx; sheetKey = r.sheet;
+          if (r.flip !== undefined) flipX = r.flip;
+          // La acción termina cuando se completa su animación
+          if (playerFx.action && r.done) playerFx.action = null;
+        } else {
+          animName = hurt ? 'hurt' : moving ? 'run' : 'idle';
+          frameIdx = moving ? Math.floor((now - (playerFx.moveUntil - 160)) / 40) : beatCount;
+        }
+        const sf = SPRITES.sheetFrame(sheetKey, animName, Math.max(0, frameIdx));
         if (sf) {
           ctx.save(); ctx.translate(px, py);
-          if (playerFx.facing < 0) ctx.scale(-1, 1);
+          if (flipX) ctx.scale(-1, 1);
           const prevSmooth = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false;
           ctx.drawImage(sf.img, sf.sx, sf.sy, sf.sw, sf.sh, -spSize / 2, -spSize / 2, spSize, spSize);
           ctx.imageSmoothingEnabled = prevSmooth; ctx.restore();
@@ -5557,6 +5587,10 @@
         player.danceAnim *= 0.82;
         if (player.col !== playerFx.lastCol || player.row !== playerFx.lastRow) {
           if (player.col !== playerFx.lastCol) playerFx.facing = player.col > playerFx.lastCol ? 1 : -1;
+          if (window.PlayerAnims) {
+            const d8 = window.PlayerAnims.dirFromDelta(player.col - playerFx.lastCol, player.row - playerFx.lastRow);
+            if (d8) playerFx.dir = d8;
+          }
           playerFx.lastCol = player.col; playerFx.lastRow = player.row; playerFx.moveUntil = now + 160;
         }
         player.visualX += (player.col - player.visualX) * 0.38;
