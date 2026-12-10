@@ -33,30 +33,45 @@
       touch-action: none;
     }
 
-    /* =========================================================
-       RAVE OF THE CIRCLE — CUSTOM PLAY AREA & HUD (411x763px)
-       ========================================================= */
     #gameCanvas {
       position: fixed;
-      left: 0px;
-      top: 81px;
-      width: 411px;
-      height: 700px;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
       display: block;
       z-index: 1;
       touch-action: none;
     }
 
-    /* Top HUD Backdrop */
+    /* Top HUD — Arcade / Rhythm Vertical Mobile */
     #hud {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      height: 81px;
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       pointer-events: none;
       z-index: 12;
-      background: linear-gradient(to bottom, rgba(7, 7, 13, 0.96) 0%, rgba(7, 7, 13, 0.72) 78%, rgba(7, 7, 13, 0) 100%);
+      background: linear-gradient(to bottom, rgba(7, 7, 13, 0.92) 0%, rgba(7, 7, 13, 0.48) 74%, rgba(7, 7, 13, 0) 100%);
+    }
+
+    .hud-arcade-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .hud-arcade-stats {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+      overflow: hidden;
     }
 
     .arcade-chip {
@@ -73,46 +88,37 @@
       letter-spacing: 0.4px;
       color: #ffffff;
       white-space: nowrap;
-      pointer-events: none;
-      z-index: 14;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    /* Chip Tiempo */
-    #timerBadge {
-      position: fixed;
-      left: 9px;
-      top: 30px;
-      transform: scale(1.45);
-      transform-origin: top left;
+    .arcade-chip.dist {
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      text-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
+    }
+
+    .arcade-chip.timer {
       border-color: rgba(255, 255, 255, 0.32);
     }
 
-    #timerBadge.timer-warn {
+    .arcade-chip.timer.timer-warn {
       background: rgba(255, 42, 85, 0.34);
       border-color: #ff2a55;
       color: #ffccd5;
       animation: pulseWarn 0.55s infinite alternate;
     }
 
-    /* Chip Vinilos */
-    #vinylHudBadge {
-      position: fixed;
-      left: 107px;
-      top: 30px;
-      transform: scale(1.45);
-      transform-origin: top left;
+    .arcade-chip.vinyl {
       border-color: rgba(254, 228, 64, 0.6);
       color: var(--neon-amber);
     }
 
-    /* Chip Combo */
-    #comboChip {
-      position: fixed;
-      left: 186px;
-      top: 574px;
-      transform: scale(1.45);
-      transform-origin: top left;
+    .arcade-chip.score-chip {
+      border-color: rgba(155, 93, 229, 0.65);
+      color: #e0aaff;
+    }
+
+    .arcade-chip.combo-mini {
       border-color: rgba(255, 0, 127, 0.5);
       color: #ff85c0;
       font-size: 10.5px;
@@ -124,50 +130,45 @@
     }
 
     @keyframes hudChipPop {
-      0% { filter: brightness(1); }
-      45% { filter: brightness(1.45); box-shadow: 0 0 16px rgba(0, 245, 212, 0.85); }
-      100% { filter: brightness(1); }
+      0% { transform: scale(1); }
+      45% { transform: scale(1.18); box-shadow: 0 0 16px rgba(0, 245, 212, 0.85); }
+      100% { transform: scale(1); }
     }
 
-    /* Etiqueta Nivel */
-    #levelHudLabel {
-      position: fixed;
-      left: 258px;
-      top: 9px;
-      transform: scale(1);
-      transform-origin: top left;
+    .hud-secondary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .hud-stage-tag {
       font-size: 9px;
       font-weight: 900;
       letter-spacing: 1.1px;
       text-transform: uppercase;
-      color: rgba(244, 244, 248, 0.88);
+      color: rgba(244, 244, 248, 0.82);
       white-space: nowrap;
-      pointer-events: none;
-      z-index: 14;
     }
 
     @keyframes pulseWarn {
-      from { filter: brightness(1); }
-      to { filter: brightness(1.3); }
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
     }
 
-    /* Barra Intoxicación */
-    #intoxBarGroup {
-      position: fixed;
-      left: 5px;
-      top: 6px;
-      width: 172px;
-      transform: scale(1);
-      transform-origin: top left;
-      pointer-events: none;
-      z-index: 14;
+    .bars-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      max-width: 175px;
     }
 
     .meter-row {
       display: flex;
       align-items: center;
       gap: 4px;
-      width: 100%;
     }
 
     .meter-icon {
@@ -244,20 +245,102 @@
       to { box-shadow: 0 0 16px rgba(255, 42, 85, 1); }
     }
 
+    /* Micro-Missions Strip */
+    #missionStrip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .mission-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      background: rgba(14, 11, 30, 0.88);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      font-size: 9px;
+      font-weight: 800;
+      color: #d8d4ec;
+      letter-spacing: 0.3px;
+    }
+
+    .mission-pill.done {
+      background: rgba(0, 245, 212, 0.2);
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+    }
+
+    .mission-pill .m-prog {
+      font-weight: 900;
+      color: var(--neon-amber);
+    }
+
+    .mission-pill.done .m-prog {
+      color: var(--neon-cyan);
+    }
+
     /* Bottle icon (water) */
     .bottle-svg {
       display: block;
     }
 
-    /* Slot Escudo (Shades) */
-    #slotAccessory {
+    /* Right-Thumb Ergonomic Bottom Dock */
+    #necroHudRow {
       position: fixed;
-      left: 6px;
-      top: 94px;
+      left: 10px;
+      right: 10px;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .dock-left-cluster {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: auto;
+      pointer-events: none;
+    }
+
+    #itemSlotsPanel {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .dock-vinyl-btn {
+      pointer-events: auto;
+      width: 56px;
+      height: 64px;
+      flex: 0 0 auto;
+      background: rgba(14, 10, 30, 0.94);
+      border: 1.5px solid rgba(254, 228, 64, 0.78);
+      color: var(--neon-amber);
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+      touch-action: manipulation;
+    }
+
+    .dock-vinyl-btn:active {
+      transform: scale(0.94);
+    }
+
+    .necro-slot {
       width: 54px;
       height: 64px;
-      transform: scale(1);
-      transform-origin: top left;
       background: rgba(14, 10, 30, 0.92);
       border: 1.5px solid rgba(155, 93, 229, 0.45);
       border-radius: 14px;
@@ -267,16 +350,24 @@
       align-items: center;
       justify-content: space-between;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
       cursor: pointer;
-      pointer-events: auto;
-      z-index: 15;
+      position: relative;
       touch-action: manipulation;
     }
 
-    #slotAccessory.has-item {
+    .necro-slot.has-item {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.35);
+    }
+
+    .necro-slot.slot-accessory.has-item {
       border-color: #38bdf8;
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+    }
+
+    .necro-slot:active {
+      transform: scale(0.94);
     }
 
     .necro-slot-title {
@@ -301,55 +392,7 @@
       text-transform: uppercase;
     }
 
-    .dock-vinyl-btn {
-      position: fixed;
-      left: 6px;
-      top: 166px;
-      pointer-events: auto;
-      width: 54px;
-      height: 54px;
-      background: rgba(14, 10, 30, 0.94);
-      border: 1.5px solid rgba(254, 228, 64, 0.78);
-      color: var(--neon-amber);
-      border-radius: 14px;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      line-height: 1.15;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
-      z-index: 15;
-      touch-action: manipulation;
-    }
-
-    /* Botón Pausa */
-    #hudPauseTrigger {
-      position: fixed;
-      left: 305px;
-      top: 37px;
-      transform: scale(1.3);
-      transform-origin: top left;
-      pointer-events: auto;
-      background: rgba(14, 10, 30, 0.9);
-      border: 1.5px solid rgba(254, 228, 64, 0.48);
-      color: var(--neon-amber);
-      border-radius: 10px;
-      padding: 4px 9px;
-      font-size: 14px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
-      z-index: 15;
-      touch-action: manipulation;
-    }
-
-    /* Botón Menú */
-    #hudMenuTrigger {
-      position: fixed;
-      left: 366px;
-      top: 38px;
-      transform: scale(1.15);
-      transform-origin: top left;
+    #hudMenuTrigger, #hudPauseTrigger {
       pointer-events: auto;
       background: rgba(14, 10, 30, 0.9);
       border: 1.5px solid rgba(0, 245, 212, 0.48);
@@ -360,8 +403,22 @@
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
-      z-index: 15;
       touch-action: manipulation;
+    }
+
+    #hudPauseTrigger {
+      border-color: rgba(254, 228, 64, 0.48);
+      color: var(--neon-amber);
+    }
+
+    #hudMenuTrigger:active, #hudPauseTrigger:active {
+      transform: scale(0.95);
+    }
+
+    .hud-top-actions {
+      display: flex;
+      gap: 5px;
+      pointer-events: auto;
     }
 
     /* Pause & Run Summary Modals */
@@ -450,12 +507,118 @@
       opacity: 0.78;
     }
 
-    /* Long-press 2s Shield Explanation Popover */
+    /* Right-Thumb Consumables Dock */
+    #itemColumn {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: flex-end;
+      gap: 7px;
+      pointer-events: none;
+    }
+
+    .inv-item {
+      pointer-events: auto;
+      width: 72px;
+      height: 68px;
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 4px;
+      background: rgba(16, 12, 34, 0.96);
+      border: 2px solid rgba(251, 146, 60, 0.75);
+      border-radius: 15px;
+      color: #e4defa;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.82), inset 0 0 10px rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.15s;
+      position: relative;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    .inv-item.selected {
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.65), 0 6px 16px rgba(0, 0, 0, 0.82);
+    }
+
+    .inv-item.holding {
+      transform: scale(0.95);
+    }
+
+    .inv-hold-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3.5px;
+      width: 0%;
+      background: var(--neon-amber);
+      transition: width 2s linear;
+      pointer-events: none;
+    }
+
+    .inv-item.holding .inv-hold-bar {
+      width: 100%;
+    }
+
+    .inv-item.tut-highlight {
+      animation: cigPulseHighlight 0.75s infinite alternate;
+      border-width: 2.5px;
+      border-color: #22d3ee !important;
+      z-index: 28;
+    }
+
+    @keyframes cigPulseHighlight {
+      from { transform: scale(1); box-shadow: 0 0 12px rgba(34, 211, 238, 0.65); }
+      to { transform: scale(1.08); box-shadow: 0 0 24px rgba(34, 211, 238, 1); }
+    }
+
+    .inv-item:active {
+      transform: scale(0.92);
+    }
+
+    .inv-item-name {
+      max-width: 64px;
+      font-size: 7.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      opacity: 0.85;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .inv-item-icon {
+      font-size: 22px;
+      line-height: 1.05;
+    }
+
+    .inv-item-icon .bottle-svg {
+      width: 16px;
+      height: 25px;
+    }
+
+    .inv-item-tag {
+      max-width: 64px;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Long-press 2s Item Explanation Popover */
     #itemHoldTooltip {
       position: fixed;
-      left: 68px;
-      top: 94px;
-      width: min(260px, 72vw);
+      right: 14px;
+      bottom: calc(136px + env(safe-area-inset-bottom, 0px));
+      width: min(290px, 84vw);
       background: linear-gradient(160deg, rgba(20, 14, 44, 0.98), rgba(9, 9, 20, 0.99));
       border: 2px solid var(--neon-cyan);
       border-radius: 14px;
@@ -490,19 +653,87 @@
       color: #e4defa;
     }
 
-    /* Chip Efecto Activo */
+    /* Speech balloon pointing toward bottom-right consumables */
+    #cigaretteBalloon {
+      position: fixed;
+      right: 16px;
+      bottom: calc(134px + env(safe-area-inset-bottom, 0px));
+      max-width: 245px;
+      background: linear-gradient(155deg, rgba(24, 16, 48, 0.97), rgba(11, 10, 24, 0.99));
+      border: 2px solid #22d3ee;
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.8), 0 0 18px rgba(34, 211, 238, 0.45);
+      z-index: 27;
+      pointer-events: auto;
+      cursor: pointer;
+      animation: balloonFloat 0.9s infinite alternate ease-in-out;
+    }
+
+    #cigaretteBalloon.hidden {
+      display: none;
+    }
+
+    #cigaretteBalloon::before {
+      content: '';
+      position: absolute;
+      right: 32px;
+      bottom: -11px;
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 10px solid #22d3ee;
+    }
+
+    #cigaretteBalloon::after {
+      content: '';
+      position: absolute;
+      right: 33px;
+      bottom: -8px;
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 8px solid #15102c;
+    }
+
+    @keyframes balloonFloat {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-5px); }
+    }
+
+    .balloon-tag {
+      font-size: 8.5px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #22d3ee;
+      margin-bottom: 3px;
+    }
+
+    .balloon-text {
+      font-size: 11px;
+      line-height: 1.35;
+      color: #f4f4f8;
+    }
+
+    .balloon-text strong {
+      color: #fee440;
+    }
+
+    /* Active Effects List */
     #activeEffectsBar {
       position: fixed;
-      left: 14px;
-      top: 688px;
-      transform: scale(1);
-      transform-origin: top left;
-      z-index: 14;
+      bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 13;
       display: flex;
       gap: 5px;
-      flex-wrap: nowrap;
-      justify-content: flex-start;
-      max-width: 382px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 92vw;
       pointer-events: none;
     }
 
@@ -516,18 +747,16 @@
       border: 1px solid #fb923c;
       color: #fdba74;
       box-shadow: 0 0 10px rgba(251, 146, 60, 0.3);
-      white-space: nowrap;
     }
 
-    /* Barra Progreso Lateral */
+    /* Side Progress Bar with 10m / 20m / 35m / 40m Milestone Ticks */
     #progressTrack {
       position: fixed;
-      left: 10px;
-      top: 203px;
+      right: 8px;
+      top: 46%;
+      transform: translateY(-50%);
       width: 7px;
-      height: 259px;
-      transform: scale(1);
-      transform-origin: top left;
+      height: 36vh;
       background: rgba(255, 255, 255, 0.12);
       border-radius: 999px;
       z-index: 10;
@@ -561,15 +790,14 @@
       box-shadow: 0 0 6px #ff007f;
     }
 
-    /* Barra de Ritmo (BPM) */
+    /* Bottom Rhythm HUD: sits right ABOVE the consumables dock */
     #beatBarContainer {
       position: fixed;
-      left: 10px;
-      top: 723px;
-      width: 380px;
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(336px, 89vw);
       height: 36px;
-      transform: scale(1);
-      transform-origin: top left;
       background: rgba(7, 7, 13, 0.88);
       border-radius: 999px;
       border: 1.5px solid rgba(0, 245, 212, 0.42);
@@ -578,7 +806,7 @@
       pointer-events: none;
       overflow: hidden;
       backdrop-filter: blur(6px);
-      transition: border-color 0.15s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
 
     #beatBarCanvas {
@@ -589,8 +817,8 @@
 
     #feedbackToast {
       position: fixed;
-      top: 96px;
-      left: 205px;
+      top: calc(96px + env(safe-area-inset-top, 0px));
+      left: 50%;
       transform: translateX(-50%);
       font-size: 11px;
       font-weight: 900;
@@ -646,8 +874,8 @@
 
     #introSkipBadge {
       position: fixed;
-      top: 645px;
-      left: 205px;
+      bottom: 132px;
+      left: 50%;
       transform: translateX(-50%);
       z-index: 19;
       background: rgba(14, 11, 30, 0.88);
@@ -662,7 +890,6 @@
       box-shadow: 0 0 16px rgba(0, 245, 212, 0.35);
       pointer-events: none;
       transition: opacity 0.25s ease;
-      white-space: nowrap;
     }
 
     #introSkipBadge.hidden {
@@ -1230,11 +1457,11 @@
       touch-action: manipulation;
     }
 
-    /* Tutorial coach */
+    /* Tutorial coach: short, big text that sits just above the beat bar (never over the lane ahead of the player) */
     #tutCoach {
       position: fixed;
-      left: 205px;
-      top: 620px;
+      left: 50%;
+      bottom: calc(128px + env(safe-area-inset-bottom, 0px));
       transform: translateX(-50%);
       width: min(340px, 92vw);
       padding: 8px 14px 9px;
@@ -1309,76 +1536,89 @@
 </head>
 <body>
 
-  <canvas id="gameCanvas" data-hud-id="play-area"></canvas>
+  <canvas id="gameCanvas"></canvas>
 
-  <!-- Top HUD Backdrop -->
-  <div id="hud"></div>
+  <!-- Top HUD -->
+  <div id="hud">
+    <div class="hud-arcade-row">
+      <div class="hud-arcade-stats">
+        <div class="arcade-chip dist" id="distChip" title="Distance to Front Row">
+          <span>🎯</span><span id="distanceDisplay">50m</span>
+        </div>
+        <div class="arcade-chip timer" id="timerBadge" title="Time Remaining">
+          <span>⏱</span><span id="timerText">01:30</span>
+        </div>
+        <div class="arcade-chip score-chip" id="scoreChip" title="Score">
+          <span>★</span><span id="scoreText">0</span>
+        </div>
+        <div class="arcade-chip vinyl" id="vinylHudBadge" title="Vinyls">
+          <span>💿</span><span id="vinylText">40</span>
+        </div>
+        <div class="arcade-chip combo-mini" id="comboChip" title="Beat Combo">
+          <span id="comboDisplay">x1</span>
+        </div>
+      </div>
 
-  <!-- Barra Intoxicación -->
-  <div id="intoxBarGroup" data-hud-id="bar-intox">
-    <div class="meter-row">
-      <span class="meter-icon">🥂</span>
-      <div class="meter-track" id="intoxTrack">
-        <div id="intoxBarFill"></div>
-        <span class="meter-text" id="intoxMeterLabel">INTOX 0%</span>
+      <div class="hud-top-actions">
+        <button id="hudPauseTrigger" type="button" title="Pause (P / Esc)">⏸</button>
+        <button id="hudMenuTrigger" type="button" title="Menu">☰</button>
       </div>
     </div>
+
+    <div class="hud-secondary-row">
+      <div class="bars-stack">
+        <div class="meter-row">
+          <span class="meter-icon">🥂</span>
+          <div class="meter-track" id="intoxTrack">
+            <div id="intoxBarFill"></div>
+            <span class="meter-text" id="intoxMeterLabel">INTOX 0%</span>
+          </div>
+        </div>
+      </div>
+      <span class="hud-stage-tag" id="levelHudLabel">ZONE 1 • LV 1/4</span>
+    </div>
+
+    <div id="missionStrip"></div>
   </div>
 
-  <!-- Etiqueta Nivel -->
-  <span class="hud-stage-tag" id="levelHudLabel" data-hud-id="tag-level">ZONE 1 • LV 1/4</span>
-
-  <!-- Chip Tiempo -->
-  <div class="arcade-chip timer" id="timerBadge" data-hud-id="chip-timer" title="Time Remaining">
-    <span>⏱</span><span id="timerText">01:30</span>
-  </div>
-
-  <!-- Chip Vinilos -->
-  <div class="arcade-chip vinyl" id="vinylHudBadge" data-hud-id="chip-vinyls" title="Vinyls">
-    <span>💿</span><span id="vinylText">40</span>
-  </div>
-
-  <!-- Botón Pausa -->
-  <button id="hudPauseTrigger" data-hud-id="btn-pause" type="button" title="Pause (P / Esc)">⏸</button>
-
-  <!-- Botón Menú -->
-  <button id="hudMenuTrigger" data-hud-id="btn-menu" type="button" title="Menu">☰</button>
-
-  <!-- Chip Combo -->
-  <div class="arcade-chip combo-mini" id="comboChip" data-hud-id="chip-combo" title="Beat Combo">
-    <span id="comboDisplay">x1</span>
-  </div>
-
-  <!-- Slot Escudo (Shades) -->
-  <div id="slotAccessory" data-hud-id="slot-shield" class="necro-slot slot-accessory" title="Hold 2s for info">
-    <span class="necro-slot-title">Shield</span>
-    <span id="slotAccessoryIcon" class="necro-slot-icon">·</span>
-    <span id="slotAccessorySub" class="necro-slot-sub">Empty</span>
-  </div>
-
-  <button type="button" class="dock-vinyl-btn" id="btnDevVinyls" style="display:none;">+100<br>💿</button>
-
-  <!-- Long-press 2s Shield Explanation Tooltip -->
+  <!-- Long-press 2s Item Explanation Tooltip -->
   <div id="itemHoldTooltip" class="hidden" role="tooltip">
-    <div class="hold-tip-header" id="holdTipTitle">SHIELD</div>
+    <div class="hold-tip-header" id="holdTipTitle">ITEM</div>
     <div class="hold-tip-body" id="holdTipDesc">Hold 2s for info.</div>
   </div>
 
-  <!-- Chip Efecto Activo -->
-  <div id="activeEffectsBar" data-hud-id="active-fx"></div>
+  <!-- Right-Thumb Ergonomic Bottom Dock -->
+  <div id="necroHudRow">
+    <div class="dock-left-cluster">
+      <button type="button" class="dock-vinyl-btn" id="btnDevVinyls" style="display:none;">+100<br>💿</button>
+      <div id="itemSlotsPanel">
+        <div id="slotAccessory" class="necro-slot slot-accessory" title="Hold 2s for info">
+          <span class="necro-slot-title">Shield</span>
+          <span id="slotAccessoryIcon" class="necro-slot-icon">·</span>
+          <span id="slotAccessorySub" class="necro-slot-sub">Empty</span>
+        </div>
+      </div>
+    </div>
+    <div id="itemColumn"></div>
+  </div>
 
-  <!-- Barra Progreso Lateral -->
-  <div id="progressTrack" data-hud-id="progress-track">
+  <div id="activeEffectsBar"></div>
+
+  <!-- Guided Tutorial Balloon -->
+  <div id="cigaretteBalloon" class="hidden" role="status">
+    <div class="balloon-tag" id="balloonTag">Tutorial • Step 2/4</div>
+    <div class="balloon-text" id="balloonText">
+      Tap the <strong>Water Bottle</strong> below (or press <strong>C</strong>) to drink it!
+    </div>
+  </div>
+
+  <!-- Side progress bar with 10m / 20m / 35m / 40m Milestone Ticks -->
+  <div id="progressTrack">
     <div id="progressFill"></div>
     <div class="progress-tick" style="bottom: 20%;" title="10m"></div>
     <div class="progress-tick" style="bottom: 40%;" title="20m"></div>
     <div class="progress-tick" style="bottom: 70%;" title="35m"></div>
     <div class="progress-tick final-stretch" style="bottom: 80%;" title="40m Final Stretch"></div>
-  </div>
-
-  <!-- Barra de Ritmo (BPM) -->
-  <div id="beatBarContainer" data-hud-id="beat-bar">
-    <canvas id="beatBarCanvas"></canvas>
   </div>
 
   <div id="feedbackToast">ON BEAT!</div>
@@ -1399,7 +1639,7 @@
     </div>
   </div>
 
-  <!-- Run Summary Modal -->
+  <!-- Run Summary Modal (Prioritized: Closest to Goal -> Combo -> Accuracy -> Score & Vinyls) -->
   <div id="runSummaryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card danger" id="runSummaryCard">
       <div class="tut-badge" id="runSummaryBadge">END OF RUN</div>
@@ -1436,7 +1676,7 @@
     </div>
   </div>
 
-  <!-- Tutorial coach -->
+  <!-- Tutorial coach (first run / replay from menu): short text, big arrows drawn on the canvas -->
   <div id="tutCoach" class="hidden" role="status" aria-live="polite">
     <button type="button" class="tc-skip" id="tcSkip">SKIP ›</button>
     <div class="tc-dots"><span class="tc-dot"></span><span class="tc-dot"></span><span class="tc-dot"></span></div>
@@ -1444,7 +1684,7 @@
     <div class="tc-sub" id="tcSub"></div>
   </div>
 
-  <!-- Tutorial Pop-up (legacy) -->
+  <!-- Tutorial Pop-up: Step 1 (First Run Only) — legacy, no longer opened -->
   <div id="swipeTutorialPopup" class="hidden" role="dialog" aria-modal="true">
     <div class="tut-card">
       <div class="tut-badge">Tutorial • Step 1/4</div>
@@ -1459,6 +1699,11 @@
       </div>
       <button type="button" class="tut-btn" id="closeTutorialBtn">NEXT: HYDRATION →</button>
     </div>
+  </div>
+
+  <!-- Rhythm HUD: Converging Beats Bar -->
+  <div id="beatBarContainer">
+    <canvas id="beatBarCanvas"></canvas>
   </div>
 
   <!-- COMPACT START MENU -->
@@ -1537,9 +1782,6 @@
       const beatCanvas = document.getElementById('beatBarCanvas');
       const bCtx = beatCanvas.getContext('2d');
 
-      const PLAY_W = 411;
-      const PLAY_H = 700;
-
       // UI Elements
       const overlay = document.getElementById('overlay');
       const startBtn = document.getElementById('startBtn');
@@ -1574,11 +1816,16 @@
       const intoxMeterLabel = document.getElementById('intoxMeterLabel');
       const comboDisplay = document.getElementById('comboDisplay');
       const comboChip = document.getElementById('comboChip');
+      const distChip = document.getElementById('distChip');
+      const distanceDisplay = document.getElementById('distanceDisplay');
       const levelHudLabel = document.getElementById('levelHudLabel');
       const timerBadge = document.getElementById('timerBadge');
       const timerText = document.getElementById('timerText');
+      const scoreChip = document.getElementById('scoreChip');
+      const scoreText = document.getElementById('scoreText');
       const vinylHudBadge = document.getElementById('vinylHudBadge');
       const vinylText = document.getElementById('vinylText');
+      const missionStrip = document.getElementById('missionStrip');
       const itemHoldTooltip = document.getElementById('itemHoldTooltip');
       const holdTipTitle = document.getElementById('holdTipTitle');
       const holdTipDesc = document.getElementById('holdTipDesc');
@@ -1595,22 +1842,26 @@
       const slotAccessoryEl = document.getElementById('slotAccessory');
       const slotAccessoryIcon = document.getElementById('slotAccessoryIcon');
       const slotAccessorySub = document.getElementById('slotAccessorySub');
+      const itemColumn = document.getElementById('itemColumn');
       const activeEffectsBar = document.getElementById('activeEffectsBar');
 
       const hubWalletDisplay = document.getElementById('hubWalletDisplay');
       const btnDevVinyls = document.getElementById('btnDevVinyls');
       const tourPreview = document.getElementById('tourPreview');
 
+      const cigaretteBalloon = document.getElementById('cigaretteBalloon');
+      const balloonTag = document.getElementById('balloonTag');
+      const balloonText = document.getElementById('balloonText');
       // Tutorial phases: 'none' | 'tut_beat' | 'tut_gap' | 'tut_items'
       let tutorialPhase = 'none';
       let tutorialShadesPickup = null;
-      let tutorialWall = null;
-      let tutorialBeatMoves = 0;
-      let levelHasTutorial = false;
-      let forceTutorial = false;
-      let entryZone = null;
-      let entryTopRow = 0;
-      const TUT_ENTRY_ROWS = 10;
+      let tutorialWall = null;          // sliding wall of dancers used in step 2
+      let tutorialBeatMoves = 0;        // on-beat steps counted in step 1
+      let levelHasTutorial = false;     // this level run includes the interactive tutorial
+      let forceTutorial = false;        // set by the menu button "Replay Tutorial"
+      let entryZone = null;             // club-entrance practice zone (always present at level start)
+      let entryTopRow = 0;              // first procedural row sits above this one
+      const TUT_ENTRY_ROWS = 10;        // extra rows the entrance uses while the tutorial is active
       const tutCoach = document.getElementById('tutCoach');
       const tcTitle = document.getElementById('tcTitle');
       const tcSub = document.getElementById('tcSub');
@@ -1619,12 +1870,20 @@
       const TUT_COPY = {
         tut_beat:  { step: 1, title: 'MOVE ON THE BEAT', sub: () => `Swipe ↑ as the ring closes • ${Math.min(3, tutorialBeatMoves)}/3` },
         tut_gap:   { step: 2, title: 'WAIT FOR THE GAP', sub: () => 'Dancers shuffle — slip through' },
-        tut_items: { step: 3, title: 'PICK YOUR ITEM', sub: () => 'Step on 🍺, 💧 or 🚬 — instant effect' }
+        tut_items: { step: 3, title: 'PICK YOUR ITEM', sub: () => 'Step on 🍺, 💧 or 🚬 — your choice' }
       };
 
       // =========================================================================
       // WATER BOTTLE GRAPHIC
       // =========================================================================
+      const WATER_BOTTLE_SVG = '<svg class="bottle-svg" viewBox="0 0 24 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<rect x="8.5" y="1" width="7" height="4.5" rx="1.2" fill="#e0f2fe" stroke="#0c4a6e" stroke-width="1"/>' +
+        '<path d="M9.5 5.5h5v3.2c0 1.6 4.5 3 4.5 7.3V36a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V16c0-4.3 4.5-5.7 4.5-7.3z" fill="#7dd3fc" fill-opacity="0.35" stroke="#0c4a6e" stroke-width="1.2" stroke-linejoin="round"/>' +
+        '<path d="M5.6 20h12.8V36a2.4 2.4 0 0 1-2.4 2.4H8A2.4 2.4 0 0 1 5.6 36z" fill="#22d3ee"/>' +
+        '<rect x="5.6" y="25" width="12.8" height="5.5" fill="#0ea5e9"/>' +
+        '<path d="M8 13v21" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.6" stroke-linecap="round"/>' +
+        '</svg>';
+
       function drawWaterBottle(g, cx, cy, h) {
         const w = h * 0.6, s = h / 40;
         g.save();
@@ -1652,8 +1911,10 @@
       }
 
       // =========================================================================
-      // CONSUMABLES CATALOG (INSTANT CONSUMPTION UPON PICKUP / PURCHASE)
+      // CONSUMABLES CATALOG (EXACT VALUES + MODERATE vs EXTREME INCOMPATIBILITIES)
       // =========================================================================
+      const MAX_INVENTORY_ITEMS = 3;
+
       const CONSUMABLE_CATALOG = {
         water: {
           id: 'water',
@@ -2302,14 +2563,14 @@
       function updateGridScale() {
         const activeCols = gameMode === 'hub' ? HUB_COLS : COLS;
         const activeVisRows = gameMode === 'hub' ? HUB_ROWS : VISIBLE_ROWS;
-        cellW = PLAY_W / activeCols;
-        cellH = PLAY_H / activeVisRows;
+        cellW = window.innerWidth / activeCols;
+        cellH = window.innerHeight / activeVisRows;
       }
 
       function resizeCanvas() {
         const dpr = window.devicePixelRatio || 1;
-        canvas.width = PLAY_W * dpr;
-        canvas.height = PLAY_H * dpr;
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         updateGridScale();
 
@@ -2325,6 +2586,7 @@
       let isPlaying = false;
       let isPaused = false;
       let levelTransitioning = false;
+      let mustConsumeCigarette = false;
       let cameraIntro = {
         active: false, elapsed: 0, duration: 2.35, startRow: 0, endRow: START_ROW - (VISIBLE_ROWS - 4.2), highlightUntil: 0
       };
@@ -2365,6 +2627,7 @@
         bestGapMeters: LEVEL_STEPS
       };
 
+      let levelMissions = [];
       let levelRunMetrics = {
         hitsTaken: 0,
         perfects: 0,
@@ -2388,11 +2651,110 @@
         invulnUntil: 0,
         trail: [],
         accessory: null,
+        inventory: [],
+        selectedInvIdx: 0,
         activeEffects: []
       };
 
       // =========================================================================
-      // INSTANT CONSUMABLES & EFFECTS HELPERS
+      // MICRO-MISSIONS PER LEVEL
+      // =========================================================================
+      function generateLevelMissions(levelIdx) {
+        const pool = [
+          {
+            id: 'perfects',
+            label: `Hit ${8 + levelIdx * 3} PERFECTs`,
+            target: 8 + levelIdx * 3,
+            reward: 6,
+            done: false,
+            getVal: () => levelRunMetrics.perfects
+          },
+          {
+            id: 'no_hit_25',
+            label: 'Reach 25m unharmed',
+            target: 25,
+            reward: 8,
+            done: false,
+            failed: false,
+            getVal: () => levelRunMetrics.hitsTaken > 0 ? 0 : Math.min(25, Math.max(0, START_ROW - player.row))
+          },
+          {
+            id: 'combo_reach',
+            label: `Reach x${6 + levelIdx * 2} Combo`,
+            target: 6 + levelIdx * 2,
+            reward: 6,
+            done: false,
+            getVal: () => levelRunMetrics.maxCombo
+          },
+          {
+            id: 'dodge_trains',
+            label: `Pass ${2 + Math.min(2, levelIdx)} Friend Trains`,
+            target: 2 + Math.min(2, levelIdx),
+            reward: 5,
+            done: false,
+            getVal: () => levelRunMetrics.trainsDodged
+          },
+          {
+            id: 'low_intox',
+            label: 'Climb 30m < 35% Intox',
+            target: 30,
+            reward: 7,
+            done: false,
+            getVal: () => player.intoxication < 35 ? Math.min(30, Math.max(0, START_ROW - player.row)) : 0
+          }
+        ];
+
+        // Pick 2 distinct missions
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        levelMissions = pool.slice(0, 2);
+        renderMissionsUI();
+      }
+
+      function updateMissionsProgress() {
+        if (gameMode !== 'level' || levelMissions.length === 0) {
+          missionStrip.innerHTML = '';
+          return;
+        }
+        let changed = false;
+        levelMissions.forEach(m => {
+          if (m.done) return;
+          const cur = m.getVal();
+          if (cur >= m.target) {
+            m.done = true;
+            changed = true;
+            hubState.vinyls += m.reward;
+            stats.vinylsEarned += m.reward;
+            stats.score += m.reward * 50;
+            saveHub();
+            audio.playSfx(true, 1.45);
+            spawnParticles(player.col, player.row, '#fee440', 18);
+            showToast(`🎯 MISSION DONE! +${m.reward} 💿`, '#00f5d4');
+          }
+        });
+        if (changed) updateHUD();
+        renderMissionsUI();
+      }
+
+      function renderMissionsUI() {
+        if (gameMode !== 'level') {
+          missionStrip.innerHTML = '';
+          return;
+        }
+        missionStrip.innerHTML = '';
+        levelMissions.forEach(m => {
+          const cur = m.done ? m.target : Math.min(m.target, m.getVal());
+          const pill = document.createElement('div');
+          pill.className = 'mission-pill' + (m.done ? ' done' : '');
+          pill.innerHTML = `<span>${m.done ? '✓' : '🎯'} ${m.label}</span> <span class="m-prog">${m.done ? `+${m.reward}💿` : `${cur}/${m.target}`}</span>`;
+          missionStrip.appendChild(pill);
+        });
+      }
+
+      // =========================================================================
+      // CONSUMABLES, BARS & 3-ITEM INVENTORY HELPERS
       // =========================================================================
       function pruneExpiredEffects(now = performance.now()) {
         const before = player.activeEffects.length;
@@ -2405,6 +2767,35 @@
       function hasActiveEffect(id) {
         pruneExpiredEffects();
         return player.activeEffects.some(ef => ef.id === id);
+      }
+
+      function addConsumableToInventory(id, showMsg = true) {
+        const def = CONSUMABLE_CATALOG[id];
+        if (!def) return;
+        let discarded = null;
+        if (player.inventory.length >= MAX_INVENTORY_ITEMS) {
+          discarded = player.inventory.shift();
+          if (player.selectedInvIdx > 0) {
+            player.selectedInvIdx--;
+          }
+        }
+        player.inventory.push(Object.assign({}, def));
+        player.selectedInvIdx = player.inventory.length - 1;
+        lastInvSig = null;
+        renderSlotsAndHearts();
+        if (showMsg) {
+          const dropNote = discarded ? ` • DROPPED ${discarded.emoji || '💧'} ${discarded.name.toUpperCase()}` : '';
+          showToast(`${def.emoji || '💧'} +${def.name.toUpperCase()} (${player.inventory.length}/${MAX_INVENTORY_ITEMS})${dropNote}`, def.color);
+        }
+      }
+
+      function cycleSelectedConsumable() {
+        if (player.inventory.length === 0) return;
+        player.selectedInvIdx = (player.selectedInvIdx + 1) % player.inventory.length;
+        lastInvSig = null;
+        renderSlotsAndHearts();
+        const cur = player.inventory[player.selectedInvIdx];
+        if (cur) showToast(`SLOT: ${cur.emoji || '💧'} ${cur.name.toUpperCase()}`, cur.color);
       }
 
       function triggerIntoxicationCollapse(reason = '100% INTOXICATION — OVERLOAD!') {
@@ -2439,11 +2830,94 @@
         showToast(`😵 ROUGH MIX (${itemAName} + ${itemBName})! COMBO LOST & +16% INTOX`, '#fb923c');
       }
 
-      function consumeItemImmediately(id) {
-        const item = CONSUMABLE_CATALOG[id];
-        if (!item) return false;
+      function renderTutorialCoach() {
+        if (!tutCoach) return;
+        const cp = TUT_COPY[tutorialPhase];
+        if (!cp || gameMode !== 'level') { tutCoach.classList.add('hidden'); return; }
+        tcTitle.textContent = cp.title;
+        tcSub.textContent = cp.sub();
+        tcDots.forEach((d, i) => {
+          d.classList.toggle('done', i < cp.step - 1);
+          d.classList.toggle('on', i === cp.step - 1);
+        });
+        tutCoach.classList.remove('hidden');
+      }
+
+      function setTutorialPhase(phase) {
+        tutorialPhase = phase;
+        if (phase === 'tut_beat') tutorialBeatMoves = 0;
+        mustConsumeCigarette = false;          // the player now chooses any starter item freely
+        if (cigaretteBalloon) cigaretteBalloon.classList.add('hidden');
+        renderTutorialCoach();
+        lastInvSig = null;
+        renderSlotsAndHearts();
+      }
+
+      // Ends the tutorial (finished or skipped): the wall disappears and it will not show again unless replayed from the menu.
+      function finishTutorial() {
+        levelHasTutorial = false;
+        tutorialWall = null;
+        hubState.tutorialWaterDone = true;
+        saveHub();
+        setTutorialPhase('none');
+      }
+
+      // Called after every successful (on-beat) step while a tutorial phase is active.
+      function tutorialAfterMove() {
+        if (tutorialPhase === 'none' || gameMode !== 'level') return;
+        const w = tutorialWall;
+        if (tutorialPhase === 'tut_beat') {
+          tutorialBeatMoves++;
+          if (tutorialBeatMoves >= 3) {
+            setTutorialPhase('tut_gap');
+            showToast('★ NICE RHYTHM!', '#fee440');
+          } else {
+            renderTutorialCoach();
+          }
+        } else if (tutorialPhase === 'tut_gap' && w && player.row < w.row) {
+          setTutorialPhase('tut_items');
+          audio.playSfx(true, 1.4);
+          spawnShockwave(player.col, player.row, '#00f5d4');
+          showToast('★ YOU MADE IT THROUGH!', '#fee440');
+        }
+      }
+
+      // While the tutorial runs the level is frozen except for the practice wall: the gap slides every 2 beats
+      // (it waits while the player stands inside the doorway, so nobody ever gets squashed or penalised).
+      function tutorialBeat() {
+        const w = tutorialWall;
+        if (!w || tutorialPhase !== 'tut_gap') return;
+        if (beatCount % 2 !== 0 || player.row === w.row) return;
+        let next = w.gapCol + w.dir;
+        if (next > w.maxGap || next < w.minGap) { w.dir *= -1; next = w.gapCol + w.dir; }
+        w.gapCol = next;
+      }
+
+      function setCigarettePromptActive(active) {
+        setTutorialPhase('none');   // legacy helper: only used to clear any tutorial state
+      }
+
+      function activateSelectedConsumable() {
+        if (!isPlaying || isPaused || player.inventory.length === 0) return false;
+        if (swipeTutorialPopup && !swipeTutorialPopup.classList.contains('hidden')) return false;
+
+        if (mustConsumeCigarette) {
+          const waterIdx = player.inventory.findIndex(it => it.id === 'water');
+          if (waterIdx !== -1) {
+            player.selectedInvIdx = waterIdx;
+          }
+        }
 
         pruneExpiredEffects();
+
+        if (player.selectedInvIdx < 0 || player.selectedInvIdx >= player.inventory.length) {
+          player.selectedInvIdx = 0;
+        }
+        const item = player.inventory.splice(player.selectedInvIdx, 1)[0];
+        if (player.selectedInvIdx >= player.inventory.length) {
+          player.selectedInvIdx = Math.max(0, player.inventory.length - 1);
+        }
+        lastInvSig = null;
 
         if (item.id === 'cigarettes') startPlayerAction('smoke');
         else if (item.id === 'water' || item.id === 'alcohol') startPlayerAction('drink');
@@ -2465,12 +2939,14 @@
           return true;
         }
 
+        // Check Extreme Mixes (symmetric check against catalog)
         const extremeActive = player.activeEffects.find(ef => {
           const efDef = CONSUMABLE_CATALOG[ef.id];
           return (item.extremeMixWith && item.extremeMixWith.includes(ef.id)) ||
                  (efDef && efDef.extremeMixWith && efDef.extremeMixWith.includes(item.id));
         });
 
+        // Check Moderate Mixes (symmetric check against catalog)
         const moderateActive = !extremeActive && player.activeEffects.find(ef => {
           const efDef = CONSUMABLE_CATALOG[ef.id];
           return (item.moderateMixWith && item.moderateMixWith.includes(ef.id)) ||
@@ -2517,62 +2993,6 @@
         updateActiveEffectsUI();
         updateHUD();
         return true;
-      }
-
-      function renderTutorialCoach() {
-        if (!tutCoach) return;
-        const cp = TUT_COPY[tutorialPhase];
-        if (!cp || gameMode !== 'level') { tutCoach.classList.add('hidden'); return; }
-        tcTitle.textContent = cp.title;
-        tcSub.textContent = cp.sub();
-        tcDots.forEach((d, i) => {
-          d.classList.toggle('done', i < cp.step - 1);
-          d.classList.toggle('on', i === cp.step - 1);
-        });
-        tutCoach.classList.remove('hidden');
-      }
-
-      function setTutorialPhase(phase) {
-        tutorialPhase = phase;
-        if (phase === 'tut_beat') tutorialBeatMoves = 0;
-        renderTutorialCoach();
-        renderSlotsAndHearts();
-      }
-
-      function finishTutorial() {
-        levelHasTutorial = false;
-        tutorialWall = null;
-        hubState.tutorialWaterDone = true;
-        saveHub();
-        setTutorialPhase('none');
-      }
-
-      function tutorialAfterMove() {
-        if (tutorialPhase === 'none' || gameMode !== 'level') return;
-        const w = tutorialWall;
-        if (tutorialPhase === 'tut_beat') {
-          tutorialBeatMoves++;
-          if (tutorialBeatMoves >= 3) {
-            setTutorialPhase('tut_gap');
-            showToast('★ NICE RHYTHM!', '#fee440');
-          } else {
-            renderTutorialCoach();
-          }
-        } else if (tutorialPhase === 'tut_gap' && w && player.row < w.row) {
-          setTutorialPhase('tut_items');
-          audio.playSfx(true, 1.4);
-          spawnShockwave(player.col, player.row, '#00f5d4');
-          showToast('★ YOU MADE IT THROUGH!', '#fee440');
-        }
-      }
-
-      function tutorialBeat() {
-        const w = tutorialWall;
-        if (!w || tutorialPhase !== 'tut_gap') return;
-        if (beatCount % 2 !== 0 || player.row === w.row) return;
-        let next = w.gapCol + w.dir;
-        if (next > w.maxGap || next < w.minGap) { w.dir *= -1; next = w.gapCol + w.dir; }
-        w.gapCol = next;
       }
 
       // =========================================================================
@@ -2632,7 +3052,7 @@
         return Math.abs(((a | 0) * 31 + (b | 0) * 17)) % 3;
       }
       function crowdStageDir(col, row, defaultDir = 'up') {
-        if (gameMode === 'level' && !cameraIntro.active) {
+        if (gameMode === 'level' && !cameraIntro.active && !mustConsumeCigarette) {
           const dc = player.col - col;
           const dr = player.row - row;
           if (Math.abs(dc) + Math.abs(dr) === 1 && ((beatCount + col + row) % 5 === 0)) {
@@ -2649,12 +3069,16 @@
       const PLAYER_SHEET = (window.PlayerAnims && window.PlayerAnims.sheet) || 'player1';
       const PLAYER_SPRITE_SCALE = 1.0;
       const playerFx = { lastCol: 3, lastRow: START_ROW, moveUntil: 0, hurtUntil: 0, facing: 1, dir: 'up', action: null, actionStart: 0 };
-      const PLAYER_DANCE_MIN_COMBO = 4;
+      const PLAYER_DANCE_MIN_COMBO = 4; // combo mínimo para que el jugador baile (animación dance)
+      // Inicia una acción de una sola vez: 'smoke' | 'drink' | 'fall' | 'celebrate' (definidas en player_anims.js)
       function startPlayerAction(name) { playerFx.action = name; playerFx.actionStart = performance.now(); }
+      // Precarga la hoja de player1 para que no parpadee al empezar
       if (window.PlayerAnims) SPRITES.sheetFrame(window.PlayerAnims.sheet, 'idle_down', 0);
+      // Personaje activo: player1..player4 (hojas registradas en manifest.js). Se recuerda entre sesiones.
+      // Uso desde la consola o desde un futuro selector: selectPlayerCharacter('player2')
       function selectPlayerCharacter(key) {
         if (!window.PlayerAnims || !window.PlayerAnims.setCharacter(key)) return false;
-        SPRITES.sheetFrame(key, 'idle_down', 0);
+        SPRITES.sheetFrame(key, 'idle_down', 0); // precarga la hoja
         try { localStorage.setItem('rave_player_character', key); } catch (e) {}
         return true;
       }
@@ -2677,6 +3101,7 @@
         renderCharacterCarousel();
       }
 
+      // Vista previa animada (baile de frente) mientras el menú está visible
       function drawCharPreview(t) {
         if (overlay.classList.contains('hidden')) { charLoopOn = false; return; }
         const key = window.PlayerAnims ? window.PlayerAnims.sheet : null;
@@ -2707,7 +3132,7 @@
 
       document.getElementById('charPrevBtn').addEventListener('click', () => stepCharacter(-1));
       document.getElementById('charNextBtn').addEventListener('click', () => stepCharacter(1));
-      (() => {
+      (() => { // deslizar sobre el personaje también cambia de personaje
         const slot = document.getElementById('charSlot');
         let startX = null;
         slot.addEventListener('pointerdown', (e) => { startX = e.clientX; });
@@ -2764,6 +3189,7 @@
           hubStands.push({ col: 5, row: 2 + idx, kind: 'consumable', item: CONSUMABLE_CATALOG[key] });
         });
 
+        // 4 Zone Stairs across row 2: Zone 1 unlocked, Zones 2-4 locked
         hubStairsList = [
           { col: 1, row: 2, zoneNum: 1, label: 'ZONE 1', sub: 'LV 1 ▲', locked: false, color: '#00f5d4' },
           { col: 2, row: 2, zoneNum: 2, label: 'ZONE 2', sub: 'LOCKED', locked: true, color: '#9b5de5' },
@@ -2781,7 +3207,7 @@
         gameMode = 'hub';
         levelTransitioning = false;
         aimState.active = false;
-        setTutorialPhase('none');
+        setCigarettePromptActive(false);
         stage = HUB_THEME;
         beatIntervalMs = 60000 / stage.bpm;
         beatCount = 0;
@@ -2818,6 +3244,7 @@
         floorCollectibles = [];
         particles = [];
         shockwaves = [];
+        levelMissions = [];
 
         buildHubInteractables();
 
@@ -2837,6 +3264,7 @@
         cameraRow = 0;
 
         progressTrack.style.display = 'none';
+        renderMissionsUI();
         renderSlotsAndHearts();
         updateActiveEffectsUI();
         updateHUD();
@@ -2900,16 +3328,18 @@
           const item = stand.item;
           const unlocked = !!hubState.unlockedCon[item.id];
           if (unlocked) {
-            consumeItemImmediately(item.id);
+            addConsumableToInventory(item.id);
+            audio.playSfx(true, 1.2);
           } else if (hubState.vinyls >= item.price) {
             hubState.vinyls -= item.price;
             hubState.unlockedCon[item.id] = true;
             saveHub();
-            consumeItemImmediately(item.id);
+            addConsumableToInventory(item.id, false);
             updateHUD();
             spawnShockwave(c, r, item.color);
             spawnParticles(c, r, item.color, 20);
-            showToast(`🔓 UNLOCKED & CONSUMED: ${item.emoji} ${item.name.toUpperCase()}`, item.color);
+            audio.playSfx(true, 1.4);
+            showToast(`🔓 ON FLOOR & ADDED: ${item.emoji} ${item.name.toUpperCase()}`, item.color);
           } else {
             audio.playSfx(false);
             showToast(`NEED ${item.price} 💿 TO UNLOCK ${item.name.toUpperCase()}`, '#ff2a55');
@@ -3184,6 +3614,48 @@
           slotAccessoryIcon.textContent = '·';
           slotAccessorySub.textContent = 'Empty';
         }
+
+        renderItemColumn();
+      }
+
+      let lastInvSig = null;
+      function renderItemColumn() {
+        const inv = player.inventory;
+        const sig = inv.map(i => i.id).join(',') + '|' + player.selectedInvIdx + '|' + (mustConsumeCigarette ? '1' : '0');
+        if (sig === lastInvSig) return;
+        lastInvSig = sig;
+        itemColumn.innerHTML = '';
+        inv.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isCigHighlight = mustConsumeCigarette && item.id === 'water';
+          btn.className = 'inv-item' + (idx === player.selectedInvIdx ? ' selected' : '') + (isCigHighlight ? ' tut-highlight' : '');
+          btn.dataset.idx = String(idx);
+          btn.style.borderColor = item.color;
+
+          const name = document.createElement('span');
+          name.className = 'inv-item-name';
+          name.textContent = item.name;
+
+          const icon = document.createElement('span');
+          icon.className = 'inv-item-icon';
+          if (item.id === 'water') icon.innerHTML = WATER_BOTTLE_SVG;
+          else icon.textContent = item.emoji;
+
+          const tag = document.createElement('span');
+          tag.className = 'inv-item-tag';
+          tag.style.color = item.color;
+          tag.textContent = item.shortTag || item.name;
+
+          const holdBar = document.createElement('span');
+          holdBar.className = 'inv-hold-bar';
+
+          btn.appendChild(name);
+          btn.appendChild(icon);
+          btn.appendChild(tag);
+          btn.appendChild(holdBar);
+          itemColumn.appendChild(btn);
+        });
       }
 
       function updateActiveEffectsUI() {
@@ -3202,6 +3674,8 @@
       }
 
       let itemHoldTimer = null;
+      let itemHoldShown = false;
+      let holdingBtnEl = null;
 
       function showHoldTooltip(title, desc, color = '#00f5d4') {
         if (!itemHoldTooltip) return;
@@ -3223,11 +3697,53 @@
       function clearItemHoldState() {
         clearTimeout(itemHoldTimer);
         itemHoldTimer = null;
+        if (holdingBtnEl) {
+          holdingBtnEl.classList.remove('holding');
+          holdingBtnEl = null;
+        }
       }
+
+      function startItemHold(btn, item) {
+        clearItemHoldState();
+        itemHoldShown = false;
+        holdingBtnEl = btn;
+        btn.classList.add('holding');
+        itemHoldTimer = setTimeout(() => {
+          itemHoldShown = true;
+          if (holdingBtnEl) holdingBtnEl.classList.remove('holding');
+          if (navigator.vibrate) navigator.vibrate(25);
+          showHoldTooltip(`${item.emoji || '💧'} ${item.name} • ${item.shortTag || ''}`, item.desc, item.color);
+        }, 2000);
+      }
+
+      itemColumn.addEventListener('pointerdown', (e) => {
+        const btn = e.target.closest('.inv-item');
+        if (!btn) return;
+        const idx = Number(btn.dataset.idx);
+        const item = player.inventory[idx];
+        if (!item) return;
+        startItemHold(btn, item);
+      });
+
+      itemColumn.addEventListener('pointerup', (e) => {
+        const wasTooltipShown = itemHoldShown;
+        clearItemHoldState();
+        if (wasTooltipShown) {
+          e.preventDefault();
+          e.stopPropagation();
+          itemHoldShown = false;
+        }
+      });
+
+      itemColumn.addEventListener('pointerleave', () => clearItemHoldState());
+      itemColumn.addEventListener('pointercancel', () => clearItemHoldState());
+      itemColumn.addEventListener('contextmenu', (e) => e.preventDefault());
 
       slotAccessoryEl.addEventListener('pointerdown', () => {
         clearItemHoldState();
+        itemHoldShown = false;
         itemHoldTimer = setTimeout(() => {
+          itemHoldShown = true;
           const accInfo = player.accessory
             ? ACCESSORIES.find(a => a.id === player.accessory.id)
             : null;
@@ -3242,7 +3758,28 @@
       slotAccessoryEl.addEventListener('pointerup', () => clearItemHoldState());
       slotAccessoryEl.addEventListener('pointerleave', () => clearItemHoldState());
       slotAccessoryEl.addEventListener('pointercancel', () => clearItemHoldState());
+
       itemHoldTooltip.addEventListener('click', hideHoldTooltip);
+
+      itemColumn.addEventListener('click', (e) => {
+        if (itemHoldShown) {
+          itemHoldShown = false;
+          return;
+        }
+        hideHoldTooltip();
+        const btn = e.target.closest('.inv-item');
+        if (!btn) return;
+        const idx = Number(btn.dataset.idx);
+        if (!(idx >= 0 && idx < player.inventory.length)) return;
+        player.selectedInvIdx = idx;
+        activateSelectedConsumable();
+      });
+
+      cigaretteBalloon.addEventListener('click', () => {
+        if (mustConsumeCigarette) {
+          activateSelectedConsumable();
+        }
+      });
 
       // =========================================================================
       // LEVEL GENERATION + 3 STARTER ITEMS + DISTANCE MILESTONES
@@ -3295,8 +3832,12 @@
       }
 
       // =========================================================================
-      // CLUB ENTRANCE + FIRST-TIME TUTORIAL
+      // CLUB ENTRANCE (practice zone at the start of every level) + FIRST-TIME TUTORIAL
       // =========================================================================
+      // Rows (START_ROW = R) while the tutorial is active:
+      //   R .. R-3   beat lane (3 on-beat steps)      R-4  waiting row     R-5  wall of dancers with a sliding gap
+      //   R-6        shades (optional bonus)          R-8  the 3 starter items      R-10 top of the entrance
+      // Without the tutorial the entrance is just the bar + crowd and the 3 starter items at R-2.
       function buildEntranceZone() {
         const R = START_ROW;
         const tut = levelHasTutorial;
@@ -3309,6 +3850,7 @@
         const barRows = tut ? [R - 4, R - 3, R - 2] : [R - 2, R - 1];
         entryZone = { top: entryTopRow, tutorial: tut, barRows, wallRow: null };
 
+        // Bar on the left wall: bartender in the middle (never spills), customers around. Lanes (cols 1-5) stay free.
         const mid = barRows[Math.floor(barRows.length / 2)];
         barRows.forEach(r => {
           if (r === mid) drinkNpcs.push({ col: 0, row: r, sway: 0, noSpill: true });
@@ -3355,13 +3897,14 @@
       function drawEntranceDecor(now) {
         const z = entryZone;
         if (!z || gameMode !== 'level') return;
-        const W = PLAY_W, H = PLAY_H;
+        const W = window.innerWidth, H = window.innerHeight;
         const top = (z.top - cameraRow) * cellH;
         const bottom = (START_ROW + 1 - cameraRow) * cellH;
         if (bottom < 0 || top > H) return;
         const pulse = 0.5 + 0.5 * Math.sin(now * 0.005);
 
         ctx.save();
+        // Red carpet down the middle lanes
         const cg = ctx.createLinearGradient(0, top, 0, bottom);
         cg.addColorStop(0, 'rgba(255, 0, 127, 0.04)');
         cg.addColorStop(1, 'rgba(255, 0, 127, 0.30)');
@@ -3376,6 +3919,7 @@
           [2 * cellW, 5 * cellW].forEach(x => { ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill(); });
         }
 
+        // Bar counter + back shelf on the left wall
         z.barRows.forEach(r => {
           const y = (r - cameraRow) * cellH;
           ctx.fillStyle = 'rgba(40, 20, 70, 0.9)';
@@ -3398,6 +3942,7 @@
         ctx.fillText('🍸 BAR', 6, barTop - 5);
         ctx.shadowBlur = 0;
 
+        // Entrance sign right behind the starting tile
         const sy = (START_ROW + 1 - cameraRow) * cellH;
         ctx.fillStyle = 'rgba(10, 8, 24, 0.9)';
         ctx.strokeStyle = '#ff007f';
@@ -3411,6 +3956,7 @@
         ctx.textAlign = 'center';
         ctx.fillText('🚪 CLUB ENTRANCE', W / 2, sy + cellH * 0.56);
 
+        // Gate line where the club floor begins
         ctx.setLineDash([10, 6]);
         ctx.strokeStyle = stage.primary;
         ctx.lineWidth = 2;
@@ -3429,7 +3975,7 @@
         if (!w || gameMode !== 'level') return;
         w.visualGap += (w.gapCol - w.visualGap) * 0.3;
         const cy = (w.row - cameraRow + 0.5) * cellH;
-        if (cy < -cellH || cy > PLAY_H + cellH) return;
+        if (cy < -cellH || cy > window.innerHeight + cellH) return;
         ctx.save();
         ctx.strokeStyle = 'rgba(255, 0, 127, 0.55)';
         ctx.lineWidth = 5;
@@ -3469,6 +4015,7 @@
           ctx.strokeRect(c * cellW + 3, (r - cameraRow) * cellH + 3, cellW - 6, cellH - 6);
           ctx.restore();
         };
+        // Ring that closes onto the tile exactly when the next beat lands
         const beatRing = (c, r) => {
           const [cx, cy] = tileXY(c, r);
           ctx.save();
@@ -3544,6 +4091,7 @@
         updateGridScale();
         progressTrack.style.display = 'block';
 
+        // Tutorial runs only the first time (or when replayed from the menu); the entrance zone is always built.
         levelHasTutorial = forceTutorial || !hubState.tutorialWaterDone;
         forceTutorial = false;
         tutorialWall = null;
@@ -3574,6 +4122,8 @@
           player.intoxication = 0;
           player.combo = 1;
           player.maxCombo = 1;
+          player.inventory = [];
+          player.selectedInvIdx = 0;
           player.activeEffects = [];
 
           const acc = ACCESSORIES.find(a => a.id === hubState.equippedAccId);
@@ -3585,6 +4135,7 @@
           player.intoxication = Math.max(0, player.intoxication - 20);
         }
 
+        // The tutorial itself starts when the intro camera finishes (see finishCameraIntro)
         tutorialShadesPickup = null;
         setTutorialPhase('none');
 
@@ -3646,12 +4197,14 @@
 
           const isSafe = (c, r) => safeColsByRow.has(r) && safeColsByRow.get(r).has(c);
 
+          // Starter items, left to right: beer, water, cigarettes (player picks one freely)
           const starterRow = levelHasTutorial ? START_ROW - 8 : START_ROW - 2;
           starterPickups = [
             { col: 1, row: starterRow, consumableId: 'alcohol' },
             { col: 3, row: starterRow, consumableId: 'water' },
             { col: 5, row: starterRow, consumableId: 'cigarettes' }
           ];
+          // The whole club entrance keeps lanes 1-5 open; the bar and crowd live on the side columns.
           for (let r = entryTopRow; r <= START_ROW; r++) safeColsByRow.set(r, new Set([1, 2, 3, 4, 5]));
           starterPickups.forEach(sp => {
             if (!safeColsByRow.has(sp.row)) safeColsByRow.set(sp.row, new Set());
@@ -3660,7 +4213,7 @@
           buildEntranceZone();
 
           for (let r = GOAL_ROW + 1; r <= START_ROW - 1; r++) {
-            if (r >= entryTopRow) continue;
+            if (r >= entryTopRow) continue;   // the club entrance is built by buildEntranceZone()
             const stepsDone = START_ROW - r;
             const isBarSpillZone = (stepsDone >= 16 && stepsDone <= 20) || (stepsDone >= 34 && stepsDone <= 38);
 
@@ -3792,6 +4345,7 @@
         }
 
         setupSecretRoomForLevel(levelIdx, isNewRun);
+        generateLevelMissions(currentLevelIdx);
         renderSlotsAndHearts();
         updateActiveEffectsUI();
         updateHUD();
@@ -3799,7 +4353,7 @@
       }
 
       // =========================================================================
-      // DAMAGE, POST-HIT I-FRAMES, COLLISIONS & INSTANT ITEM PICKUPS
+      // DAMAGE, POST-HIT I-FRAMES, COLLISIONS & ITEM PICKUPS
       // =========================================================================
       function spawnParticles(col, row, color, count = 12) {
         const cx = (col + 0.5) * cellW;
@@ -3826,6 +4380,7 @@
         }
 
         levelRunMetrics.hitsTaken++;
+        updateMissionsProgress();
 
         if (player.accessory && player.accessory.shield > 0) {
           player.accessory.shield--;
@@ -3844,7 +4399,7 @@
         }
 
         playerFx.hurtUntil = now + 550;
-        player.invulnUntil = now + 1650;
+        player.invulnUntil = now + 1650; // Post-hit i-frames prevent unfair chain hits
         player.vibe = Math.max(0, player.vibe - 20);
         pulseHudElement(intoxTrack, 'bar-flash');
         player.combo = 1;
@@ -3864,11 +4419,12 @@
         isPlaying = false;
         isPaused = false;
         aimState.active = false;
-        setTutorialPhase('none');
+        setCigarettePromptActive(false);
         cameraIntro.active = false;
         if (introSkipBadge) introSkipBadge.classList.add('hidden');
         audio.stop();
 
+        const stepsThisLevel = Math.max(0, START_ROW - player.row);
         const gapThisLevel = Math.max(0, player.row - GOAL_ROW);
         const bestGap = victory ? 0 : Math.min(stats.bestGapMeters, gapThisLevel);
         const precisionPct = stats.totalInputs > 0 ? Math.round((stats.onBeatInputs / stats.totalInputs) * 100) : 0;
@@ -3949,6 +4505,8 @@
 
       let lastHudCombo = 1;
       let lastHudVinyls = hubState.vinyls;
+      let lastHudScore = 0;
+      let lastHudSteps = LEVEL_STEPS;
 
       function updateHUD() {
         const intoxPct = Math.max(0, Math.min(100, player.intoxication));
@@ -3963,6 +4521,12 @@
           lastHudCombo = player.combo;
         }
 
+        scoreText.textContent = `${stats.score}`;
+        if (stats.score !== lastHudScore) {
+          if (stats.score > lastHudScore) pulseHudElement(scoreChip);
+          lastHudScore = stats.score;
+        }
+
         vinylText.textContent = `${hubState.vinyls}`;
         if (hubState.vinyls !== lastHudVinyls) {
           pulseHudElement(vinylHudBadge);
@@ -3973,6 +4537,7 @@
           levelHudLabel.textContent = `HUB • ${stage.bpm} BPM`;
           timerText.textContent = 'FREE';
           timerBadge.classList.remove('timer-warn');
+          distanceDisplay.textContent = 'ZONE 1 ↑';
           return;
         }
 
@@ -3984,6 +4549,11 @@
         timerBadge.classList.toggle('timer-warn', sec <= 15);
 
         const stepsLeft = Math.max(0, player.row - GOAL_ROW);
+        distanceDisplay.textContent = stepsLeft === 0 ? '0m!' : `${stepsLeft}m`;
+        if (stepsLeft !== lastHudSteps) {
+          if (stepsLeft < lastHudSteps) pulseHudElement(distChip);
+          lastHudSteps = stepsLeft;
+        }
         const pct = Math.max(0, Math.min(100, ((LEVEL_STEPS - stepsLeft) / LEVEL_STEPS) * 100));
         progressFill.style.height = `${pct}%`;
       }
@@ -4065,6 +4635,7 @@
             train.passed = true;
             stats.trainsDodged++;
             levelRunMetrics.trainsDodged++;
+            updateMissionsProgress();
           }
         });
 
@@ -4119,7 +4690,7 @@
         if (beatCount % npcConfig.drinkNpcs.params.beatStep.value === 0) {
           drinkNpcs.forEach(dn => {
             dn.sway = beatCount % 2 === 0 ? -1 : 1;
-            if (dn.noSpill) return;
+            if (dn.noSpill) return;   // the entrance bartender never spills
             if (Math.abs(dn.row - player.row) <= 14) {
               const offsets = [[-1, 0], [1, 0], [0, 1], [0, -1]];
               const [dc, dr] = offsets[(beatCount / npcConfig.drinkNpcs.params.beatStep.value + dn.row) % offsets.length | 0];
@@ -4150,6 +4721,7 @@
         }
 
         checkDynamicCollisions();
+        updateMissionsProgress();
         updateHUD();
       }
 
@@ -4216,10 +4788,15 @@
           const chosen = starterPickups[starterIdx];
           starterPickups = [];
           const def = CONSUMABLE_CATALOG[chosen.consumableId];
-          consumeItemImmediately(chosen.consumableId);
+          addConsumableToInventory(chosen.consumableId, false);
+          spawnShockwave(player.col, player.row, def.color);
+          spawnParticles(player.col, player.row, def.color, 18);
+          audio.playSfx(true, 1.35);
           if (levelHasTutorial) {
             finishTutorial();
-            showToast(`🎧 ${def.emoji || '💧'} ${def.name.toUpperCase()} ACTIVE — REACH THE FRONT ROW!`, '#00f5d4');
+            showToast(`🎧 ${def.emoji || '💧'} ${def.name.toUpperCase()} READY — REACH THE FRONT ROW!`, '#00f5d4');
+          } else {
+            showToast(`${def.emoji || '💧'} PICKED ${def.name.toUpperCase()} • OTHER 2 VANISHED`, def.color);
           }
         }
 
@@ -4277,8 +4854,9 @@
             spawnParticles(player.col, player.row, '#fee440', 14);
             showToast(`+${gain} VINYL 💿`, '#fee440');
           } else if (picked.type === 'consumable_drop') {
-            consumeItemImmediately(picked.item.id);
+            addConsumableToInventory(picked.item.id);
             stats.score += 40;
+            spawnParticles(player.col, player.row, picked.item.color, 16);
           } else if (picked.type === 'accessory_drop') {
             const acc = picked.item;
             player.accessory = { id: acc.id, name: acc.name, emoji: acc.emoji, shield: acc.shield, maxShield: acc.shield, color: acc.color };
@@ -4287,6 +4865,8 @@
             showToast(`${acc.emoji} ${acc.name.toUpperCase()} EQUIPPED`, acc.color);
           }
         }
+
+        updateMissionsProgress();
 
         if (player.row <= GOAL_ROW && isPlaying && !levelTransitioning) {
           advanceToNextLevel();
@@ -4311,7 +4891,7 @@
       }
 
       // =========================================================================
-      // PLAYER ACTIONS
+      // PLAYER ACTIONS (NO DASH, 8-WAY DIAGONAL ALWAYS ON, PERFECT SCORE BOOST)
       // =========================================================================
       function getBeatToleranceParams() {
         const isLevel1 = (gameMode === 'level' && currentLevelIdx === 0);
@@ -4327,6 +4907,12 @@
         if (!isPlaying || isPaused || levelTransitioning) return;
         if (swipeTutorialPopup && !swipeTutorialPopup.classList.contains('hidden')) return;
         if (cameraIntro.active) { finishCameraIntro(true); return; }
+
+        if (mustConsumeCigarette) {
+          audio.playSfx(false, 0.95);
+          showToast('DRINK YOUR WATER BOTTLE FIRST!', '#22d3ee');
+          return;
+        }
 
         if (roomState) {
           if (gameMode === 'level') { handleRoomAction(type, dx, dy); return; }
@@ -4374,6 +4960,7 @@
 
         if (distToBeat > tolerance || actedThisBeat) {
           if (tutorialPhase !== 'none') {
+            // Tutorial: no penalty, just a gentle reminder
             beatAccuracyFlash = 1.0;
             beatAccuracyColor = '#ff6b00';
             audio.playSfx(false, 0.9);
@@ -4407,6 +4994,7 @@
         player.maxCombo = Math.max(player.maxCombo, player.combo);
         levelRunMetrics.maxCombo = Math.max(levelRunMetrics.maxCombo, player.combo);
 
+        // Score calculation: PERFECT awards 2.5x points compared to GOOD
         const basePoints = isPerfect ? 25 : 10;
         const scoreGain = basePoints * player.combo * pointsBoost;
         stats.score += scoreGain;
@@ -4432,7 +5020,7 @@
         if (type === 'tap') {
           spawnShockwave(player.col, player.row, isPerfect ? '#fee440' : stage.primary);
           if (isPerfect) spawnParticles(player.col, player.row, '#fee440', 10);
-          showToast(`${isPerfect ? '★ PERFECT' : 'GOOD'} • x${player.combo}`, isPerfect ? '#fee440' : '#00f5d4');
+          showToast(`${isPerfect ? '★ PERFECT' : 'GOOD'} +${scoreGain} • x${player.combo}`, isPerfect ? '#fee440' : '#00f5d4');
         } else if (type === 'move') {
           const fastSubstance = (hasActiveEffect('stimulants') || hasActiveEffect('cigarettes')) && !slowSubstance;
           const maxSteps = fastSubstance ? 2 : 1;
@@ -4506,7 +5094,7 @@
       }
 
       // =========================================================================
-      // TOUCH & KEYBOARD CONTROLS
+      // TOUCH & KEYBOARD CONTROLS (NO DASH, 8-WAY DIAGONAL ALWAYS ENABLED)
       // =========================================================================
       let touchStartX = 0, touchStartY = 0;
 
@@ -4569,6 +5157,15 @@
         const k = e.key.toLowerCase();
         heldKeys.add(k);
 
+        if (k === 'c' || (heldKeys.has('w') && heldKeys.has('s')) || (heldKeys.has('arrowup') && heldKeys.has('arrowdown'))) {
+          if (activateSelectedConsumable()) return;
+        }
+        if (k === 'q' || e.key === 'Tab') {
+          e.preventDefault();
+          cycleSelectedConsumable();
+          return;
+        }
+
         const dk = ({ y: [-1, -1], u: [1, -1], b: [-1, 1], n: [1, 1] })[k] || ({ '7': [-1, -1], '9': [1, -1], '1': [-1, 1], '3': [1, 1] })[e.key];
         if (dk) { handlePlayerAction('move', dk[0], dk[1]); return; }
 
@@ -4629,6 +5226,13 @@
       const swipeTutorialPopup = document.getElementById('swipeTutorialPopup');
       const closeTutorialBtn = document.getElementById('closeTutorialBtn');
 
+      function openSwipeTutorial() {
+        const pulseSec = (beatIntervalMs / 1000).toFixed(2);
+        const ring = swipeTutorialPopup.querySelector('.tut-beat-ring');
+        if (ring) ring.style.animationDuration = `${pulseSec}s`;
+        swipeTutorialPopup.classList.remove('hidden');
+      }
+
       function dismissSwipeTutorial() {
         if (!swipeTutorialPopup.classList.contains('hidden')) {
           swipeTutorialPopup.classList.add('hidden');
@@ -4648,6 +5252,7 @@
         audio.start(stage.halfTime ? stage.bpm / 2 : stage.bpm);
       });
 
+      // Replay the interactive tutorial from the main menu (always on level 1, new run)
       document.getElementById('replayTutorialBtn').addEventListener('click', () => {
         audio.init();
         forceTutorial = true;
@@ -4686,7 +5291,7 @@
       pauseToMenuBtn.addEventListener('click', () => {
         pauseModal.classList.add('hidden'); isPaused = false; isPlaying = false;
         aimState.active = false;
-        setTutorialPhase('none');
+        setCigarettePromptActive(false);
         audio.stop(); renderStartMenuUI(); overlay.classList.remove('hidden');
       });
 
@@ -4704,7 +5309,7 @@
       hudMenuTrigger.addEventListener('click', () => {
         isPaused = false; pauseModal.classList.add('hidden'); isPlaying = false;
         aimState.active = false;
-        setTutorialPhase('none');
+        setCigarettePromptActive(false);
         audio.stop(); renderStartMenuUI(); overlay.classList.remove('hidden');
       });
 
@@ -4726,12 +5331,14 @@
         const goodHalfW = (w * 0.46) * (tolFrac * 0.5);
         const perfHalfW = (w * 0.46) * (perfFrac * 0.5);
 
+        // Good Zone Band
         bCtx.fillStyle = 'rgba(0, 245, 212, 0.10)';
         bCtx.fillRect(cx - goodHalfW, 4, goodHalfW * 2, h - 8);
         bCtx.strokeStyle = 'rgba(0, 245, 212, 0.30)';
         bCtx.lineWidth = 1;
         bCtx.strokeRect(cx - goodHalfW, 4, goodHalfW * 2, h - 8);
 
+        // Perfect Zone Band
         bCtx.fillStyle = 'rgba(254, 228, 64, 0.22)';
         bCtx.fillRect(cx - perfHalfW, 3, perfHalfW * 2, h - 6);
 
@@ -4761,7 +5368,7 @@
       }
 
       // =========================================================================
-      // SWIPE AIMING ARROW / STEP PREVIEW OVERLAY ON PLAYER
+      // SWIPE AIMING ARROW / STEP PREVIEW OVERLAY ON PLAYER (NO DASH RING)
       // =========================================================================
       function drawSwipeAimOverlay(now, camOffsetRow) {
         if (!aimState.active || !isPlaying || isPaused || levelTransitioning || cameraIntro.active) return;
@@ -4770,6 +5377,7 @@
         const py = (player.visualY - camOffsetRow + 0.5) * cellH;
         const baseR = Math.min(cellW, cellH) * 0.34;
 
+        // Finger resting without drag yet -> show 8-way directional compass dots
         if (aimState.dx === 0 && aimState.dy === 0) {
           ctx.save();
           const dirs = [[0, -1], [0, 1], [-1, 0], [1, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]];
@@ -4913,7 +5521,7 @@
       // HUB SCENE RENDERING (ZONE 1 + 3 LOCKED ZONES)
       // =========================================================================
       function renderHubScene(now) {
-        const W = PLAY_W, H = PLAY_H;
+        const W = window.innerWidth, H = window.innerHeight;
         ctx.fillStyle = stage.bg; ctx.fillRect(0, 0, W, H);
         for (let r = 0; r < HUB_ROWS; r++) {
           const y = r * cellH;
@@ -4931,7 +5539,7 @@
         ctx.fillStyle = '#38bdf8'; ctx.font = '900 9px system-ui';
         ctx.fillText('SHADES', 1.5 * cellW, cellH * 3.76);
         ctx.fillStyle = '#fb923c';
-        ctx.fillText('INSTANT ITEMS', 5.5 * cellW, cellH * 1.78);
+        ctx.fillText('ITEMS', 5.5 * cellW, cellH * 1.78);
 
         hubShopkeepers.forEach(sk => {
           const cx = (sk.col + 0.5) * cellW, cy = (sk.row + 0.5) * cellH;
@@ -4941,868 +5549,1050 @@
           }
         });
 
+        // Render all 4 Zone Stairs (Zone 1 Open + Zones 2, 3, 4 Locked)
         hubStairsList.forEach(st => {
           const sx = st.col * cellW + 4;
           const sy = st.row * cellH + 4;
           const sw = cellW - 8;
           const sh = cellH - 8;
 
-          ctx.fillStyle = st.locked ? 'rgba(20, 16, 36, 0.85)' : 'rgba(0, 245, 212, 0.24)';
-          ctx.strokeStyle = st.locked ? 'rgba(255, 255, 255, 0.25)' : st.color;
-          ctx.lineWidth = st.locked ? 1.5 : 2.2;
-          ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 10); ctx.fill(); ctx.stroke();
+          ctx.save();
+          ctx.fillStyle = st.locked
+            ? 'rgba(16, 13, 30, 0.86)'
+            : `rgba(0, 245, 212, ${0.22 + pulseScale * 0.16})`;
+          ctx.strokeStyle = st.locked ? 'rgba(255, 255, 255, 0.28)' : st.color;
+          ctx.lineWidth = st.locked ? 1.6 : 2.5;
+          ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 11); ctx.fill(); ctx.stroke();
 
-          ctx.fillStyle = st.locked ? 'rgba(255, 255, 255, 0.25)' : 'rgba(0, 245, 212, 0.65)';
-          for (let i = 0; i < 4; i++) {
-            ctx.fillRect(sx + 7, sy + 10 + i * (sh * 0.14), sw - 14, 3);
+          // Stair rungs
+          ctx.strokeStyle = st.locked ? 'rgba(255, 255, 255, 0.24)' : 'rgba(255, 255, 255, 0.78)';
+          ctx.lineWidth = 1.8;
+          for (let step = 1; step <= 4; step++) {
+            const ly = sy + (sh * step) / 5;
+            ctx.beginPath(); ctx.moveTo(sx + sw * 0.22, ly); ctx.lineTo(sx + sw * 0.78, ly); ctx.stroke();
           }
 
-          ctx.fillStyle = st.locked ? '#a19bb8' : '#ffffff';
-          ctx.font = '900 8.5px system-ui';
-          ctx.textAlign = 'center';
-          ctx.fillText(st.label, (st.col + 0.5) * cellW, sy + sh - 12);
+          if (st.locked) {
+            ctx.font = '15px system-ui';
+            ctx.textAlign = 'center';
+            ctx.fillText('🔒', (st.col + 0.5) * cellW, sy + sh * 0.62);
+          }
 
-          ctx.fillStyle = st.locked ? '#ff6b8b' : '#fee440';
+          ctx.fillStyle = st.locked ? '#a99bd4' : '#ffffff';
+          ctx.font = '900 8px system-ui';
+          ctx.textAlign = 'center';
+          ctx.fillText(st.label, (st.col + 0.5) * cellW, sy - 4);
+
+          ctx.fillStyle = st.locked ? '#ff6b8b' : '#00f5d4';
           ctx.font = '900 7.5px system-ui';
-          ctx.fillText(st.locked ? '🔒 LOCKED' : st.sub, (st.col + 0.5) * cellW, sy + sh - 3);
+          ctx.fillText(st.sub, (st.col + 0.5) * cellW, sy + sh + 10);
+          ctx.restore();
         });
 
         hubStands.forEach(st => {
-          const cx = (st.col + 0.5) * cellW, cy = (st.row + 0.5) * cellH;
-          const unlocked = st.kind === 'accessory' ? !!hubState.unlockedAcc[st.item.id] : !!hubState.unlockedCon[st.item.id];
-          const equipped = st.kind === 'accessory' && hubState.equippedAccId === st.item.id;
-          ctx.fillStyle = unlocked ? 'rgba(0, 245, 212, 0.16)' : 'rgba(254, 228, 64, 0.12)';
-          ctx.strokeStyle = equipped ? '#fee440' : (unlocked ? st.item.color : 'rgba(255, 255, 255, 0.28)');
-          ctx.lineWidth = equipped ? 2.5 : 1.5;
-          ctx.beginPath(); ctx.roundRect(st.col * cellW + 5, st.row * cellH + 5, cellW - 10, cellH - 10, 10); ctx.fill(); ctx.stroke();
-          ctx.font = `${Math.min(cellW, cellH) * 0.36}px system-ui`; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
-          ctx.fillText(st.item.emoji, cx, cy - 2);
-          ctx.font = '900 8px system-ui'; ctx.fillStyle = unlocked ? '#00f5d4' : '#fee440';
-          ctx.fillText(equipped ? 'EQUIPPED' : (unlocked ? (st.kind === 'consumable' ? 'USE NOW' : 'EQUIP') : `${st.item.price} 💿`), cx, cy + cellH * 0.25);
-          ctx.font = '700 7.5px system-ui'; ctx.fillStyle = '#e4defa';
-          ctx.fillText(st.item.name.toUpperCase(), cx, cy + cellH * 0.40);
-        });
-
-        shockwaves.forEach(sw => {
-          const cx = (sw.col + 0.5) * cellW, cy = (sw.row + 0.5) * cellH;
-          ctx.beginPath(); ctx.arc(cx, cy, sw.radius * Math.min(cellW, cellH), 0, Math.PI * 2);
-          ctx.strokeStyle = sw.color; ctx.lineWidth = 2.5; ctx.globalAlpha = sw.alpha; ctx.stroke(); ctx.globalAlpha = 1;
+          const x = st.col * cellW + 4, y = st.row * cellH + 4, w = cellW - 8, h = cellH - 8;
+          const isUnlocked = st.kind === 'accessory' ? !!hubState.unlockedAcc[st.item.id] : !!hubState.unlockedCon[st.item.id];
+          ctx.fillStyle = isUnlocked ? 'rgba(0, 245, 212, 0.16)' : 'rgba(15, 12, 34, 0.9)';
+          ctx.strokeStyle = isUnlocked ? '#00f5d4' : st.item.color; ctx.lineWidth = isUnlocked ? 2.2 : 1.6;
+          ctx.beginPath(); ctx.roundRect(x, y, w, h, 10); ctx.fill(); ctx.stroke();
+          ctx.font = '18px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(st.item.emoji, x + w / 2, y + h * 0.52);
+          ctx.font = '900 8.5px system-ui'; ctx.fillStyle = isUnlocked ? '#00f5d4' : '#fee440';
+          ctx.fillText(isUnlocked ? 'ACTIVE' : `${st.item.price}💿`, x + w / 2, y + h * 0.86);
         });
 
         drawSwipeAimOverlay(now, 0);
-        drawPlayer(now, 0);
-        particles.forEach(p => { ctx.globalAlpha = p.life; ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); });
+        drawPlayerAndParticles(now, 0);
+      }
+
+      // =========================================================================
+      // SECRET ROOMS — hidden side rooms (SHOP / RHYTHM / VIP / BACKSTAGE), one per level.
+      // A hanging sign marks a border tile; swipe outward from it to enter, outward from the door to leave.
+      // The level timer keeps running while inside. Existing code only gets small hooks.
+      // =========================================================================
+      const SR_META = {
+        shop: { name: 'SECRET SHOP', sign: 'SHOP', emoji: '🛒', color: '#fee440' },
+        rhythm: { name: 'RHYTHM CHALLENGE', sign: 'RHYTHM', emoji: '🎯', color: '#ff007f' },
+        vip: { name: 'VIP ROOM', sign: 'VIP', emoji: '⭐', color: '#e879f9' },
+        backstage: { name: 'BACKSTAGE', sign: 'BACKSTAGE', emoji: '🎤', color: '#00f5d4' }
+      };
+      const SR_COLS = 7, SR_ROWS = 9, SR_MAX_ROW = 6, SR_ARROWS = 20, SR_APPROACH = 4;
+      const SR_LANE_COLORS = ['#00f5d4', '#ff007f', '#fee440', '#9b5de5'];
+
+      const srRgba = (hex, a) => {
+        if (!hex || hex[0] !== '#') return hex;
+        const h = hex.length === 4 ? hex.slice(1).split('').map(x => x + x).join('') : hex.slice(1);
+        const n = parseInt(h, 16);
+        return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+      };
+      const srShuffle = (arr) => {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+        return a;
+      };
+      const srPool = () => FINDABLE_POOL.filter(id => id === 'water' || id === 'alcohol' || id === 'cigarettes' || !!hubState.unlockedCon[id]);
+      const srAccObj = (acc) => ({ id: acc.id, name: acc.name, emoji: acc.emoji, shield: acc.shield, maxShield: acc.shield, color: acc.color });
+      function srText(t, x, y, font, color, align = 'center', maxW) {
+        ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align;
+        if (maxW) ctx.fillText(t, x, y, maxW); else ctx.fillText(t, x, y);
+      }
+
+      // ---- Level setup: picks this level's room, side and row, and keeps the sign tile reachable
+      function setupSecretRoomForLevel(levelIdx, isNewRun) {
+        roomState = null;
+        if (isNewRun || !secretRoomOrder || secretRoomOrder.length < ZONE_1_LEVELS.length) {
+          secretRoomOrder = srShuffle(['shop', 'rhythm', 'vip', 'backstage']);
+        }
+        const side = Math.random() < 0.5 ? 0 : COLS - 1;
+        const minRow = GOAL_ROW + 6, maxRow = Math.min(START_ROW - 8, entryTopRow - 2);
+        const busy = new Set(MILESTONE_CONFIG.map(m => START_ROW - m.meters));
+        [friendTrains, guards, spaceSnatchers, mirrorNpcs, moshPits].forEach(arr => arr.forEach(e => busy.add(e.row)));
+        syncSquads.forEach(s => { busy.add(s.baseRow - 1); busy.add(s.baseRow); busy.add(s.baseRow + 1); });
+        let row = Math.round((minRow + maxRow) / 2);
+        for (let i = 0; i < 80; i++) {
+          const r = minRow + Math.floor(Math.random() * (maxRow - minRow + 1));
+          if (!busy.has(r)) { row = r; break; }
+        }
+        const inner = side === 0 ? 1 : COLS - 2;
+        [[side, row], [inner, row], [side, row - 1], [side, row + 1]].forEach(([c, r]) => {
+          clearStaticObstaclesAt(c, r);
+          singerNpcs = singerNpcs.filter(sg => !(sg.col === c && sg.row === r));
+        });
+        specialTiles.delete(tileKey(side, row));
+        secretRoom = { type: secretRoomOrder[levelIdx % secretRoomOrder.length], side, row, done: false, wasOn: false, layout: null };
+      }
+
+      // ---- Hanging sign on the border tile (drawn in the level, under the player)
+      function drawSecretRoomSign(now, camRow) {
+        const sr = secretRoom;
+        if (!sr || gameMode !== 'level' || tutorialPhase !== 'none') return;
+        if (sr.row < camRow - 2 || sr.row > camRow + VISIBLE_ROWS + 1) return;
+        const meta = SR_META[sr.type], left = sr.side === 0, done = sr.done, col = done ? '#8d99ae' : meta.color;
+        const pulse = 0.5 + 0.5 * Math.sin(now * 0.006);
+        const y0 = (sr.row - camRow) * cellH, edge = left ? 0 : COLS * cellW, dir = left ? 1 : -1;
+        ctx.save();
+        const g = ctx.createLinearGradient(edge, 0, edge + dir * cellW * 0.45, 0);
+        g.addColorStop(0, col); g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.globalAlpha = done ? 0.2 : 0.3 + pulse * 0.3; ctx.fillStyle = g;
+        ctx.fillRect(left ? 0 : edge - cellW * 0.45, y0, cellW * 0.45, cellH);
+        ctx.globalAlpha = done ? 0.5 : 0.5 + pulse * 0.5; ctx.fillStyle = col;
+        const ax = edge + dir * cellW * 0.16, ay = y0 + cellH * 0.76, as = cellW * 0.11;
+        ctx.beginPath(); ctx.moveTo(ax - dir * as, ay); ctx.lineTo(ax + dir * as * 0.8, ay - as); ctx.lineTo(ax + dir * as * 0.8, ay + as); ctx.closePath(); ctx.fill();
+        ctx.globalAlpha = 1;
+        const sw = cellW * 1.85, sh = cellH * 0.42, top = cellH * 0.34, sx = left ? 3 : edge - sw - 3;
+        ctx.translate(sx + sw / 2, y0 - cellH * 0.3);
+        ctx.rotate(Math.sin(now * 0.002 + sr.row) * 0.025);
+        ctx.translate(-sw / 2, 0);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)'; ctx.lineWidth = 1.5; ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+        [0.18, 0.82].forEach(f => {
+          ctx.beginPath(); ctx.moveTo(sw * f, 0); ctx.lineTo(sw * f, top); ctx.stroke();
+          ctx.beginPath(); ctx.arc(sw * f, 0, 2, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = 'rgba(10, 8, 24, 0.94)'; ctx.strokeStyle = col; ctx.lineWidth = 2;
+        ctx.shadowColor = col; ctx.shadowBlur = done ? 0 : 8 + pulse * 6;
+        ctx.beginPath(); ctx.roundRect(0, top, sw, sh, 7); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+        srText(`${done ? '✔' : meta.emoji} ${meta.sign}`, sw / 2, top + sh * 0.47, `900 ${Math.max(8, Math.min(11, cellW * 0.19))}px system-ui`, done ? '#a8b0c0' : '#ffffff', 'center', sw - 8);
+        srText(done ? 'ROOM EMPTY' : (left ? '◀ SECRET ROOM' : 'SECRET ROOM ▶'), sw / 2, top + sh * 0.84, `900 ${Math.max(6, Math.min(8, cellW * 0.13))}px system-ui`, col, 'center', sw - 8);
+        ctx.restore();
+        const on = player.col === sr.side && player.row === sr.row;
+        if (on && !sr.wasOn) showToast(done ? 'ROOM EMPTY' : `${meta.emoji} SWIPE ${left ? '◀' : '▶'} TO ENTER`, col);
+        sr.wasOn = on;
+      }
+
+      // ---- Room layouts (defined for a left-side door, mirrored for right-side doors)
+      function srBuildLayout(sr) {
+        const mx = c => sr.side === 0 ? c : SR_COLS - 1 - c;
+        const L = { doorCol: sr.side, stands: [], npcs: [], amps: [], blocked: [] };
+        if (sr.type === 'shop') {
+          srShuffle(srPool()).slice(0, 3).forEach((id, i) => {
+            const it = CONSUMABLE_CATALOG[id];
+            L.stands.push({ col: mx(2 + i), row: 3, kind: 'item', item: it, price: it.price });
+          });
+          const cur = player.accessory ? player.accessory.maxShield : 0;
+          const better = ACCESSORIES.filter(a => a.shield > cur);
+          if (better.length) {
+            const a = better[Math.floor(Math.random() * better.length)];
+            L.stands.push({ col: mx(5), row: 3, kind: 'acc', item: a, price: a.price });
+          } else if (player.accessory) {
+            L.stands.push({ col: mx(5), row: 3, kind: 'refill', item: { name: 'Shield Refill', emoji: '🛡️', color: '#38bdf8', desc: 'Fully restores your shield.' }, price: 25 });
+          }
+          L.npcs.push({ col: mx(3), row: 2, type: 'drinkNpcs', dir: 'down' });
+        } else if (sr.type === 'vip') {
+          [
+            { g: 'hydrate', emoji: '🍾', name: 'VIP Service', color: '#38bdf8', desc: '+45 Hydration and -25 Intoxication.' },
+            { g: 'shield', emoji: '🕶️', name: 'VIP Shades', color: '#e879f9', desc: player.accessory ? 'Fully restores your shield.' : 'Equips Shades (absorbs 2 hits).' },
+            { g: 'stash', emoji: '🎁', name: 'VIP Stash', color: '#fee440', desc: 'A random item for your inventory.' }
+          ].forEach((it, i) => L.stands.push({ col: mx(2 + i), row: 3, kind: 'gift', item: it }));
+          L.npcs.push({ col: mx(1), row: 3, type: 'guards', dir: 'down' }, { col: mx(5), row: 3, type: 'guards', dir: 'down' });
+        } else if (sr.type === 'backstage') {
+          const ids = srShuffle(srPool());
+          const loot = srShuffle([ids[0], ids[1], 'vinyls']);
+          [[2, 3], [4, 3], [3, 6]].forEach(([c, r], i) => L.stands.push({ col: mx(c), row: r, kind: 'crate', loot: loot[i], item: { color: '#00f5d4' } }));
+          L.amps.push({ col: mx(5), row: 2 }, { col: mx(5), row: 5 });
+        }
+        L.blocked = L.npcs.concat(L.amps);
+        return L;
+      }
+
+      // ---- Enter / leave
+      function secretRoomTryEnter(dx) {
+        const sr = secretRoom;
+        if (!sr || roomState || gameMode !== 'level' || tutorialPhase !== 'none') return false;
+        if (player.col !== sr.side || player.row !== sr.row || dx !== (sr.side === 0 ? -1 : 1)) return false;
+        if (sr.done) { audio.playSfx(false, 0.8); showToast('ROOM EMPTY', '#8d99ae'); return true; }
+        if (!sr.layout) sr.layout = srBuildLayout(sr);
+        const meta = SR_META[sr.type], door = sr.layout.doorCol;
+        aimState.active = false;
+        roomState = { lay: sr.layout, col: door, row: 4, vx: door, vy: 4, focus: null, rh: sr.type === 'rhythm' ? srMakeRhythm() : null };
+        player.trail = [];
+        playerFx.facing = sr.side === 0 ? 1 : -1;
+        playerFx.dir = sr.side === 0 ? 'right' : 'left';
+        cellW = window.innerWidth / SR_COLS; cellH = window.innerHeight / SR_ROWS;
+        audio.playSfx(true, 1.3);
+        showToast(`${meta.emoji} ${meta.name}`, meta.color);
+        updateHUD();
+        return true;
+      }
+
+      function srLeave() {
+        roomState = null;
+        player.trail = [];
+        updateGridScale();
+        audio.playSfx(true, 1.1);
+        showToast('↩ BACK ON THE DANCEFLOOR', stage.primary);
+        updateHUD();
+      }
+
+      // ---- Input inside a room
+      function handleRoomAction(type, dx, dy) {
+        const rs = roomState, now = performance.now();
+        if (rs.rh) { srRhythmInput(type, dx, dy, now); return; }
+        if (type === 'tap') { srTap(); return; }
+        if (type !== 'move') return;
+        if (rs.col === rs.lay.doorCol && rs.row === 4 && dx === (rs.lay.doorCol === 0 ? -1 : 1)) { srLeave(); return; }
+        const nc = Math.max(0, Math.min(SR_COLS - 1, rs.col + dx)), nr = Math.max(1, Math.min(SR_MAX_ROW, rs.row + dy));
+        if ((nc === rs.col && nr === rs.row) || rs.lay.blocked.some(b => b.col === nc && b.row === nr)) { audio.playSfx(false, 0.9); return; }
+        player.trail.push({ x: rs.col, y: rs.row, alpha: 0.7 });
+        if (player.trail.length > 6) player.trail.shift();
+        rs.col = nc; rs.row = nr;
+        if (dx) playerFx.facing = dx > 0 ? 1 : -1;
+        if (window.PlayerAnims) {
+          const d8 = window.PlayerAnims.dirFromDelta(dx, dy);
+          if (d8) playerFx.dir = d8;
+        }
+        playerFx.moveUntil = performance.now() + 160;
+        audio.playSfx(true, 1.05);
+        rs.focus = rs.lay.stands.find(s => s.col === nc && s.row === nr) || null;
+        if (rs.focus && rs.focus.kind === 'crate') srOpenCrate(rs.focus);
+      }
+
+      function srTap() {
+        const rs = roomState, st = rs.focus;
+        if (!st) return;
+        if (st.kind === 'crate') { srOpenCrate(st); return; }
+        if (st.kind === 'gift') {
+          if (rs.lay.stands.some(s => s.taken)) { audio.playSfx(false, 0.8); showToast('GIFT ALREADY CHOSEN', '#8d99ae'); return; }
+          st.taken = true; secretRoom.done = true;
+          const g = st.item.g;
+          if (g === 'hydrate') {
+            player.vibe = Math.min(100, player.vibe + 45); player.intoxication = Math.max(0, player.intoxication - 25);
+            showToast('🍾 +45 HYDRATION', st.item.color);
+          } else if (g === 'shield') {
+            if (player.accessory) player.accessory.shield = player.accessory.maxShield; else player.accessory = srAccObj(ACCESSORIES[0]);
+            renderSlotsAndHearts(); showToast('🕶️ SHIELD READY', st.item.color);
+          } else addConsumableToInventory(rollFindableConsumableId(), true);
+          spawnParticles(st.col, st.row, st.item.color, 20); spawnShockwave(st.col, st.row, st.item.color);
+          audio.playSfx(true, 1.4); updateHUD();
+          return;
+        }
+        if (st.sold) { audio.playSfx(false, 0.8); showToast('SOLD OUT', '#8d99ae'); return; }
+        if (hubState.vinyls < st.price) { audio.playSfx(false); showToast(`NEED ${st.price} 💿`, '#ff2a55'); return; }
+        hubState.vinyls -= st.price; st.sold = true;
+        if (st.kind === 'item') addConsumableToInventory(st.item.id, true);
+        else if (st.kind === 'acc') { player.accessory = srAccObj(st.item); renderSlotsAndHearts(); showToast(`${st.item.emoji} ${st.item.name.toUpperCase()} EQUIPPED`, st.item.color); }
+        else if (player.accessory) { player.accessory.shield = player.accessory.maxShield; renderSlotsAndHearts(); showToast('🛡️ SHIELD RESTORED', st.item.color); }
+        saveHub(); updateHUD();
+        spawnParticles(st.col, st.row, st.item.color, 18); spawnShockwave(st.col, st.row, st.item.color); audio.playSfx(true, 1.4);
+      }
+
+      function srOpenCrate(st) {
+        if (st.opened) return;
+        st.opened = true;
+        if (st.loot === 'vinyls') {
+          const gain = 8 + currentLevelIdx * 3;
+          hubState.vinyls += gain; stats.vinylsEarned += gain; levelRunMetrics.vinylsCollected += gain; saveHub();
+          showToast(`+${gain} 💿 STASH`, '#fee440');
+        } else addConsumableToInventory(st.loot, true);
+        spawnParticles(st.col, st.row, '#00f5d4', 18); spawnShockwave(st.col, st.row, '#00f5d4'); audio.playSfx(true, 1.35);
+        if (roomState.lay.stands.every(s => s.opened)) secretRoom.done = true;
+        updateHUD();
+      }
+
+      // ---- Rhythm challenge (20 arrows, one per beat, DDR style: left / down / up / right)
+      function srMakeRhythm() {
+        const arrows = []; let prev = -1, run = 0;
+        for (let i = 0; i < SR_ARROWS; i++) {
+          let d = Math.floor(Math.random() * 4);
+          if (d === prev && run >= 2) d = (d + 1 + Math.floor(Math.random() * 3)) % 4;
+          run = d === prev ? run + 1 : 1; prev = d;
+          arrows.push({ dir: d, res: null, at: 0 });
+        }
+        return { done: false, first: beatCount + 9, arrows, resolved: 0, perfects: 0, goods: 0, misses: 0, judge: null, doneAt: 0, summary: null };
+      }
+      const srTarget = (k) => lastBeatTime + (roomState.rh.first + k - beatCount) * beatIntervalMs;
+
+      function srRhythmInput(type, dx, dy, now) {
+        const rh = roomState.rh;
+        if (rh.done) { if (now >= rh.doneAt + 300) srLeave(); return; }
+        if (type !== 'move') return;
+        const k = rh.arrows.findIndex(a => a.res === null);
+        if (k < 0) return;
+        const t = srTarget(k), off = Math.abs(now - t) / beatIntervalMs;
+        if (off > 0.5) return;
+        const w = rh.arrows[k].dir;
+        const ok = (w === 0 && dx < 0) || (w === 3 && dx > 0) || (w === 1 && dy > 0) || (w === 2 && dy < 0);
+        if (!ok) srResolve(k, 'miss', now, 'WRONG WAY');
+        else if (off <= 0.15) srResolve(k, 'perfect', now);
+        else if (off <= 0.32) srResolve(k, 'good', now);
+        else srResolve(k, 'miss', now, now < t ? 'TOO EARLY' : 'TOO LATE');
+      }
+
+      function srResolve(k, res, now, label) {
+        const rh = roomState.rh, a = rh.arrows[k];
+        if (a.res !== null) return;
+        a.res = res; a.at = now; rh.resolved++;
+        if (res === 'perfect') rh.perfects++; else if (res === 'good') rh.goods++; else rh.misses++;
+        rh.judge = { text: label || res.toUpperCase(), color: res === 'perfect' ? '#fee440' : res === 'good' ? '#00f5d4' : '#ff2a55', at: now };
+        if (res === 'miss') audio.playSfx(false, 0.9);
+        else { audio.playSfx(true, res === 'perfect' ? 1.3 : 1.1); player.danceAnim = res === 'perfect' ? 1.25 : 0.9; player.dancePose = (player.dancePose + 1) % 4; }
+        if (rh.resolved >= SR_ARROWS) srFinishRhythm(now);
+      }
+
+      function srFinishRhythm(now) {
+        const rh = roomState.rh, acc = (rh.perfects + rh.goods) / SR_ARROWS;
+        const rank = acc >= 0.9 ? 'S' : acc >= 0.75 ? 'A' : acc >= 0.55 ? 'B' : 'C';
+        const vinyls = Math.round(rh.perfects * 0.5 + rh.goods * 0.25) + (rank === 'S' ? 3 : 0), vibe = Math.round(acc * 25);
+        hubState.vinyls += vinyls; stats.vinylsEarned += vinyls; levelRunMetrics.vinylsCollected += vinyls;
+        stats.score += rh.perfects * 50 + rh.goods * 20;
+        player.vibe = Math.min(100, player.vibe + vibe);
+        let bonus = null;
+        if (rh.perfects >= 16) { const id = rollFindableConsumableId(); addConsumableToInventory(id, false); bonus = CONSUMABLE_CATALOG[id]; }
+        saveHub(); updateHUD();
+        secretRoom.done = true; rh.done = true; rh.doneAt = now + 700;
+        rh.summary = { rank, vinyls, vibe, bonus };
+        audio.playSfx(true, 1.5);
+      }
+
+      function srUpdate(now) {
+        const rh = roomState.rh;
+        if (!rh || rh.done || !isPlaying || isPaused) return;
+        for (let k = 0; k < SR_ARROWS; k++) {
+          if (rh.arrows[k].res !== null) continue;
+          if ((now - srTarget(k)) / beatIntervalMs > 0.32) srResolve(k, 'miss', now, 'MISS'); else break;
+        }
+      }
+
+      // ---- Room rendering (own 7x9 grid, like the hub)
+      function srArrow(cx, cy, s, dir, fill, stroke) {
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate([-Math.PI / 2, Math.PI, 0, Math.PI / 2][dir]);
+        ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(s * 0.95, -s * 0.05); ctx.lineTo(s * 0.4, -s * 0.05); ctx.lineTo(s * 0.4, s * 0.85);
+        ctx.lineTo(-s * 0.4, s * 0.85); ctx.lineTo(-s * 0.4, -s * 0.05); ctx.lineTo(-s * 0.95, -s * 0.05); ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        ctx.strokeStyle = stroke; ctx.lineWidth = 2.4; ctx.stroke(); ctx.restore();
+      }
+
+      function renderSecretRoom(now) {
+        const rs = roomState, meta = SR_META[secretRoom.type], rh = rs.rh;
+        const W = window.innerWidth, H = window.innerHeight;
+        cellW = W / SR_COLS; cellH = H / SR_ROWS;
+        srUpdate(now);
+        ctx.fillStyle = stage.bg; ctx.fillRect(0, 0, W, H);
+        for (let r = 0; r < SR_ROWS; r++) {
+          for (let c = 0; c < SR_COLS; c++) {
+            const rgb = (r + c) % 2 === 0 ? stage.floorA : stage.floorB;
+            ctx.fillStyle = r === 0 ? srRgba(meta.color, 0.22) : `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${0.14 + pulseScale * 0.05})`;
+            ctx.fillRect(c * cellW, r * cellH, cellW, cellH);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)'; ctx.lineWidth = 1; ctx.strokeRect(c * cellW + 0.5, r * cellH + 0.5, cellW - 1, cellH - 1);
+          }
+        }
+        ctx.fillStyle = srRgba(meta.color, 0.05 + pulseScale * 0.05); ctx.fillRect(0, cellH, W, cellH * 8);
+        const pulse = 0.5 + 0.5 * Math.sin(now * 0.006);
+        if (rh) srRenderRhythm(now, W, meta, rh, pulse); else srRenderStandRoom(now, W, H, meta, rs, pulse);
+        const sx = player.visualX, sy = player.visualY;
+        rs.vx += (rs.col - rs.vx) * 0.38; rs.vy += (rs.row - rs.vy) * 0.38;
+        player.visualX = rh ? 3 : rs.vx; player.visualY = rh ? 6.3 : rs.vy;
+        drawPlayerAndParticles(now, 0);
+        player.visualX = sx; player.visualY = sy;
+      }
+
+      function srRenderStandRoom(now, W, H, meta, rs, pulse) {
+        const L = rs.lay, type = secretRoom.type;
+        srText(`${meta.emoji} ${meta.name}`, W / 2, cellH * 1.42, '900 11px system-ui', meta.color);
+        srText({ shop: 'STEP ON AN ITEM • TAP TO BUY', vip: 'STEP ON A GIFT • TAP TO TAKE ONE', backstage: 'STEP ON THE FLIGHT CASES TO OPEN THEM' }[type], W / 2, cellH * 1.42 + 13, '900 8.5px system-ui', 'rgba(255, 255, 255, 0.7)');
+        if (type === 'vip') {
+          ctx.fillStyle = 'rgba(190, 24, 93, 0.28)'; ctx.fillRect(0, 4.18 * cellH, W, cellH * 0.64);
+          ctx.fillStyle = 'rgba(254, 228, 64, 0.5)'; ctx.fillRect(0, 4.18 * cellH, W, 2); ctx.fillRect(0, 4.82 * cellH - 2, W, 2);
+        }
+        const dl = L.doorCol === 0, dx0 = L.doorCol * cellW, dy0 = 4 * cellH;
+        ctx.fillStyle = srRgba(meta.color, 0.16 + pulse * 0.14); ctx.fillRect(dx0, dy0, cellW, cellH);
+        ctx.strokeStyle = meta.color; ctx.lineWidth = 2; ctx.strokeRect(dx0 + 2, dy0 + 2, cellW - 4, cellH - 4);
+        srText('EXIT', dx0 + cellW / 2, dy0 + cellH * 0.18, '900 8px system-ui', '#ffffff');
+        srText(dl ? '◀' : '▶', dx0 + cellW * (dl ? 0.22 : 0.78), dy0 + cellH * 0.62, '900 15px system-ui', meta.color);
+        L.npcs.forEach(n => {
+          const cx = (n.col + 0.5) * cellW, cy = (n.row + 0.5) * cellH;
+          if (!SPRITES.drawNpc(n.type, cx, cy, npcSize(), 0, n.dir)) {
+            ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.28, 0, Math.PI * 2); ctx.fillStyle = meta.color; ctx.fill();
+          }
+        });
+        L.amps.forEach(a => {
+          const x = a.col * cellW + 5, y = a.row * cellH + 5, w = cellW - 10, h = cellH - 10;
+          ctx.fillStyle = '#12101f'; ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.roundRect(x, y, w, h, 6); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = meta.color;
+          [0.3, 0.7].forEach(f => { ctx.beginPath(); ctx.arc(x + w / 2, y + h * f, w * (0.26 + pulseScale * 0.05), 0, Math.PI * 2); ctx.stroke(); });
+        });
+        const anyTaken = L.stands.some(s => s.taken);
+        L.stands.forEach(st => {
+          const x = st.col * cellW + 4, y = st.row * cellH + 4, w = cellW - 8, h = cellH - 8, cx = x + w / 2;
+          const off = st.sold || st.opened || (st.kind === 'gift' && anyTaken && !st.taken), foc = rs.focus === st;
+          ctx.fillStyle = off ? 'rgba(15, 12, 34, 0.55)' : 'rgba(15, 12, 34, 0.9)';
+          ctx.strokeStyle = off ? 'rgba(255, 255, 255, 0.2)' : st.item.color; ctx.lineWidth = foc ? 3.2 : 1.7;
+          if (foc) { ctx.shadowColor = st.item.color; ctx.shadowBlur = 12; }
+          ctx.beginPath(); ctx.roundRect(x, y, w, h, 10); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+          ctx.globalAlpha = off ? 0.45 : 1;
+          if (st.kind === 'crate') {
+            srText(st.opened ? '📭' : '🧰', cx, y + h * 0.5, '20px system-ui', '#ffffff');
+            srText(st.opened ? 'EMPTY' : 'OPEN', cx, y + h * 0.86, '900 8px system-ui', meta.color);
+          } else {
+            srText(st.item.emoji || '💧', cx, y + h * 0.42, '20px system-ui', '#ffffff');
+            srText(st.item.name.toUpperCase(), cx, y + h * 0.64, '900 7px system-ui', '#ffffff', 'center', w - 4);
+            srText(st.kind === 'gift' ? (st.taken ? 'TAKEN' : 'FREE') : st.sold ? 'SOLD' : `${st.price}💿`, cx, y + h * 0.86, '900 8.5px system-ui', '#fee440');
+          }
+          ctx.globalAlpha = 1;
+        });
+        const f = rs.focus;
+        if (f && f.kind !== 'crate') {
+          const hint = f.kind === 'gift' ? (anyTaken ? 'GIFT ALREADY CHOSEN' : 'TAP TO TAKE IT') : f.sold ? 'SOLD OUT' : hubState.vinyls >= f.price ? `TAP TO BUY • ${f.price} 💿` : `NEED ${f.price - hubState.vinyls} MORE 💿`;
+          const px = W * 0.04, pw = W * 0.92, ph = 56, py = H - 124 - ph - 4;
+          ctx.fillStyle = 'rgba(10, 8, 24, 0.94)'; ctx.strokeStyle = f.item.color; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 12); ctx.fill(); ctx.stroke();
+          srText(`${f.item.emoji || '💧'} ${f.item.name.toUpperCase()}`, W / 2, py + 17, '900 11px system-ui', f.item.color, 'center', pw - 16);
+          srText(f.item.desc, W / 2, py + 33, '600 9.5px system-ui', 'rgba(255, 255, 255, 0.85)', 'center', pw - 16);
+          srText(hint, W / 2, py + 48, '900 9px system-ui', '#fee440', 'center', pw - 16);
+        }
+      }
+
+      function srRenderRhythm(now, W, meta, rh, pulse) {
+        const beatMs = beatIntervalMs, laneW = Math.min(cellW * 1.15, W / 4.6), x0 = (W - laneW * 4) / 2;
+        const topY = cellH * 1.7, hitY = cellH * 5.5, s = laneW * 0.34;
+        srText(`${meta.emoji} ${meta.name}`, W / 2, cellH * 1.2, '900 11px system-ui', meta.color);
+        srText(`${rh.resolved}/${SR_ARROWS}  •  ★ ${rh.perfects}  ✓ ${rh.goods}  ✗ ${rh.misses}`, W / 2, cellH * 1.2 + 13, '900 9px system-ui', 'rgba(255, 255, 255, 0.75)');
+        for (let i = 0; i < 4; i++) {
+          ctx.fillStyle = srRgba(SR_LANE_COLORS[i], 0.08); ctx.fillRect(x0 + i * laneW, topY - 14, laneW, hitY - topY + s * 2.2);
+          srArrow(x0 + laneW * (i + 0.5), hitY, s, i, null, srRgba(SR_LANE_COLORS[i], 0.45 + pulseScale * 0.4));
+        }
+        const t0 = srTarget(0) - now;
+        if (!rh.done) {
+          if (t0 > beatMs * SR_APPROACH) {
+            srText('GET READY', W / 2, cellH * 3.4, '900 22px system-ui', '#ffffff');
+            srText('SWIPE EACH ARROW ON THE BEAT', W / 2, cellH * 3.4 + 20, '900 9.5px system-ui', meta.color);
+          } else if (t0 > 0 && t0 <= beatMs * 3) {
+            srText(String(Math.ceil(t0 / beatMs)), W / 2, cellH * 3.9, '900 64px system-ui', 'rgba(255, 255, 255, 0.18)');
+          }
+        }
+        rh.arrows.forEach((a, k) => {
+          const dt = srTarget(k) - now, cx = x0 + laneW * (a.dir + 0.5), y = hitY - (dt / (beatMs * SR_APPROACH)) * (hitY - topY);
+          if (a.res === null) {
+            if (dt > beatMs * SR_APPROACH) return;
+            ctx.globalAlpha = Math.min(1, (y - topY) / (cellH * 0.6) + 0.15);
+            srArrow(cx, y, s, a.dir, srRgba(SR_LANE_COLORS[a.dir], 0.9), '#ffffff'); ctx.globalAlpha = 1;
+            return;
+          }
+          const age = now - a.at;
+          if (age > 520) return;
+          ctx.globalAlpha = 1 - age / 520;
+          if (a.res === 'miss') srArrow(cx, y, s, a.dir, 'rgba(120, 120, 140, 0.7)', 'rgba(255, 255, 255, 0.3)');
+          else {
+            ctx.beginPath(); ctx.arc(cx, hitY, s * (1 + (age / 520) * 1.6), 0, Math.PI * 2);
+            ctx.strokeStyle = a.res === 'perfect' ? '#fee440' : '#00f5d4'; ctx.lineWidth = 3; ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+        });
+        if (rh.judge && now - rh.judge.at < 700) {
+          const age = now - rh.judge.at;
+          ctx.globalAlpha = 1 - age / 700;
+          srText(rh.judge.text, W / 2, hitY - s * 2.3 - age * 0.02, '900 18px system-ui', rh.judge.color);
+          ctx.globalAlpha = 1;
+        }
+        if (rh.done && now >= rh.doneAt) {
+          const m = rh.summary, pw = W * 0.86, ph = 200, px = (W - pw) / 2, py = cellH * 2.3;
+          ctx.fillStyle = 'rgba(10, 8, 24, 0.95)'; ctx.strokeStyle = meta.color; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 16); ctx.fill(); ctx.stroke();
+          srText(`RANK ${m.rank}`, W / 2, py + 52, '900 38px system-ui', m.rank === 'S' ? '#fee440' : meta.color);
+          srText(`PERFECT ${rh.perfects}  •  GOOD ${rh.goods}  •  MISS ${rh.misses}`, W / 2, py + 82, '900 10px system-ui', '#ffffff', 'center', pw - 16);
+          srText(`+${m.vinyls} 💿   +${m.vibe} HYDRATION`, W / 2, py + 108, '900 13px system-ui', '#fee440', 'center', pw - 16);
+          if (m.bonus) srText(`🎁 BONUS: ${m.bonus.emoji || '💧'} ${m.bonus.name.toUpperCase()}`, W / 2, py + 134, '900 11px system-ui', '#00f5d4', 'center', pw - 16);
+          if (Math.floor(now / 500) % 2 === 0) srText('TAP OR SWIPE TO LEAVE', W / 2, py + 176, '900 10px system-ui', 'rgba(255, 255, 255, 0.8)');
+        }
+      }
+
+      // =========================================================================
+      // PLAYER & PARTICLES RENDERING (WITH I-FRAMES BLINK)
+      // =========================================================================
+      function drawPlayerAndParticles(now, camOffsetRow) {
+        const comboIntensity = Math.min(1, player.combo / 12);
+
+        player.trail.forEach(tr => {
+          tr.alpha *= 0.88;
+          const tx = (tr.x + 0.5) * cellW, ty = (tr.y - camOffsetRow + 0.5) * cellH;
+          ctx.beginPath(); ctx.arc(tx, ty, Math.min(cellW, cellH) * 0.22, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0, 245, 212, ${tr.alpha * 0.35})`; ctx.fill();
+        });
+
+        const danceSwing = player.combo >= 3 ? Math.sin(now * 0.012 + player.dancePose) * (4 + comboIntensity * 6) : 0;
+        const px = (player.visualX + 0.5) * cellW + danceSwing * 0.45;
+        const py = (player.visualY - camOffsetRow + 0.5) * cellH - player.danceAnim * 7;
+        const pRadius = Math.min(cellW, cellH) * 0.31;
+
+        if (cameraIntro.highlightUntil > now) {
+          const hlT = (cameraIntro.highlightUntil - now) / 950;
+          const pulseR = pRadius * (1.7 + (1 - hlT) * 1.4);
+          ctx.save(); ctx.beginPath(); ctx.arc(px, py, pulseR, 0, Math.PI * 2);
+          ctx.strokeStyle = stage.primary; ctx.lineWidth = 3; ctx.globalAlpha = Math.min(1, hlT * 1.2); ctx.stroke(); ctx.restore();
+        }
+
+        if (player.accessory && player.accessory.shield > 0) {
+          ctx.beginPath(); ctx.arc(px, py, pRadius * 1.45, 0, Math.PI * 2);
+          ctx.strokeStyle = player.accessory.color; ctx.lineWidth = 2.2; ctx.setLineDash([5, 4]); ctx.stroke(); ctx.setLineDash([]);
+        }
+
+        const isInvuln = now < player.invulnUntil;
+        const blinkAlpha = isInvuln ? (Math.sin(now * 0.03) > 0 ? 0.95 : 0.35) : 1;
+
+        ctx.save();
+        ctx.globalAlpha = blinkAlpha;
+        const spSize = Math.min(cellW, cellH) * PLAYER_SPRITE_SCALE;
+        const moving = now < playerFx.moveUntil;
+        const hurt = now < playerFx.hurtUntil;
+        let animName, frameIdx, sheetKey = PLAYER_SHEET, flipX = playerFx.facing < 0;
+        if (window.PlayerAnims) {
+          const r = window.PlayerAnims.resolve({
+            now, moving, hurt, moveStart: playerFx.moveUntil - 160, beatCount,
+            dir: playerFx.dir, dancing: player.combo >= PLAYER_DANCE_MIN_COMBO,
+            action: playerFx.action, actionStart: playerFx.actionStart
+          });
+          animName = r.anim; frameIdx = r.frameIdx; sheetKey = r.sheet;
+          if (r.flip !== undefined) flipX = r.flip;
+          // La acción termina cuando se completa su animación
+          if (playerFx.action && r.done) playerFx.action = null;
+        } else {
+          animName = hurt ? 'hurt' : moving ? 'run' : 'idle';
+          frameIdx = moving ? Math.floor((now - (playerFx.moveUntil - 160)) / 40) : beatCount;
+        }
+        const sf = SPRITES.sheetFrame(sheetKey, animName, Math.max(0, frameIdx));
+        if (sf) {
+          ctx.save(); ctx.translate(px, py);
+          if (flipX) ctx.scale(-1, 1);
+          const prevSmooth = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(sf.img, sf.sx, sf.sy, sf.sw, sf.sh, -spSize / 2, -spSize / 2, spSize, spSize);
+          ctx.imageSmoothingEnabled = prevSmooth; ctx.restore();
+        } else {
+          ctx.beginPath(); ctx.arc(px, py, pRadius, 0, Math.PI * 2);
+          ctx.fillStyle = player.stickyLock > 0 ? '#a3ff12' : '#ffffff';
+          ctx.shadowBlur = 18 + pulseScale * 10; ctx.shadowColor = stage.primary; ctx.fill(); ctx.shadowBlur = 0;
+        }
+        ctx.restore();
+
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i]; sw.radius += 0.14; sw.alpha *= 0.9;
+          ctx.beginPath(); ctx.arc((sw.col + 0.5) * cellW, (sw.row - camOffsetRow + 0.5) * cellH, sw.radius * cellW, 0, Math.PI * 2);
+          ctx.strokeStyle = sw.color; ctx.globalAlpha = sw.alpha; ctx.lineWidth = 2.5; ctx.stroke(); ctx.globalAlpha = 1;
+          if (sw.alpha < 0.05) shockwaves.splice(i, 1);
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i]; p.x += p.vx; p.y += p.vy; p.life -= 0.035;
+          if (p.life <= 0) { particles.splice(i, 1); continue; }
+          ctx.fillStyle = p.color; ctx.globalAlpha = p.life; ctx.fillRect(p.x, p.y - camOffsetRow * cellH, p.size, p.size);
+        }
         ctx.globalAlpha = 1;
       }
 
       // =========================================================================
-      // MAIN DANCEFLOOR SCENE RENDERING (50-TILE LEVEL)
+      // MAIN RENDER LOOP + CLEAR TELEGRAPHY FOR ALL HAZARDS & MILESTONE LINES
       // =========================================================================
-      function renderScene(now) {
-        if (gameMode === 'hub') { renderHubScene(now); return; }
-        if (roomState) { renderSecretRoom(now); return; }
+      function render(now) {
+        const dt = Math.min(0.05, Math.max(0, (now - lastFrameTime) / 1000));
+        lastFrameTime = now;
 
-        const W = PLAY_W, H = PLAY_H;
-        const camOffsetRow = cameraRow;
-        ctx.fillStyle = stage.bg; ctx.fillRect(0, 0, W, H);
+        const W = window.innerWidth, H = window.innerHeight;
+        pulseScale *= 0.88;
+        tileLightAnim += 0.015;
+        player.danceAnim *= 0.82;
+        if (player.col !== playerFx.lastCol || player.row !== playerFx.lastRow) {
+          if (player.col !== playerFx.lastCol) playerFx.facing = player.col > playerFx.lastCol ? 1 : -1;
+          if (window.PlayerAnims) {
+            const d8 = window.PlayerAnims.dirFromDelta(player.col - playerFx.lastCol, player.row - playerFx.lastRow);
+            if (d8) playerFx.dir = d8;
+          }
+          playerFx.lastCol = player.col; playerFx.lastRow = player.row; playerFx.moveUntil = now + 160;
+        }
+        player.visualX += (player.col - player.visualX) * 0.38;
+        player.visualY += (player.row - player.visualY) * 0.38;
+
+        if (isPlaying && !isPaused) {
+          pruneExpiredEffects(now);
+          if (Math.floor(now / 250) !== Math.floor((now - dt * 1000) / 250)) updateActiveEffectsUI();
+
+          if (gameMode === 'level' && !levelTransitioning && tutorialPhase === 'none') {
+            levelTimeLeft -= dt;
+            let passiveWaterDrain = 0.72;
+            if (hasActiveEffect('marijuana')) passiveWaterDrain += 0.55;
+            if (hasActiveEffect('stimulants')) passiveWaterDrain += 0.65;
+            if (hasActiveEffect('ecstasy')) passiveWaterDrain += 0.45;
+            if (hasActiveEffect('cigarettes')) passiveWaterDrain += 0.30;
+            player.vibe = Math.max(0, player.vibe - passiveWaterDrain * dt);
+
+            if (player.vibe <= 0) handlePlayerDeath('You ran out of hydration on the dancefloor!');
+            else if (levelTimeLeft <= 0) { levelTimeLeft = 0; handlePlayerDeath('Time ran out before reaching the Front Row!'); }
+            updateHUD();
+          }
+        }
+
+        if (gameMode === 'hub') {
+          ctx.save();
+          if (screenShake > 0.2) { ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake); screenShake *= 0.85; }
+          renderHubScene(now);
+          ctx.restore();
+          renderBeatBar(now);
+          requestAnimationFrame(render);
+          return;
+        }
+
+        if (roomState) {
+          ctx.save();
+          if (screenShake > 0.2) { ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake); screenShake *= 0.85; }
+          renderSecretRoom(now);
+          ctx.restore();
+          renderBeatBar(now);
+          requestAnimationFrame(render);
+          return;
+        }
+
+        const targetCam = Math.max(0, Math.min(TOTAL_ROWS - VISIBLE_ROWS, player.visualY - (VISIBLE_ROWS - 4.2)));
+        if (cameraIntro.active) {
+          cameraIntro.elapsed += dt;
+          const t = Math.min(1, cameraIntro.elapsed / cameraIntro.duration);
+          const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          cameraRow = cameraIntro.startRow + (cameraIntro.endRow - cameraIntro.startRow) * ease;
+          if (t >= 1) finishCameraIntro(true);
+        } else {
+          cameraRow += (targetCam - cameraRow) * 0.2;
+        }
+
         ctx.save();
-        if (screenShake > 0.2) {
-          ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
-          screenShake *= 0.85;
-        } else screenShake = 0;
+        if (screenShake > 0.2) { ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake); screenShake *= 0.85; }
 
-        const firstVisRow = Math.max(0, Math.floor(camOffsetRow) - 1);
-        const lastVisRow = Math.min(TOTAL_ROWS - 1, Math.ceil(camOffsetRow + VISIBLE_ROWS) + 1);
-        const isDiving = cameraIntro.active;
+        // Subtle dizziness sway on moderate mix penalty
+        if (now < dizzinessUntil) {
+          const wob = Math.sin(now * 0.015) * 4;
+          ctx.translate(wob, 0);
+        }
 
-        for (let r = firstVisRow; r <= lastVisRow; r++) {
-          const y = (r - camOffsetRow) * cellH;
+        ctx.fillStyle = stage.bg; ctx.fillRect(0, 0, W, H);
+        const startVisRow = Math.max(0, Math.floor(cameraRow) - 1);
+        const endVisRow = Math.min(TOTAL_ROWS - 1, Math.ceil(cameraRow + VISIBLE_ROWS) + 1);
+        const psyVision = hasActiveEffect('psychedelics');
+
+        // 1. Floor tiles + Milestone Neon Lines at 10m, 20m, 35m, 40m
+        for (let r = startVisRow; r <= endVisRow; r++) {
+          const y = (r - cameraRow) * cellH;
+          const stepsFromStart = START_ROW - r;
+          const milestoneOnRow = MILESTONE_CONFIG.find(m => m.meters === stepsFromStart);
+
           for (let c = 0; c < COLS; c++) {
             const x = c * cellW;
-            if (r <= GOAL_ROW) {
-              const pulse = 0.22 + pulseScale * 0.26 + (isDiving ? 0.12 : 0);
-              ctx.fillStyle = r === GOAL_ROW ? `rgba(254, 228, 64, ${pulse})` : 'rgba(155, 93, 229, 0.22)';
-              ctx.fillRect(x, y, cellW, cellH);
-              if (r === GOAL_ROW) {
-                ctx.fillStyle = (c + beatCount) % 2 === 0 ? '#ffffff' : '#07070d';
-                ctx.fillRect(x, y, cellW, 6);
-              }
+            const wave = Math.sin(tileLightAnim + c * 0.75 + r * 0.45);
+            const alpha = (0.11 + (wave + 1) * 0.055 + pulseScale * 0.09);
+            const baseRgb = (r + c) % 2 === 0 ? stage.floorA : stage.floorB;
+            const rCol = Math.min(255, baseRgb[0] + activeFloorShift * 0.45);
+            const gCol = Math.min(255, baseRgb[1] + activeFloorShift * 0.2);
+            const bCol = Math.min(255, baseRgb[2] + activeFloorShift * 0.35);
+
+            ctx.fillStyle = r === GOAL_ROW ? `rgba(254, 228, 64, ${0.28 + pulseScale * 0.25})` : `rgba(${rCol|0}, ${gCol|0}, ${bCol|0}, ${alpha})`;
+            ctx.fillRect(x, y, cellW, cellH);
+
+            if (r === GOAL_ROW) {
+              ctx.strokeStyle = 'rgba(254, 228, 64, 0.85)'; ctx.lineWidth = 2; ctx.strokeRect(x + 1, y + 1, cellW - 2, cellH - 2);
             } else {
-              const checker = (r + c) % 2 === 0;
-              const rgb = checker ? stage.floorA : stage.floorB;
-              const tilePulse = ((r + c + tileLightAnim) % 3 === 0) ? (0.14 + pulseScale * 0.14) : 0.05;
-              const rCol = Math.min(255, rgb[0] + activeFloorShift * 0.4);
-              const gCol = Math.max(20, rgb[1] - activeFloorShift * 0.2);
-              const bCol = Math.min(255, rgb[2] + activeFloorShift * 0.5);
-              ctx.fillStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${tilePulse})`;
-              ctx.fillRect(x, y, cellW, cellH);
+              ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)'; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, cellW - 1, cellH - 1);
             }
 
             const sp = specialTiles.get(tileKey(c, r));
             if (sp) {
               if (sp.type === 'slippery') {
-                ctx.fillStyle = 'rgba(56, 189, 248, 0.26)';
-                ctx.fillRect(x + 2, y + 2, cellW - 4, cellH - 4);
-                ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)'; ctx.lineWidth = 1.4;
-                ctx.strokeRect(x + 2, y + 2, cellW - 4, cellH - 4);
+                ctx.fillStyle = `rgba(56, 189, 248, ${psyVision ? 0.44 : 0.22})`; ctx.fillRect(x + 3, y + 3, cellW - 6, cellH - 6);
+                ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = psyVision ? 2.2 : 1.3; ctx.strokeRect(x + 3, y + 3, cellW - 6, cellH - 6);
               } else if (sp.type === 'sticky') {
-                ctx.fillStyle = 'rgba(163, 255, 18, 0.22)';
-                ctx.beginPath(); ctx.arc(x + cellW / 2, y + cellH / 2, Math.min(cellW, cellH) * 0.34, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = `rgba(163, 255, 18, ${psyVision ? 0.44 : 0.22})`; ctx.fillRect(x + 4, y + 4, cellW - 8, cellH - 8);
+                ctx.strokeStyle = '#a3ff12'; ctx.lineWidth = psyVision ? 2.2 : 1.3; ctx.strokeRect(x + 4, y + 4, cellW - 8, cellH - 8);
               }
             }
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)'; ctx.lineWidth = 1;
-            ctx.strokeRect(x + 0.5, y + 0.5, cellW - 1, cellH - 1);
           }
 
-          if (r === GOAL_ROW) {
-            ctx.fillStyle = '#fee440'; ctx.font = '900 10px system-ui'; ctx.textAlign = 'center';
-            ctx.fillText(`★ FRONT ROW (50m) • ${stage.name} ★`, W / 2, y + cellH * 0.64);
-          }
-
-          const metersFromStart = START_ROW - r;
-          const milestone = MILESTONE_CONFIG.find(m => m.meters === metersFromStart);
-          if (milestone) {
-            ctx.strokeStyle = milestone.color;
+          // Milestone divider line on floor
+          if (milestoneOnRow) {
+            ctx.save();
+            ctx.strokeStyle = milestoneOnRow.color;
             ctx.lineWidth = 2;
-            ctx.setLineDash([6, 4]);
-            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+            ctx.setLineDash([8, 5]);
+            ctx.beginPath();
+            ctx.moveTo(0, y + cellH);
+            ctx.lineTo(W, y + cellH);
+            ctx.stroke();
             ctx.setLineDash([]);
-            ctx.fillStyle = milestone.color;
+            ctx.fillStyle = milestoneOnRow.color;
             ctx.font = '900 8.5px system-ui';
             ctx.textAlign = 'left';
-            ctx.fillText(`▲ ${milestone.meters}m`, 8, y - 3);
-          }
-        }
-
-        drawEntranceDecor(now);
-        drawSecretRoomDoors(now, camOffsetRow);
-        drawTutorialWall(now);
-        drawTutorialGuides(now);
-
-        if (tutorialShadesPickup) {
-          const sp = tutorialShadesPickup;
-          const sy = (sp.row - camOffsetRow) * cellH;
-          if (sy >= -cellH && sy <= H + cellH) {
-            const cx = (sp.col + 0.5) * cellW, cy = sy + cellH * 0.5;
-            const pulse = 0.72 + 0.28 * Math.sin(now * 0.01);
-            ctx.save();
-            ctx.fillStyle = 'rgba(56, 189, 248, 0.24)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4;
-            ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 12 * pulse;
-            ctx.beginPath(); ctx.roundRect(sp.col * cellW + 4, sy + 4, cellW - 8, cellH - 8, 10); ctx.fill(); ctx.stroke();
-            ctx.shadowBlur = 0;
-            ctx.font = `${Math.min(cellW, cellH) * 0.42}px system-ui`; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
-            ctx.fillText('🕶️', cx, cy + 3);
-            ctx.font = '900 7.5px system-ui'; ctx.fillStyle = '#38bdf8';
-            ctx.fillText('SHIELD', cx, sy + cellH - 5);
+            ctx.fillText(`▲ ${milestoneOnRow.meters}m`, 8, y + cellH - 4);
             ctx.restore();
           }
         }
 
-        starterPickups.forEach(sp => {
-          const sy = (sp.row - camOffsetRow) * cellH;
-          if (sy < -cellH || sy > H + cellH) return;
-          const def = CONSUMABLE_CATALOG[sp.consumableId];
-          const cx = (sp.col + 0.5) * cellW, cy = sy + cellH * 0.5;
-          const bob = Math.sin(now * 0.008 + sp.col) * 3;
-          ctx.fillStyle = 'rgba(14, 10, 30, 0.88)';
-          ctx.strokeStyle = def.color; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.roundRect(sp.col * cellW + 4, sy + 4, cellW - 8, cellH - 8, 10); ctx.fill(); ctx.stroke();
-          if (def.id === 'water') {
-            drawWaterBottle(ctx, cx, cy - 5 + bob, Math.min(cellW, cellH) * 0.44);
-          } else {
-            ctx.font = `${Math.min(cellW, cellH) * 0.36}px system-ui`; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
-            ctx.fillText(def.emoji, cx, cy - 2 + bob);
-          }
-          ctx.font = '900 7.5px system-ui'; ctx.fillStyle = def.color; ctx.textAlign = 'center';
-          ctx.fillText(def.shortTag, cx, sy + cellH - 6);
-        });
+        drawEntranceDecor(now);
 
-        // DJ Booth at Top (Row 0)
-        const djY = (0.5 - camOffsetRow) * cellH;
-        if (djY > -cellH * 2 && djY < H + cellH) {
-          const boothW = W * 0.64, boothX = (W - boothW) / 2;
-          ctx.fillStyle = 'rgba(15, 12, 30, 0.92)'; ctx.strokeStyle = stage.primary; ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.roundRect(boothX, djY - cellH * 0.35, boothW, cellH * 0.78, 10); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#ffffff'; ctx.font = '900 10px system-ui'; ctx.textAlign = 'center';
-          ctx.fillText(`🎧 DJ BOOTH • ${stage.name}`, W / 2, djY + 4);
+        // DJ Booth
+        const djY = (GOAL_ROW - 1.55 - cameraRow) * cellH;
+        if (djY > -cellH * 2 && djY < H) {
+          const boothW = W * 0.86, boothX = (W - boothW) / 2, boothH = cellH * 1.15;
+          const grad = ctx.createLinearGradient(boothX, djY, boothX + boothW, djY);
+          grad.addColorStop(0, stage.secondary); grad.addColorStop(0.5, stage.primary); grad.addColorStop(1, stage.accent);
+          ctx.fillStyle = 'rgba(12, 10, 26, 0.94)'; ctx.fillRect(boothX, djY, boothW, boothH);
+          ctx.strokeStyle = grad; ctx.lineWidth = 2.5; ctx.strokeRect(boothX, djY, boothW, boothH);
+          ctx.fillStyle = '#fff'; ctx.font = '900 11px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(`🎧 DJ BOOTH • ${stage.name} (FRONT ROW)`, W / 2, djY + boothH * 0.45);
+          ctx.fillStyle = stage.primary; ctx.font = '800 9px system-ui';
+          ctx.fillText(currentLevelIdx < 3 ? 'REACH THE FRONT ROW TO ADVANCE →' : 'FINAL STAGE — CONQUER THE FRONT ROW!', W / 2, djY + boothH * 0.78);
         }
 
-        shockwaves.forEach(sw => {
-          const sy = (sw.row - camOffsetRow + 0.5) * cellH;
-          if (sy < -cellH * 2 || sy > H + cellH * 2) return;
-          ctx.beginPath(); ctx.arc((sw.col + 0.5) * cellW, sy, sw.radius * Math.min(cellW, cellH), 0, Math.PI * 2);
-          ctx.strokeStyle = sw.color; ctx.lineWidth = 2.5; ctx.globalAlpha = sw.alpha; ctx.stroke(); ctx.globalAlpha = 1;
+        // 3 Starter Pickups
+        starterPickups.forEach(sp => {
+          if (sp.row < startVisRow || sp.row > endVisRow) return;
+          const def = CONSUMABLE_CATALOG[sp.consumableId];
+          const cx = (sp.col + 0.5) * cellW, cy = (sp.row - cameraRow + 0.5) * cellH;
+          const bob = Math.sin(now * 0.007 + sp.col) * 4;
+          const boxW = cellW * 0.78, boxH = cellH * 0.78;
+          ctx.fillStyle = 'rgba(14, 10, 30, 0.9)'; ctx.strokeStyle = def.color; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.roundRect(cx - boxW / 2, cy - boxH / 2 + bob, boxW, boxH, 10); ctx.fill(); ctx.stroke();
+          if (def.id === 'water') drawWaterBottle(ctx, cx, cy - 3 + bob, Math.min(cellW, cellH) * 0.48);
+          else { ctx.font = '18px system-ui'; ctx.textAlign = 'center'; ctx.fillText(def.emoji, cx, cy + 4 + bob); }
+          ctx.font = '900 7.5px system-ui'; ctx.fillStyle = def.color; ctx.textAlign = 'center';
+          ctx.fillText(def.name.toUpperCase(), cx, cy + boxH * 0.42 + bob);
         });
 
-        floorCollectibles.forEach(item => {
-          const sy = (item.row - camOffsetRow) * cellH;
-          if (sy < -cellH || sy > H + cellH) return;
-          const cx = (item.col + 0.5) * cellW, cy = sy + cellH * 0.5;
-          const bob = Math.sin(now * 0.008 + item.row) * 3.5;
-
-          if (item.type === 'vinyl') {
-            ctx.beginPath(); ctx.arc(cx, cy + bob, 11, 0, Math.PI * 2); ctx.fillStyle = '#0f172a'; ctx.fill();
-            ctx.strokeStyle = '#fee440'; ctx.lineWidth = 2; ctx.stroke();
-            ctx.beginPath(); ctx.arc(cx, cy + bob, 4, 0, Math.PI * 2); ctx.fillStyle = '#ff007f'; ctx.fill();
-          } else {
-            const col = item.item ? item.item.color : '#22d3ee';
-            ctx.beginPath(); ctx.arc(cx, cy + bob, 13, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(14, 10, 30, 0.9)'; ctx.fill();
-            ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
-            if (item.item && item.item.id === 'water') {
-              drawWaterBottle(ctx, cx, cy + bob, 18);
-            } else {
-              ctx.font = '14px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
-              ctx.fillText(item.item ? item.item.emoji : '✨', cx, cy + 5 + bob);
-            }
-          }
-        });
-
-        // Subwoofers
-        subwoofers.forEach(sub => {
-          sub.pulse *= 0.9;
-          const sy = (sub.row - camOffsetRow) * cellH;
-          if (sy < -cellH || sy > H + cellH) return;
-          const pad = 5 - sub.pulse * 3;
-          ctx.fillStyle = '#141124'; ctx.strokeStyle = stage.accent; ctx.lineWidth = 2 + sub.pulse * 2;
-          ctx.beginPath(); ctx.roundRect(sub.col * cellW + pad, sy + pad, cellW - pad * 2, cellH - pad * 2, 8); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.arc((sub.col + 0.5) * cellW, sy + cellH * 0.5, Math.min(cellW, cellH) * (0.2 + sub.pulse * 0.08), 0, Math.PI * 2);
-          ctx.fillStyle = '#2d264b'; ctx.fill(); ctx.strokeStyle = stage.primary; ctx.lineWidth = 1.5; ctx.stroke();
-        });
-
-        // Static & Special NPCs
-        quietNpcs.forEach(q => {
-          const sy = (q.row - camOffsetRow) * cellH;
-          if (sy < -cellH || sy > H + cellH) return;
-          const cx = (q.col + 0.5) * cellW, cy = sy + cellH * 0.5;
-          if (SPRITES.drawNpc('quietNpcs', cx, cy, npcSize(), npcVariant(q.col, q.row), crowdStageDir(q.col, q.row, 'down'))) return;
-          ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.25, 0, Math.PI * 2); ctx.fillStyle = '#64748b'; ctx.fill();
-        });
-
-        const dancerBounceAmp = npcConfig.festivalDancers.params.bounce.value;
-        festivalDancers.forEach(fd => {
-          const sy = (fd.row - camOffsetRow) * cellH;
-          if (sy < -cellH || sy > H + cellH) return;
-          const cx = (fd.col + 0.5) * cellW, bounce = Math.abs(Math.sin(now * 0.008 + fd.phase)) * dancerBounceAmp, cy = sy + cellH * 0.5 - bounce;
-          if (SPRITES.drawNpc('festivalDancers', cx, cy, npcSize(), npcVariant(fd.col, fd.row), crowdStageDir(fd.col, fd.row))) return;
-          ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.26, 0, Math.PI * 2); ctx.fillStyle = fd.color; ctx.fill();
-        });
-
-        fanDancers.forEach(f => {
-          const sy = (f.row - camOffsetRow) * cellH;
-          if (sy < -cellH || sy > H + cellH) return;
-          const cx = (f.col + 0.5) * cellW, cy = sy + cellH * 0.5;
-          if (f.open) {
-            ctx.fillStyle = 'rgba(0, 187, 249, 0.20)';
-            ctx.fillRect((f.col + f.blowDir) * cellW + 4, sy + 4, cellW - 8, cellH - 8);
-          }
-          if (SPRITES.drawNpc('fanDancers', cx, cy, npcSize(), npcVariant(f.col, f.row), f.blowDir < 0 ? 'left' : 'right')) return;
-          ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.27, 0, Math.PI * 2); ctx.fillStyle = '#00bbf9'; ctx.fill();
-        });
-
-        cameraNpcs.forEach(cam => {
-          const sy = (cam.row - camOffsetRow) * cellH;
-          if (sy < -cellH || sy > H + cellH) return;
-          const cx = (cam.col + 0.5) * cellW, cy = sy + cellH * 0.5;
-          if (SPRITES.drawNpc('cameraNpcs', cx, cy, npcSize(), npcVariant(cam.col, cam.row), 'up')) return;
-          ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.26, 0, Math.PI * 2); ctx.fillStyle = '#4cc9f0'; ctx.fill();
-        });
-
-        totemHolders.forEach(th => {
-          const sy = (th.row - camOffsetRow) * cellH;
-          if (sy < -cellH * 1.5 || sy > H + cellH) return;
-          const cx = (th.col + 0.5) * cellW, cy = sy + cellH * 0.5;
-          if (SPRITES.drawNpc('totemHolders', cx, cy, npcSize(), npcVariant(th.col, th.row), 'up')) return;
-          ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.26, 0, Math.PI * 2); ctx.fillStyle = th.color; ctx.fill();
-        });
-
-        poiSpinners.forEach(ps => {
-          ps.angle += 0.14;
-          const sy = (ps.row - camOffsetRow) * cellH;
-          if (sy < -cellH || sy > H + cellH) return;
-          const cx = (ps.col + 0.5) * cellW, cy = sy + cellH * 0.5;
-          if (SPRITES.drawNpc('poiSpinners', cx, cy, npcSize(), npcVariant(ps.col, ps.row), 'down')) return;
-          ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.25, 0, Math.PI * 2); ctx.fillStyle = '#b5179e'; ctx.fill();
-        });
-
-        spaceSnatchers.forEach(ss => {
-          ss.visualCol += (ss.col - ss.visualCol) * 0.3;
-          const sy = (ss.row - camOffsetRow) * cellH;
-          if (sy < -cellH || sy > H + cellH) return;
-          const cx = (ss.visualCol + 0.5) * cellW, cy = sy + cellH * 0.5;
-          if (SPRITES.drawNpc('spaceSnatchers', cx, cy, npcSize(), npcVariant(ss.row, 1), ss.dir > 0 ? 'right' : 'left')) return;
-          ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.26, 0, Math.PI * 2); ctx.fillStyle = '#f72585'; ctx.fill();
-        });
-
-        drinkNpcs.forEach(dn => {
-          const sy = (dn.row - camOffsetRow) * cellH;
-          if (sy < -cellH || sy > H + cellH) return;
-          const cx = (dn.col + 0.5) * cellW, cy = sy + cellH * 0.5;
-          if (SPRITES.drawNpc('drinkNpcs', cx, cy, npcSize(), npcVariant(dn.col, dn.row), 'down')) return;
-          ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.26, 0, Math.PI * 2); ctx.fillStyle = '#38bdf8'; ctx.fill();
-        });
-
-        singerNpcs.forEach(sg => {
-          const sy = (sg.row - camOffsetRow) * cellH;
-          if (sy < -cellH || sy > H + cellH) return;
-          const cx = (sg.col + 0.5) * cellW, cy = sy + cellH * 0.5;
-          const active = currentSongSection === VOCAL_SECTION;
+        // Tutorial Shades Pickup
+        if (tutorialShadesPickup && tutorialShadesPickup.row >= startVisRow && tutorialShadesPickup.row <= endVisRow) {
+          const acc = ACCESSORIES.find(a => a.id === tutorialShadesPickup.accId) || ACCESSORIES[0];
+          const cx = (tutorialShadesPickup.col + 0.5) * cellW;
+          const cy = (tutorialShadesPickup.row - cameraRow + 0.5) * cellH;
+          const bob = Math.sin(now * 0.009) * 4;
+          const boxW = cellW * 0.84, boxH = cellH * 0.84;
           ctx.save();
-          ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * (active ? 0.5 : 0.42), 0, Math.PI * 2);
-          ctx.fillStyle = active ? 'rgba(255, 0, 127, 0.22)' : 'rgba(255, 0, 127, 0.08)'; ctx.fill();
-          ctx.strokeStyle = active ? '#fee440' : 'rgba(255, 0, 127, 0.55)'; ctx.lineWidth = active ? 2.5 : 1.5; ctx.stroke();
+          ctx.shadowBlur = 16; ctx.shadowColor = acc.color;
+          ctx.fillStyle = 'rgba(14, 16, 38, 0.94)'; ctx.strokeStyle = acc.color; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.roundRect(cx - boxW / 2, cy - boxH / 2 + bob, boxW, boxH, 12); ctx.fill(); ctx.stroke();
+          ctx.shadowBlur = 0;
+          ctx.font = '20px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(acc.emoji, cx, cy + 3 + bob);
+          ctx.font = '900 7.5px system-ui'; ctx.fillStyle = acc.color;
+          ctx.fillText('SHIELD +2', cx, cy + boxH * 0.42 + bob);
           ctx.restore();
-          if (!SPRITES.drawNpc('festivalDancers', cx, cy, npcSize(), 2, 'down')) {
-            ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.26, 0, Math.PI * 2); ctx.fillStyle = '#ff007f'; ctx.fill();
+        }
+
+        // Collectibles
+        floorCollectibles.forEach(it => {
+          if (it.row < startVisRow || it.row > endVisRow) return;
+          const cx = (it.col + 0.5) * cellW, cy = (it.row - cameraRow + 0.5) * cellH, bob = Math.sin(now * 0.008 + it.row) * 4;
+          if (it.type === 'vinyl') {
+            ctx.beginPath(); ctx.arc(cx, cy + bob, 11, 0, Math.PI * 2); ctx.fillStyle = '#14141f'; ctx.fill();
+            ctx.strokeStyle = '#fee440'; ctx.lineWidth = 2.5; ctx.stroke();
+            ctx.beginPath(); ctx.arc(cx, cy + bob, 3.5, 0, Math.PI * 2); ctx.fillStyle = '#ff007f'; ctx.fill();
+          } else if (it.type === 'consumable_drop' && it.item.id === 'water') {
+            drawWaterBottle(ctx, cx, cy + bob, Math.min(cellW, cellH) * 0.56);
+          } else {
+            ctx.font = '18px system-ui'; ctx.textAlign = 'center'; ctx.fillText(it.item.emoji, cx, cy + 6 + bob);
           }
-          ctx.font = `${Math.round(Math.min(cellW, cellH) * (active ? 0.34 : 0.26))}px system-ui`; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
-          ctx.fillText('🎤', cx + cellW * 0.24, cy - cellH * 0.18 + (active ? Math.sin(now * 0.015) * 3 : 0));
         });
 
-        backToBackDuos.forEach(duo => {
-          duo.visualA += (duo.colA - duo.visualA) * 0.25;
-          duo.visualB += (duo.colB - duo.visualB) * 0.25;
-          const sy = (duo.row - camOffsetRow) * cellH;
-          if (sy < -cellH || sy > H + cellH) return;
-          const cy = sy + cellH * 0.5;
-          [duo.visualA, duo.visualB].forEach((vc, idx) => {
-            const cx = (vc + 0.5) * cellW;
-            if (!SPRITES.drawNpc('backToBackDuos', cx, cy, npcSize(), npcVariant(duo.row, idx), idx === 0 ? 'left' : 'right')) {
-              ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.25, 0, Math.PI * 2); ctx.fillStyle = idx === 0 ? '#7209b7' : '#b5179e'; ctx.fill();
+        // Subwoofers + Telegraphy Ring 1 Beat Before Pulse
+        subwoofers.forEach(sub => {
+          if (sub.row < startVisRow - 1 || sub.row > endVisRow + 1) return;
+          sub.pulse *= 0.85;
+          const cx = (sub.col + 0.5) * cellW, cy = (sub.row - cameraRow + 0.5) * cellH;
+          const aboutToPulse = (beatCount % 2 === 1);
+          if (aboutToPulse || psyVision) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(155, 93, 229, 0.55)';
+            ctx.lineWidth = 1.6;
+            ctx.setLineDash([4, 3]);
+            ctx.strokeRect((sub.col - 1) * cellW + 3, (sub.row - 1 - cameraRow) * cellH + 3, cellW * 3 - 6, cellH * 3 - 6);
+            ctx.restore();
+          }
+          const sSize = Math.min(cellW, cellH) * 0.72 + sub.pulse * 6;
+          ctx.fillStyle = '#18142b'; ctx.strokeStyle = stage.accent; ctx.lineWidth = 2;
+          ctx.fillRect(cx - sSize / 2, cy - sSize / 2, sSize, sSize); ctx.strokeRect(cx - sSize / 2, cy - sSize / 2, sSize, sSize);
+          ctx.beginPath(); ctx.arc(cx, cy, sSize * 0.3, 0, Math.PI * 2); ctx.fillStyle = stage.primary; ctx.fill();
+        });
+
+        // Moshpits + Clear Telegraphy Warning Before Expansion
+        moshPits.forEach(m => {
+          if (m.row < startVisRow - 2 || m.row > endVisRow + 2) return;
+          const cx = (m.col + 0.5) * cellW, cy = (m.row - cameraRow + 0.5) * cellH;
+          const beatStep = npcConfig.moshPits.params.beatStep.value;
+          const beatsUntilToggle = beatStep - (beatCount % beatStep);
+          const aboutToExpand = !m.expanded && beatsUntilToggle === 1;
+
+          const baseR = Math.min(cellW, cellH) * (m.expanded ? 1.25 : (aboutToExpand ? 0.88 : 0.65));
+          ctx.beginPath(); ctx.arc(cx, cy, baseR, 0, Math.PI * 2);
+          ctx.fillStyle = m.expanded
+            ? 'rgba(255, 107, 0, 0.28)'
+            : (aboutToExpand ? 'rgba(255, 42, 85, 0.22)' : 'rgba(255, 107, 0, 0.12)');
+          ctx.fill();
+          ctx.strokeStyle = m.expanded ? '#ff2a55' : (aboutToExpand ? '#fee440' : '#ff6b00');
+          ctx.lineWidth = m.expanded ? 2.6 : (aboutToExpand ? 2.4 : 1.5);
+          if (aboutToExpand) ctx.setLineDash([5, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          if (aboutToExpand) {
+            ctx.fillStyle = '#fee440';
+            ctx.font = '900 8px system-ui';
+            ctx.textAlign = 'center';
+            ctx.fillText('⚠️ MOSH', cx, cy - baseR - 4);
+          }
+
+          m.dancers.forEach((d, idx) => {
+            d.angle += m.expanded ? 0.09 : 0.035;
+            const dx = cx + Math.cos(d.angle) * baseR * 0.85, dy = cy + Math.sin(d.angle) * baseR * 0.85;
+            if (!SPRITES.drawNpc('moshPits', dx, dy, npcSize() * 0.85, idx, 'up')) {
+              ctx.beginPath(); ctx.arc(dx, dy, Math.min(cellW, cellH) * 0.18, 0, Math.PI * 2); ctx.fillStyle = '#ff6b00'; ctx.fill();
             }
           });
         });
 
+        // Static NPCs
+        const dBounce = npcConfig.festivalDancers.params.bounce.value;
+        festivalDancers.forEach(fd => {
+          if (fd.row < startVisRow || fd.row > endVisRow) return;
+          const cx = (fd.col + 0.5) * cellW, cy = (fd.row - cameraRow + 0.5) * cellH - Math.abs(Math.sin(now * 0.008 + fd.phase)) * dBounce;
+          if (!SPRITES.drawNpc('festivalDancers', cx, cy, npcSize(), npcVariant(fd.col, fd.row), crowdStageDir(fd.col, fd.row))) {
+            ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.26, 0, Math.PI * 2); ctx.fillStyle = fd.color; ctx.fill();
+          }
+        });
+        quietNpcs.forEach(q => {
+          if (q.row < startVisRow || q.row > endVisRow) return;
+          const cx = (q.col + 0.5) * cellW, cy = (q.row - cameraRow + 0.5) * cellH;
+          if (!SPRITES.drawNpc('quietNpcs', cx, cy, npcSize(), npcVariant(q.col, q.row), crowdStageDir(q.col, q.row))) {
+            ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.25, 0, Math.PI * 2); ctx.fillStyle = '#4a4e69'; ctx.fill();
+          }
+        });
+        fanDancers.forEach(f => {
+          if (f.row < startVisRow || f.row > endVisRow) return;
+          const cx = (f.col + 0.5) * cellW, cy = (f.row - cameraRow + 0.5) * cellH;
+          if (!SPRITES.drawNpc('fanDancers', cx, cy, npcSize(), npcVariant(f.col, f.row), crowdStageDir(f.col, f.row))) {
+            ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.26, 0, Math.PI * 2); ctx.fillStyle = '#00bbf9'; ctx.fill();
+          }
+          if (f.open) {
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, cellW * 0.85, f.blowDir > 0 ? -0.5 : Math.PI - 0.5, f.blowDir > 0 ? 0.5 : Math.PI + 0.5); ctx.closePath();
+            ctx.fillStyle = 'rgba(0, 187, 249, 0.28)'; ctx.fill();
+          }
+        });
+        cameraNpcs.forEach(cam => {
+          if (cam.row < startVisRow || cam.row > endVisRow) return;
+          const cx = (cam.col + 0.5) * cellW, cy = (cam.row - cameraRow + 0.5) * cellH;
+          if (!SPRITES.drawNpc('cameraNpcs', cx, cy, npcSize(), npcVariant(cam.col, cam.row), crowdStageDir(cam.col, cam.row))) {
+            ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.25, 0, Math.PI * 2); ctx.fillStyle = '#4cc9f0'; ctx.fill();
+          }
+        });
+        totemHolders.forEach(th => {
+          if (th.row < startVisRow || th.row > endVisRow) return;
+          const cx = (th.col + 0.5) * cellW, cy = (th.row - cameraRow + 0.5) * cellH;
+          if (!SPRITES.drawNpc('totemHolders', cx, cy, npcSize(), npcVariant(th.col, th.row), crowdStageDir(th.col, th.row))) {
+            ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.26, 0, Math.PI * 2); ctx.fillStyle = th.color; ctx.fill();
+          }
+        });
+        poiSpinners.forEach(ps => {
+          if (ps.row < startVisRow || ps.row > endVisRow) return;
+          ps.angle += 0.14;
+          const cx = (ps.col + 0.5) * cellW, cy = (ps.row - cameraRow + 0.5) * cellH, orbitR = cellW * (ps.wide ? 0.72 : 0.42);
+          if (!SPRITES.drawNpc('poiSpinners', cx, cy, npcSize(), npcVariant(ps.col, ps.row), crowdStageDir(ps.col, ps.row))) {
+            ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.24, 0, Math.PI * 2); ctx.fillStyle = '#b5179e'; ctx.fill();
+          }
+          for (const off of [0, Math.PI]) {
+            ctx.beginPath(); ctx.arc(cx + Math.cos(ps.angle + off) * orbitR, cy + Math.sin(ps.angle + off) * orbitR, 4, 0, Math.PI * 2);
+            ctx.fillStyle = '#00f5d4'; ctx.fill();
+          }
+        });
+        spaceSnatchers.forEach(ss => {
+          if (ss.row < startVisRow || ss.row > endVisRow) return;
+          ss.visualCol += (ss.col - ss.visualCol) * 0.3;
+          const cx = (ss.visualCol + 0.5) * cellW, cy = (ss.row - cameraRow + 0.5) * cellH;
+          if (!SPRITES.drawNpc('spaceSnatchers', cx, cy, npcSize(), npcVariant(ss.row, 0), ss.dir > 0 ? 'right' : 'left')) {
+            ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.27, 0, Math.PI * 2); ctx.fillStyle = '#f72585'; ctx.fill();
+          }
+        });
+        drinkNpcs.forEach(dn => {
+          if (dn.row < startVisRow || dn.row > endVisRow) return;
+          const cx = (dn.col + 0.5) * cellW, cy = (dn.row - cameraRow + 0.5) * cellH;
+          if (!SPRITES.drawNpc('drinkNpcs', cx, cy, npcSize(), npcVariant(dn.col, dn.row), crowdStageDir(dn.col, dn.row))) {
+            ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.25, 0, Math.PI * 2); ctx.fillStyle = '#38bdf8'; ctx.fill();
+          }
+        });
+        backToBackDuos.forEach(duo => {
+          if (duo.row < startVisRow || duo.row > endVisRow) return;
+          duo.visualA += (duo.colA - duo.visualA) * 0.3; duo.visualB += (duo.colB - duo.visualB) * 0.3;
+          const cy = (duo.row - cameraRow + 0.5) * cellH;
+          for (const [vc, idx, dir] of [[duo.visualA, 0, 'left'], [duo.visualB, 1, 'right']]) {
+            const cx = (vc + 0.5) * cellW;
+            if (!SPRITES.drawNpc('backToBackDuos', cx, cy, npcSize(), idx, dir)) {
+              ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.25, 0, Math.PI * 2); ctx.fillStyle = '#7209b7'; ctx.fill();
+            }
+          }
+        });
         bucketCrews.forEach(cr => {
-          cr.bounce *= 0.85;
-          const sy = (cr.row - camOffsetRow) * cellH;
-          if (sy < -cellH || sy > H + cellH) return;
+          if (cr.row < startVisRow || cr.row > endVisRow) return;
+          cr.bounce *= 0.88;
           for (let i = 0; i < 3; i++) {
-            const cx = (cr.startCol + i + 0.5) * cellW, cy = sy + cellH * 0.5 - cr.bounce * 5;
-            if (!SPRITES.drawNpc('bucketCrews', cx, cy, npcSize(), i, 'up')) {
+            const cx = (cr.startCol + i + 0.5) * cellW, cy = (cr.row - cameraRow + 0.5) * cellH - cr.bounce * 8;
+            if (!SPRITES.drawNpc('bucketCrews', cx, cy, npcSize(), i, crowdStageDir(cr.startCol + i, cr.row))) {
               ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.25, 0, Math.PI * 2); ctx.fillStyle = '#ffbe0b'; ctx.fill();
             }
           }
         });
-
         mirrorNpcs.forEach(m => {
-          m.visualCol += (m.col - m.visualCol) * 0.3;
-          m.visualRow += (m.row - m.visualRow) * 0.3;
-          m.flash *= 0.9;
-          const sy = (m.visualRow - camOffsetRow) * cellH;
-          if (sy < -cellH || sy > H + cellH) return;
-          const cx = (m.visualCol + 0.5) * cellW, cy = sy + cellH * 0.5;
-          if (!SPRITES.drawNpc('mirrorNpcs', cx, cy, npcSize(), npcVariant(m.col, m.row), 'down')) {
+          if (m.row < startVisRow - 1 || m.row > endVisRow + 1) return;
+          m.visualCol += (m.col - m.visualCol) * 0.32; m.visualRow += (m.row - m.visualRow) * 0.32;
+          const cx = (m.visualCol + 0.5) * cellW, cy = (m.visualRow - cameraRow + 0.5) * cellH;
+          if (!SPRITES.drawNpc('mirrorNpcs', cx, cy, npcSize(), npcVariant(m.col, m.row), crowdStageDir(m.col, m.row))) {
             ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.26, 0, Math.PI * 2); ctx.fillStyle = '#e0aaff'; ctx.fill();
           }
         });
-
-        // Friend Columns
-        friendRows.forEach(fr => {
-          fr.visualRow += (fr.row - fr.visualRow) * 0.32;
-          const colX = fr.col * cellW + 5;
-          const headY = (fr.visualRow - camOffsetRow) * cellH;
-          const tailY = (fr.visualRow - fr.dir * (fr.length - 1) - camOffsetRow) * cellH;
-          const topY = Math.min(headY, tailY) + 5;
-          const totalH = Math.abs(headY - tailY) + cellH - 10;
-          if (topY + totalH < -cellH || topY > H + cellH) return;
-
-          ctx.fillStyle = fr.dir < 0 ? 'rgba(0, 245, 212, 0.16)' : 'rgba(255, 77, 148, 0.18)';
-          ctx.strokeStyle = fr.dir < 0 ? '#00f5d4' : '#ff4d94'; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.roundRect(colX, topY, cellW - 10, totalH, 12); ctx.fill(); ctx.stroke();
-
-          for (let i = 0; i < fr.length; i++) {
-            const cellRow = fr.visualRow - fr.dir * i;
-            const cx = (fr.col + 0.5) * cellW, cy = (cellRow - camOffsetRow + 0.5) * cellH;
-            if (!SPRITES.drawNpc('friendRows', cx, cy, npcSize(), i, fr.dir < 0 ? 'up' : 'down')) {
-              ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.26, 0, Math.PI * 2);
-              ctx.fillStyle = i === 0 ? '#ffffff' : (fr.dir < 0 ? '#00f5d4' : '#ff4d94'); ctx.fill();
-            }
+        singerNpcs.forEach(sg => {
+          if (sg.row < startVisRow - 1 || sg.row > endVisRow + 1) return;
+          const cx = (sg.col + 0.5) * cellW, cy = (sg.row - cameraRow + 0.5) * cellH;
+          const singing = currentSongSection === VOCAL_SECTION;
+          ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * (singing ? 0.62 + pulseScale * 0.14 : 0.44), 0, Math.PI * 2);
+          ctx.strokeStyle = singing ? '#ff007f' : 'rgba(255, 0, 127, 0.35)'; ctx.lineWidth = singing ? 2.5 : 1.5; ctx.stroke();
+          if (!SPRITES.drawNpc('singer', cx, cy, npcSize() * (singing ? 1.12 : 1.0), 0, crowdStageDir(sg.col, sg.row, 'down'))) {
+            ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.28, 0, Math.PI * 2); ctx.fillStyle = '#ff007f'; ctx.fill();
           }
         });
-
-        // Friend Trains
-        friendTrains.forEach(train => {
-          train.visualStartCol += (train.startCol - train.visualStartCol) * 0.28;
-          const sy = (train.row - camOffsetRow) * cellH;
-          if (sy < -cellH || sy > H + cellH) return;
-          ctx.fillStyle = 'rgba(255, 0, 127, 0.16)'; ctx.strokeStyle = '#ff007f'; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.roundRect(train.visualStartCol * cellW + 4, sy + 5, train.length * cellW - 8, cellH - 10, 12); ctx.fill(); ctx.stroke();
-          for (let i = 0; i < train.length; i++) {
-            const cx = (train.visualStartCol + i + 0.5) * cellW, cy = sy + cellH * 0.5;
-            if (!SPRITES.drawNpc('friendTrains', cx, cy, npcSize(), i, train.dir > 0 ? 'right' : 'left')) {
-              ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.25, 0, Math.PI * 2);
-              ctx.fillStyle = i === 0 ? '#fee440' : '#ff007f'; ctx.fill();
-            }
-          }
-        });
-
-        // Guards
-        guards.forEach(g => {
-          g.visualCol += (g.col - g.visualCol) * 0.3;
-          const sy = (g.row - camOffsetRow) * cellH;
-          if (sy < -cellH || sy > H + cellH) return;
-          const cx = (g.visualCol + 0.5) * cellW, cy = sy + cellH * 0.5;
-          if (!SPRITES.drawNpc('guards', cx, cy, npcSize(), npcVariant(g.row, 2), g.dir > 0 ? 'right' : 'left')) {
-            ctx.fillStyle = '#ff2a55'; ctx.beginPath(); ctx.roundRect(cx - cellW * 0.32, cy - cellH * 0.32, cellW * 0.64, cellH * 0.64, 7); ctx.fill();
-          }
-        });
-
-        // Spinning Couples
         danceCouples.forEach(cp => {
-          const targetA = cp.targetA !== undefined ? cp.targetA : cp.colA;
-          const targetB = cp.targetB !== undefined ? cp.targetB : cp.colB;
-          cp.visualColA += (targetA - cp.visualColA) * 0.25;
-          cp.visualColB += (targetB - cp.visualColB) * 0.25;
-          const sy = (cp.row - camOffsetRow) * cellH;
-          if (sy < -cellH || sy > H + cellH) return;
-          const cy = sy + cellH * 0.5;
-          [cp.visualColA, cp.visualColB].forEach((vc, idx) => {
+          if (cp.row < startVisRow || cp.row > endVisRow) return;
+          const tA = cp.targetA !== undefined ? cp.targetA : cp.colA, tB = cp.targetB !== undefined ? cp.targetB : cp.colB;
+          cp.visualColA += (tA - cp.visualColA) * 0.28; cp.visualColB += (tB - cp.visualColB) * 0.28;
+          const cy = (cp.row - cameraRow + 0.5) * cellH;
+          for (const [vc, idx] of [[cp.visualColA, 0], [cp.visualColB, 1]]) {
             const cx = (vc + 0.5) * cellW;
-            if (!SPRITES.drawNpc('danceCouples', cx, cy, npcSize(), npcVariant(cp.row, idx), idx === 0 ? 'right' : 'left')) {
-              ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.25, 0, Math.PI * 2); ctx.fillStyle = idx === 0 ? '#9b5de5' : '#00f5d4'; ctx.fill();
+            if (!SPRITES.drawNpc('danceCouples', cx, cy, npcSize(), idx, idx === 0 ? 'right' : 'left')) {
+              ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.26, 0, Math.PI * 2); ctx.fillStyle = '#9b5de5'; ctx.fill();
             }
-          });
+          }
         });
 
-        // Moshpits
-        moshPits.forEach(m => {
-          const sy = (m.row - camOffsetRow) * cellH;
-          if (sy < -cellH * 2 || sy > H + cellH * 2) return;
-          const cx = (m.col + 0.5) * cellW, cy = sy + cellH * 0.5;
-          const radius = m.expanded ? Math.min(cellW, cellH) * 1.15 : Math.min(cellW, cellH) * 0.45;
-          ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-          ctx.fillStyle = m.expanded ? 'rgba(255, 107, 0, 0.25)' : 'rgba(255, 107, 0, 0.1)'; ctx.fill();
-          ctx.strokeStyle = '#ff6b00'; ctx.lineWidth = m.expanded ? 2.5 : 1.5; ctx.setLineDash([5, 5]); ctx.stroke(); ctx.setLineDash([]);
-          m.dancers.forEach((d, idx) => {
-            d.angle += m.expanded ? 0.14 : 0.06;
-            const dx = cx + Math.cos(d.angle) * (radius * 0.85), dy = cy + Math.sin(d.angle) * (radius * 0.85);
-            const mDir = Math.abs(Math.cos(d.angle)) > Math.abs(Math.sin(d.angle))
-              ? (Math.sin(d.angle) > 0 ? 'left' : 'right')
-              : (Math.cos(d.angle) > 0 ? 'down' : 'up');
-            if (!SPRITES.drawNpc('moshPits', dx, dy, npcSize() * 0.82, idx % 3, mDir)) {
-              ctx.beginPath(); ctx.arc(dx, dy, 6, 0, Math.PI * 2); ctx.fillStyle = idx % 2 === 0 ? '#ff6b00' : '#fee440'; ctx.fill();
+        // Friend Trains + Next-Tile Trajectory Telegraphy
+        friendTrains.forEach(train => {
+          if (train.row < startVisRow || train.row > endVisRow) return;
+          train.visualStartCol += (train.startCol - train.visualStartCol) * 0.32;
+          const y = (train.row - cameraRow + 0.5) * cellH, xStart = (train.visualStartCol + 0.5) * cellW, xEnd = (train.visualStartCol + train.length - 0.5) * cellW;
+
+          // Telegraphy preview on next destination tile
+          const nextLeadCol = train.dir > 0 ? train.startCol + train.length : train.startCol - 1;
+          if (nextLeadCol >= 0 && nextLeadCol < COLS) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255, 0, 127, 0.7)';
+            ctx.lineWidth = 1.8;
+            ctx.setLineDash([4, 3]);
+            ctx.strokeRect(nextLeadCol * cellW + 4, (train.row - cameraRow) * cellH + 4, cellW - 8, cellH - 8);
+            ctx.restore();
+          }
+
+          ctx.strokeStyle = '#ff007f'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(xStart, y); ctx.lineTo(xEnd, y); ctx.stroke();
+          for (let i = 0; i < train.length; i++) {
+            const cx = (train.visualStartCol + i + 0.5) * cellW;
+            if (!SPRITES.drawNpc('friendTrains', cx, y, npcSize(), i, train.dir > 0 ? 'right' : 'left')) {
+              ctx.beginPath(); ctx.arc(cx, y, Math.min(cellW, cellH) * 0.25, 0, Math.PI * 2); ctx.fillStyle = '#ff007f'; ctx.fill();
             }
-          });
+          }
         });
 
-        // Player Trail & Swipe Aiming Arrow & Player Character
-        player.trail.forEach(tr => {
-          tr.alpha *= 0.84;
-          const ty = (tr.y - camOffsetRow + 0.5) * cellH;
-          if (ty < -cellH || ty > H + cellH) return;
-          ctx.beginPath(); ctx.arc((tr.x + 0.5) * cellW, ty, Math.min(cellW, cellH) * 0.22, 0, Math.PI * 2);
-          ctx.fillStyle = stage.primary; ctx.globalAlpha = tr.alpha * 0.35; ctx.fill(); ctx.globalAlpha = 1;
+        // Friend Columns + Next-Row Trajectory Telegraphy
+        friendRows.forEach(fr => {
+          fr.visualRow += (fr.row - fr.visualRow) * 0.34;
+          const minVis = Math.min(fr.visualRow, fr.visualRow - fr.dir * (fr.length - 1));
+          const maxVis = Math.max(fr.visualRow, fr.visualRow - fr.dir * (fr.length - 1));
+          if (maxVis < startVisRow - 1 || minVis > endVisRow + 1) return;
+
+          const nextRow = fr.row + fr.dir;
+          if (nextRow >= GOAL_ROW && nextRow <= START_ROW) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255, 77, 148, 0.72)';
+            ctx.lineWidth = 1.8;
+            ctx.setLineDash([4, 3]);
+            ctx.strokeRect(fr.col * cellW + 4, (nextRow - cameraRow) * cellH + 4, cellW - 8, cellH - 8);
+            ctx.restore();
+          }
+
+          const cx = (fr.col + 0.5) * cellW;
+          const yHead = (fr.visualRow - cameraRow + 0.5) * cellH;
+          const yTail = (fr.visualRow - fr.dir * (fr.length - 1) - cameraRow + 0.5) * cellH;
+          ctx.strokeStyle = '#ff4d94'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(cx, yTail); ctx.lineTo(cx, yHead); ctx.stroke();
+          for (let i = 0; i < fr.length; i++) {
+            const cy = (fr.visualRow - fr.dir * i - cameraRow + 0.5) * cellH;
+            if (!SPRITES.drawNpc('friendRows', cx, cy, npcSize(), i, fr.dir < 0 ? 'up' : 'down')) {
+              ctx.beginPath(); ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.25, 0, Math.PI * 2); ctx.fillStyle = '#ff4d94'; ctx.fill();
+            }
+          }
         });
 
-        drawSwipeAimOverlay(now, camOffsetRow);
-        drawPlayer(now, camOffsetRow);
+        // Guards + Next-Step Telegraphy
+        guards.forEach(g => {
+          if (g.row < startVisRow || g.row > endVisRow) return;
+          g.visualCol += (g.col - g.visualCol) * 0.32;
+          const nextGCol = g.col + g.dir;
+          if (nextGCol >= 0 && nextGCol < COLS) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255, 42, 85, 0.65)';
+            ctx.lineWidth = 1.6;
+            ctx.setLineDash([4, 3]);
+            ctx.strokeRect(nextGCol * cellW + 5, (g.row - cameraRow) * cellH + 5, cellW - 10, cellH - 10);
+            ctx.restore();
+          }
+          const cx = (g.visualCol + 0.5) * cellW, cy = (g.row - cameraRow + 0.5) * cellH;
+          if (!SPRITES.drawNpc('guards', cx, cy, npcSize(), npcVariant(g.row, 0), g.dir > 0 ? 'right' : 'left')) {
+            ctx.fillStyle = '#ff2a55'; ctx.fillRect(cx - cellW * 0.32, cy - cellH * 0.26, cellW * 0.64, cellH * 0.52);
+          }
+        });
 
-        particles.forEach(p => { ctx.globalAlpha = p.life; ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y - camOffsetRow * cellH, p.size, 0, Math.PI * 2); ctx.fill(); });
-        ctx.globalAlpha = 1;
-        ctx.restore();
+        drawTutorialWall(now);
+        drawTutorialGuides(now);
+        drawSecretRoomSign(now, cameraRow);
+        drawSwipeAimOverlay(now, cameraRow);
+        drawPlayerAndParticles(now, cameraRow);
 
-        if (hasActiveEffect('psychedelics')) {
-          const tintPhase = (Math.sin(now * 0.0022) + 1) * 0.5;
-          ctx.save();
-          ctx.fillStyle = tintPhase > 0.5 ? 'rgba(192, 132, 252, 0.08)' : 'rgba(0, 245, 212, 0.07)';
+        if (psyVision) {
+          ctx.fillStyle = 'rgba(192, 132, 252, 0.08)';
           ctx.fillRect(0, 0, W, H);
-          ctx.restore();
         }
 
-        if (now < dizzinessUntil) {
-          const dizzyAlpha = Math.min(0.22, ((dizzinessUntil - now) / 3500) * 0.22);
-          ctx.save();
-          ctx.fillStyle = `rgba(251, 146, 60, ${dizzyAlpha})`;
-          ctx.fillRect(0, 0, W, H);
-          ctx.restore();
-        }
-      }
-
-      // =========================================================================
-      // PLAYER SPRITE
-      // =========================================================================
-      function drawPlayer(now, camOffsetRow) {
-        const px = (player.visualX + 0.5) * cellW, py = (player.visualY - camOffsetRow + 0.5) * cellH;
-        const baseR = Math.min(cellW, cellH) * 0.34;
-        const isInvuln = now < player.invulnUntil;
-        const P = window.PlayerAnims;
-
-        if (player.col !== playerFx.lastCol || player.row !== playerFx.lastRow) {
-          const dcol = player.col - playerFx.lastCol;
-          const drow = player.row - playerFx.lastRow;
-          if (Math.abs(dcol) >= Math.abs(drow) && dcol !== 0) {
-            playerFx.dir = dcol < 0 ? 'left' : 'right';
-            playerFx.facing = dcol < 0 ? -1 : 1;
-          } else if (drow !== 0) {
-            playerFx.dir = drow < 0 ? 'up' : 'down';
-          }
-          playerFx.lastCol = player.col; playerFx.lastRow = player.row;
-          playerFx.moveUntil = now + 220;
-        }
-
-        const dir = P ? playerFx.dir : (playerFx.facing < 0 ? 'left' : 'right');
-        const beatPhase = beatIntervalMs > 0 ? ((now - lastBeatTime) % beatIntervalMs + beatIntervalMs) % beatIntervalMs / beatIntervalMs : 0;
-        const hurt = now < playerFx.hurtUntil;
-        const moving = !hurt && now < playerFx.moveUntil;
-
-        let anim = P ? `idle_${dir}` : 'idle';
-        let frame = beatCount + Math.floor(beatPhase * 2);
-        if (P && playerFx.action) {
-          const key = `${playerFx.action}_${dir}`;
-          const dur = P.actionDuration(key);
-          const elapsed = now - playerFx.actionStart;
-          if (dur > 0 && elapsed < dur) {
-            anim = key;
-            frame = Math.floor(elapsed / P.frameMs);
-          } else {
-            playerFx.action = null;
-          }
-        }
-        if (P && !playerFx.action) {
-          if (hurt) { anim = `hit_${dir}`; frame = Math.floor((now - (playerFx.hurtUntil - 550)) / 138); }
-          else if (moving) { anim = `walk_${dir}`; frame = beatCount; }
-          else if (player.combo >= PLAYER_DANCE_MIN_COMBO) { anim = `dance_${dir}`; frame = beatCount; }
-        } else if (!P) {
-          if (hurt) { anim = 'hit'; frame = Math.floor((now - (playerFx.hurtUntil - 550)) / 138); }
-          else if (moving) { anim = 'walk'; frame = beatCount; }
-          else if (player.combo >= PLAYER_DANCE_MIN_COMBO) { anim = 'dance'; frame = beatCount; }
-        }
-
-        const sf = SPRITES.sheetFrame(P ? P.sheet : PLAYER_SHEET, anim, Math.max(0, frame));
-
-        ctx.save();
-        if (isInvuln && Math.floor(now / 70) % 2 === 0) ctx.globalAlpha = 0.45;
-        ctx.translate(px, py);
-
-        if (now < cameraIntro.highlightUntil) {
-          const remain = (cameraIntro.highlightUntil - now) / 950;
-          ctx.beginPath(); ctx.arc(0, 0, baseR * (1.5 + (1 - remain) * 1.4), 0, Math.PI * 2);
-          ctx.strokeStyle = '#fee440'; ctx.lineWidth = 3.5; ctx.globalAlpha = Math.min(1, remain * 1.2); ctx.stroke();
-          ctx.globalAlpha = (isInvuln && Math.floor(now / 70) % 2 === 0) ? 0.45 : 1;
-        }
-
-        if (player.accessory && player.accessory.shield > 0) {
-          ctx.beginPath(); ctx.arc(0, 0, baseR * 1.38, 0, Math.PI * 2);
-          ctx.strokeStyle = player.accessory.color; ctx.lineWidth = 2.5; ctx.setLineDash([6, 4]); ctx.stroke(); ctx.setLineDash([]);
-        }
-        if (hasActiveEffect('alcohol')) {
-          ctx.beginPath(); ctx.arc(0, 0, baseR * 1.5, 0, Math.PI * 2);
-          ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.stroke();
-        }
-
-        if (sf) {
-          const size = Math.min(cellW, cellH) * PLAYER_SPRITE_SCALE;
-          ctx.beginPath(); ctx.ellipse(0, size * 0.4, size * 0.26, size * 0.09, 0, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(0, 0, 0, 0.48)'; ctx.fill();
-          if (P && P.mirrors[anim]) ctx.scale(-1, 1);
-          const prev = ctx.imageSmoothingEnabled;
-          ctx.imageSmoothingEnabled = false;
-          ctx.drawImage(sf.img, sf.sx, sf.sy, sf.sw, sf.sh, -size / 2, -size * 0.56, size, size);
-          ctx.imageSmoothingEnabled = prev;
-        } else {
-          ctx.beginPath(); ctx.arc(0, 0, baseR, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill();
-        }
         ctx.restore();
-      }
-
-      // =========================================================================
-      // SECRET ROOMS
-      // =========================================================================
-      const ROOM_COLS = 7, ROOM_ROWS = 9;
-      const ROOM_EXIT = { col: 3, row: 8 };
-      const ROOM_TYPES = {
-        shop: { name: 'SECRET SHOP', icon: '🛒', accent: '#facc15', desc: 'RARE SUPPLIES' },
-        rhythm: { name: 'RHYTHM SHRINE', icon: '🎛️', accent: '#00f5d4', desc: 'STEP THE SEQUENCE' },
-        vip: { name: 'VIP LOUNGE', icon: '💎', accent: '#c084fc', desc: 'CHILL & RECHARGE' },
-        backstage: { name: 'BACKSTAGE', icon: '📦', accent: '#fb923c', desc: 'MYSTERY CRATES' }
-      };
-
-      function setupSecretRoomForLevel(levelIdx, isNewRun) {
-        if (isNewRun || !secretRoomOrder) {
-          const pool = ['shop', 'rhythm', 'vip', 'backstage'];
-          for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-          secretRoomOrder = pool;
-        }
-        const type = secretRoomOrder[levelIdx % secretRoomOrder.length];
-        const doorRow = Math.max(GOAL_ROW + 10, Math.min(START_ROW - 10, 14 + Math.floor(Math.random() * 26)));
-        const side = Math.random() < 0.5 ? 'left' : 'right';
-        secretRoom = { type, doorRow, side, doorCol: side === 'left' ? 0 : COLS - 1, outDx: side === 'left' ? -1 : 1, entered: false, data: null };
-        roomState = null;
-        clearStaticObstaclesAt(secretRoom.doorCol, doorRow);
-        clearStaticObstaclesAt(side === 'left' ? 1 : COLS - 2, doorRow);
-      }
-
-      function secretRoomTryEnter(dx) {
-        if (!secretRoom || roomState || secretRoom.entered) return false;
-        if (player.row === secretRoom.doorRow && player.col === secretRoom.doorCol && dx === secretRoom.outDx) { enterSecretRoom(); return true; }
-        return false;
-      }
-
-      function enterSecretRoom() {
-        secretRoom.entered = true;
-        if (!secretRoom.data) secretRoom.data = buildSecretRoomData(secretRoom.type);
-        roomState = {
-          type: secretRoom.type, data: secretRoom.data, returnCol: player.col, returnRow: player.row,
-          col: ROOM_EXIT.col, row: ROOM_EXIT.row - 1, visualX: ROOM_EXIT.col, visualY: ROOM_EXIT.row - 1,
-          cellW: PLAY_W / ROOM_COLS, cellH: PLAY_H / ROOM_ROWS
-        };
-        aimState.active = false;
-        player.trail = [];
-        const meta = ROOM_TYPES[secretRoom.type];
-        audio.playSfx(true, 1.35);
-        showLevelBanner(`${meta.icon} ${meta.name}`, meta.desc, meta.accent);
-      }
-
-      function exitSecretRoom() {
-        if (!roomState) return;
-        player.col = roomState.returnCol; player.row = roomState.returnRow;
-        player.visualX = player.col; player.visualY = player.row;
-        player.trail = []; aimState.active = false; roomState = null;
-        audio.playSfx(true, 1.15);
-        showToast('BACK ON THE DANCEFLOOR!', stage.primary);
-      }
-
-      function buildSecretRoomData(type) {
-        if (type === 'shop') {
-          const pool = FINDABLE_POOL.slice();
-          for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-          const stands = pool.slice(0, 3).map((id, idx) => { const item = CONSUMABLE_CATALOG[id]; return { col: 1 + idx * 2, row: 3, item, price: Math.max(8, Math.round(item.price * 0.7)), bought: false }; });
-          return { stands };
-        }
-        if (type === 'rhythm') {
-          const cols = [1, 2, 3, 4, 5], pads = [];
-          while (pads.length < 4) { const c = cols[Math.floor(Math.random() * cols.length)]; if (!pads.length || pads[pads.length - 1].col !== c) pads.push({ col: c, row: 2 + pads.length }); }
-          return { pads, step: 0, done: false };
-        }
-        if (type === 'vip') return { pads: [{ col: 1, row: 3, kind: 'hydrate', label: 'ICE BAR', sub: '+45 HYDRATION', color: '#22d3ee', used: false }, { col: 3, row: 2, kind: 'vinyls', label: 'VIP BOOTH', sub: '+25 💿', color: '#fee440', used: false }, { col: 5, row: 3, kind: 'sober', label: 'DETOX', sub: '0% INTOX', color: '#4ade80', used: false }] };
-        const pool = FINDABLE_POOL.slice();
-        const crates = [1, 3, 5].map(col => ({ col, row: 3, opened: false, reward: Math.random() < 0.35 ? { kind: 'vinyls', amount: 22 } : { kind: 'item', id: pool[Math.floor(Math.random() * pool.length)] }, reveal: '' }));
-        return { crates, picksLeft: 2 };
-      }
-
-      function handleRoomAction(type, dx, dy) {
-        const rs = roomState;
-        player.danceAnim = 1.0; player.dancePose = (player.dancePose + 1) % 4;
-        beatAccuracyFlash = 0.8; beatAccuracyColor = ROOM_TYPES[rs.type].accent;
-        if (type === 'tap') { audio.playSfx(true, 1.15); spawnShockwave(rs.col, rs.row, ROOM_TYPES[rs.type].accent); interactRoomTile(rs.col, rs.row); return; }
-        if (type !== 'move') return;
-        const nc = Math.max(0, Math.min(ROOM_COLS - 1, rs.col + dx)), nr = Math.max(1, Math.min(ROOM_ROWS - 1, rs.row + dy));
-        if (nc === ROOM_EXIT.col && nr === ROOM_EXIT.row) { exitSecretRoom(); return; }
-        if (nc === rs.col && nr === rs.row) { audio.playSfx(false, 0.9); return; }
-        player.trail.push({ x: rs.col, y: rs.row, alpha: 0.7 });
-        if (player.trail.length > 6) player.trail.shift();
-        rs.col = nc; rs.row = nr; audio.playSfx(true, 1.05); interactRoomTile(nc, nr);
-      }
-
-      function interactRoomTile(c, r) {
-        const rs = roomState, d = rs.data;
-        if (rs.type === 'shop') {
-          const st = d.stands.find(s => s.col === c && s.row === r);
-          if (!st || st.bought) return;
-          if (hubState.vinyls < st.price) { audio.playSfx(false); showToast(`NEED ${st.price} 💿`, '#ff2a55'); return; }
-          hubState.vinyls -= st.price; saveHub(); st.bought = true;
-          consumeItemImmediately(st.item.id);
-          updateHUD();
-          return;
-        }
-        if (rs.type === 'rhythm') {
-          if (d.done) return;
-          const pad = d.pads[d.step];
-          if (pad && pad.col === c && pad.row === r) {
-            d.step++; audio.playSfx(true, 1.15 + d.step * 0.12);
-            if (d.step >= d.pads.length) {
-              d.done = true; hubState.vinyls += 30; stats.vinylsEarned += 30; stats.score += 400; saveHub();
-              showToast('🎛️ RHYTHM MASTERED! +30 💿', '#fee440'); updateHUD();
-            } else showToast(`STEP ${d.step}/${d.pads.length}`, '#00f5d4');
-          } else if (d.pads.some(p => p.col === c && p.row === r)) {
-            d.step = 0; audio.playSfx(false, 0.8); showToast('WRONG ORDER — RESET!', '#ff2a55');
-          }
-          return;
-        }
-        if (rs.type === 'vip') {
-          const p = d.pads.find(x => x.col === c && x.row === r);
-          if (!p || p.used) return;
-          p.used = true; audio.playSfx(true, 1.35);
-          if (p.kind === 'hydrate') { player.vibe = Math.min(100, player.vibe + 45); showToast('💧 +45 HYDRATION', p.color); }
-          else if (p.kind === 'vinyls') { hubState.vinyls += 25; stats.vinylsEarned += 25; saveHub(); showToast('💿 +25 VINYLS', p.color); }
-          else if (p.kind === 'sober') { player.intoxication = 0; dizzinessUntil = 0; showToast('🌿 INTOXICATION CLEARED', p.color); }
-          updateHUD(); return;
-        }
-        if (rs.type === 'backstage') {
-          const cr = d.crates.find(x => x.col === c && x.row === r);
-          if (!cr || cr.opened) return;
-          if (d.picksLeft <= 0) { audio.playSfx(false); showToast('NO PICKS LEFT — EXIT ↓', '#fb923c'); return; }
-          cr.opened = true; d.picksLeft--; audio.playSfx(true, 1.35);
-          if (cr.reward.kind === 'vinyls') {
-            hubState.vinyls += cr.reward.amount; stats.vinylsEarned += cr.reward.amount; saveHub();
-            cr.reveal = `+${cr.reward.amount} 💿`; showToast(`CRATE: +${cr.reward.amount} 💿`, '#fee440');
-          } else {
-            const it = CONSUMABLE_CATALOG[cr.reward.id];
-            cr.reveal = `${it.emoji || '💧'} ${it.name}`;
-            consumeItemImmediately(it.id);
-          }
-          updateHUD();
-        }
-      }
-
-      function drawSecretRoomDoors(now, camOffsetRow) {
-        if (!secretRoom || secretRoom.entered) return;
-        const y = (secretRoom.doorRow - camOffsetRow) * cellH;
-        if (y < -cellH || y > PLAY_H + cellH) return;
-        const meta = ROOM_TYPES[secretRoom.type], isLeft = secretRoom.side === 'left', x = isLeft ? 0 : PLAY_W - 10;
-        const pulse = 0.65 + 0.35 * Math.sin(now * 0.009);
-        ctx.save();
-        ctx.fillStyle = meta.accent; ctx.globalAlpha = pulse; ctx.fillRect(x, y + 4, 10, cellH - 8);
-        ctx.globalAlpha = 0.22; ctx.fillRect(isLeft ? 0 : PLAY_W - cellW, y + 3, cellW, cellH - 6);
-        ctx.globalAlpha = 1; ctx.font = '14px system-ui'; ctx.textAlign = isLeft ? 'left' : 'right';
-        ctx.fillText(meta.icon, isLeft ? 14 : PLAY_W - 14, y + cellH * 0.62);
-        ctx.restore();
-      }
-
-      function renderSecretRoom(now) {
-        const rs = roomState, meta = ROOM_TYPES[rs.type], W = PLAY_W, H = PLAY_H, cw = rs.cellW, ch = rs.cellH;
-        ctx.fillStyle = '#070612'; ctx.fillRect(0, 0, W, H);
-        for (let r = 0; r < ROOM_ROWS; r++) for (let c = 0; c < ROOM_COLS; c++) {
-          ctx.fillStyle = r === 0 ? 'rgba(155, 93, 229, 0.22)' : ((r + c) % 2 === 0 ? 'rgba(60, 45, 110, 0.20)' : 'rgba(35, 25, 75, 0.18)');
-          ctx.fillRect(c * cw, r * ch, cw, ch);
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)'; ctx.strokeRect(c * cw + 0.5, r * ch + 0.5, cw - 1, ch - 1);
-        }
-        ctx.fillStyle = meta.accent; ctx.font = '900 11px system-ui'; ctx.textAlign = 'center';
-        ctx.fillText(`${meta.icon} ${meta.name} • ${meta.desc}`, W / 2, ch * 0.64);
-        ctx.fillStyle = 'rgba(0, 245, 212, 0.22)'; ctx.strokeStyle = '#00f5d4'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.roundRect(ROOM_EXIT.col * cw + 4, ROOM_EXIT.row * ch + 4, cw - 8, ch - 8, 10); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#00f5d4'; ctx.font = '900 9px system-ui'; ctx.fillText('EXIT ↓', (ROOM_EXIT.col + 0.5) * cw, (ROOM_EXIT.row + 0.58) * ch);
-
-        const d = rs.data;
-        if (rs.type === 'shop') {
-          d.stands.forEach(st => {
-            const cx = (st.col + 0.5) * cw, cy = (st.row + 0.5) * ch;
-            ctx.fillStyle = st.bought ? 'rgba(255,255,255,0.04)' : 'rgba(250, 204, 21, 0.14)';
-            ctx.strokeStyle = st.bought ? 'rgba(255,255,255,0.18)' : st.item.color; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.roundRect(st.col * cw + 4, st.row * ch + 4, cw - 8, ch - 8, 10); ctx.fill(); ctx.stroke();
-            if (st.bought) { ctx.fillStyle = '#94a3b8'; ctx.font = '900 8px system-ui'; ctx.fillText('CONSUMED', cx, cy + 3); return; }
-            if (st.item.id === 'water') drawWaterBottle(ctx, cx, cy - 8, Math.min(cw, ch) * 0.36);
-            else { ctx.font = `${Math.min(cw, ch) * 0.36}px system-ui`; ctx.fillStyle = '#fff'; ctx.fillText(st.item.emoji, cx, cy - 2); }
-            ctx.font = '900 8.5px system-ui'; ctx.fillStyle = '#fee440'; ctx.fillText(`${st.price} 💿`, cx, cy + ch * 0.27);
-          });
-        } else if (rs.type === 'rhythm') {
-          d.pads.forEach((p, idx) => {
-            const done = idx < d.step, next = idx === d.step && !d.done, cx = (p.col + 0.5) * cw, cy = (p.row + 0.5) * ch;
-            ctx.fillStyle = done ? 'rgba(0, 245, 212, 0.28)' : (next ? 'rgba(254, 228, 64, 0.25)' : 'rgba(255, 255, 255, 0.06)');
-            ctx.strokeStyle = done ? '#00f5d4' : (next ? '#fee440' : 'rgba(255, 255, 255, 0.24)'); ctx.lineWidth = next ? 2.5 : 1.5;
-            ctx.beginPath(); ctx.roundRect(p.col * cw + 5, p.row * ch + 5, cw - 10, ch - 10, 10); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#fff'; ctx.font = '900 13px system-ui'; ctx.fillText(done ? '✓' : `${idx + 1}`, cx, cy + 5);
-          });
-        } else if (rs.type === 'vip') {
-          d.pads.forEach(p => {
-            const cx = (p.col + 0.5) * cw, cy = (p.row + 0.5) * ch;
-            ctx.fillStyle = p.used ? 'rgba(255,255,255,0.04)' : 'rgba(192, 132, 252, 0.16)';
-            ctx.strokeStyle = p.used ? 'rgba(255,255,255,0.16)' : p.color; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.roundRect(p.col * cw + 4, p.row * ch + 4, cw - 8, ch - 8, 10); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = p.used ? '#64748b' : p.color; ctx.font = '900 8px system-ui'; ctx.fillText(p.used ? 'USED' : p.label, cx, cy - 2);
-            if (!p.used) { ctx.fillStyle = '#fff'; ctx.font = '800 7.5px system-ui'; ctx.fillText(p.sub, cx, cy + 11); }
-          });
-        } else if (rs.type === 'backstage') {
-          d.crates.forEach(cr => {
-            const cx = (cr.col + 0.5) * cw, cy = (cr.row + 0.5) * ch;
-            ctx.fillStyle = cr.opened ? 'rgba(255,255,255,0.05)' : 'rgba(251, 146, 60, 0.2)';
-            ctx.strokeStyle = cr.opened ? 'rgba(255,255,255,0.2)' : '#fb923c'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.roundRect(cr.col * cw + 4, cr.row * ch + 4, cw - 8, ch - 8, 10); ctx.fill(); ctx.stroke();
-            ctx.font = cr.opened ? '900 8px system-ui' : `${Math.min(cw, ch) * 0.38}px system-ui`; ctx.fillStyle = '#fff';
-            ctx.fillText(cr.opened ? cr.reveal : '📦', cx, cy + 4);
-          });
-        }
-
-        const saved = [player.col, player.row, player.visualX, player.visualY, cellW, cellH];
-        player.col = rs.col; player.row = rs.row; player.visualX = rs.visualX; player.visualY = rs.visualY; cellW = cw; cellH = ch;
-        drawPlayer(now, 0);
-        [player.col, player.row, player.visualX, player.visualY, cellW, cellH] = saved;
-      }
-
-      // =========================================================================
-      // MAIN LOOP
-      // =========================================================================
-      function updateAndRender(now) {
-        const dt = Math.min(0.1, (now - lastFrameTime) / 1000);
-        lastFrameTime = now;
-
-        pulseScale *= 0.88;
-        if (Math.floor(now / 260) !== tileLightAnim) tileLightAnim = Math.floor(now / 260);
-
-        if (isPlaying && !isPaused) {
-          pruneExpiredEffects(now);
-          updateActiveEffectsUI();
-
-          if (roomState) {
-            roomState.visualX += (roomState.col - roomState.visualX) * 0.34;
-            roomState.visualY += (roomState.row - roomState.visualY) * 0.34;
-          } else {
-            player.visualX += (player.col - player.visualX) * 0.34;
-            player.visualY += (player.row - player.visualY) * 0.34;
-          }
-
-          if (gameMode === 'level' && !levelTransitioning) {
-            if (cameraIntro.active) {
-              cameraIntro.elapsed += dt;
-              const t = Math.min(1, cameraIntro.elapsed / cameraIntro.duration);
-              const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-              cameraRow = cameraIntro.startRow + (cameraIntro.endRow - cameraIntro.startRow) * ease;
-              if (t >= 1) finishCameraIntro(true);
-            } else {
-              const targetCam = Math.max(0, Math.min(TOTAL_ROWS - VISIBLE_ROWS, player.visualY - (VISIBLE_ROWS - 4.2)));
-              cameraRow += (targetCam - cameraRow) * 0.22;
-            }
-
-            if (!cameraIntro.active) {
-              let drainRate = 0.88 + currentLevelIdx * 0.08;
-              if (hasActiveEffect('stimulants')) drainRate *= 1.38;
-              if (hasActiveEffect('ecstasy')) drainRate *= 1.32;
-              if (hasActiveEffect('marijuana')) drainRate *= 1.28;
-              if (hasActiveEffect('cigarettes')) drainRate *= 1.18;
-              if (hasActiveEffect('alcohol')) drainRate *= 1.14;
-              if (hasActiveEffect('opioids') || hasActiveEffect('ketamine')) drainRate *= 0.82;
-              if (tutorialPhase !== 'none') drainRate = 0;
-
-              player.vibe = Math.max(0, player.vibe - dt * drainRate);
-              if (player.vibe <= 0) {
-                handlePlayerDeath('You ran out of hydration on the dancefloor!');
-              }
-
-              if (player.intoxication > 0) {
-                player.intoxication = Math.max(0, player.intoxication - dt * 0.7);
-              }
-
-              if (tutorialPhase === 'none') {
-                levelTimeLeft -= dt;
-                if (levelTimeLeft <= 0) {
-                  levelTimeLeft = 0;
-                  handlePlayerDeath(`Time ran out in Level ${currentLevelIdx + 1}/4!`);
-                }
-              }
-            }
-            updateHUD();
-          }
-        }
-
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i]; p.x += p.vx; p.y += p.vy; p.life -= 0.04;
-          if (p.life <= 0) particles.splice(i, 1);
-        }
-        for (let i = shockwaves.length - 1; i >= 0; i--) {
-          const sw = shockwaves[i]; sw.radius += 0.14; sw.alpha -= 0.045;
-          if (sw.alpha <= 0) shockwaves.splice(i, 1);
-        }
-
-        renderScene(now);
         renderBeatBar(now);
-        requestAnimationFrame(updateAndRender);
+        requestAnimationFrame(render);
       }
 
-      // Initial boot into playable Hub behind start overlay
-      enterPlayableHub('WELCOME TO THE BACKSTAGE HUB');
       renderStartMenuUI();
-      requestAnimationFrame(updateAndRender);
+      renderSlotsAndHearts();
+      requestAnimationFrame(render);
     })();
   </script>
 </body>
