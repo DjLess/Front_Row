@@ -7,13 +7,14 @@
 //   player_anims.js -> el comportamiento: estados, prioridades y tiempos.
 //   index.html      -> llama a PlayerAnims.resolve(...) al dibujar al jugador.
 //
-// Hoja: 'player1' (assets/players/player1.png) con 8 direcciones dibujadas.
+// Personajes: cualquier hoja del manifest que tenga "dirs" (player1..player4) con 8 direcciones.
+// El personaje activo se elige con PlayerAnims.setCharacter('player2'); por defecto es 'player1'.
 // Estados: idle, move y dance (8 direcciones) + smoke, drink, fall y celebrate (acciones).
 
 (function () {
   'use strict';
 
-  const SHEET = 'player1';
+  const DEFAULT_CHARACTER = 'player1';
 
   // Ventana de movimiento tras cada paso (debe coincidir con playerFx.moveUntil del juego).
   const MOVE_WINDOW_MS = 160;
@@ -54,20 +55,33 @@
   // Preparación de la hoja
   // ---------------------------------------------------------------------------
   const M = window.SPRITE_MANIFEST || null;
-  const sheet = (M && M.sheets && M.sheets[SHEET]) || null;
+  const sheets = {};                 // hojas de personaje registradas: { player1: {...}, player2: {...}, ... }
+  if (M && M.sheets) {
+    Object.keys(M.sheets).forEach((key) => { if (M.sheets[key].dirs) sheets[key] = M.sheets[key]; });
+  }
+  let current = sheets[DEFAULT_CHARACTER] ? DEFAULT_CHARACTER : (Object.keys(sheets)[0] || DEFAULT_CHARACTER);
 
   // Expande las animaciones direccionales: idle -> idle_down, idle_down_right, ...
   // para que el juego pueda pedirlas por nombre con SPRITES.sheetFrame.
-  if (sheet && !sheet._expanded) {
-    Object.keys(sheet.anims).forEach((name) => {
-      const a = sheet.anims[name];
+  Object.keys(sheets).forEach((key) => {
+    const sh = sheets[key];
+    if (sh._expanded) return;
+    Object.keys(sh.anims).forEach((name) => {
+      const a = sh.anims[name];
       if (!a.dirs) return;
       DIRS.forEach((d) => {
-        const def = sheet.dirs && sheet.dirs[d];
-        if (def) sheet.anims[name + '_' + d] = { row: a.row + def.o, n: a.n };
+        const def = sh.dirs[d];
+        if (def) sh.anims[name + '_' + d] = { row: a.row + def.o, n: a.n };
       });
     });
-    sheet._expanded = true;
+    sh._expanded = true;
+  });
+
+  // Cambia el personaje activo. Devuelve false si esa hoja no está registrada en manifest.js.
+  function setCharacter(key) {
+    if (!sheets[key]) return false;
+    current = key;
+    return true;
   }
 
   // ---------------------------------------------------------------------------
@@ -94,6 +108,7 @@
     for (let i = 0; i < RULES.length; i++) {
       if (RULES[i].when(ctx)) { stateName = RULES[i].pick ? RULES[i].pick(ctx) : RULES[i].state; break; }
     }
+    const sheet = sheets[current] || null;
     let st = STATES[stateName];
     let key = st.dirs ? st.anim + '_' + dir : st.anim;
     let a = sheet && sheet.anims[key];
@@ -119,11 +134,13 @@
 
     const def = sheet && sheet.dirs && sheet.dirs[dir];
     const flip = st.dirs ? !!(def && def.flip) : false;
-    return { sheet: SHEET, anim: key, frameIdx: frameIdx, flip: flip, state: stateName, done: done };
+    return { sheet: current, anim: key, frameIdx: frameIdx, flip: flip, state: stateName, done: done };
   }
 
   window.PlayerAnims = {
-    sheet: SHEET,
+    get sheet() { return current; },          // hoja del personaje activo
+    get characters() { return Object.keys(sheets); },
+    setCharacter: setCharacter,
     moveWindowMs: MOVE_WINDOW_MS,
     dirs: DIRS,
     states: STATES,

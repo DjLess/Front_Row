@@ -37,46 +37,79 @@ window.SPRITE_MANIFEST = {
      "celebrate": {"row":20, "n":4}
    }
   },
+  // player2 — mismo formato de hoja que player1 (ver arriba). Ajusta "n" si tu arte tiene otros frames.
   "player2": {
    "src": "assets/players/player2.png",
    "cw": 72,
    "ch": 68,
+   "dirs": {
+     "up":         {"o":0},
+     "up_right":   {"o":1},
+     "right":      {"o":2},
+     "down_right": {"o":3},
+     "down":       {"o":4},
+     "down_left":  {"o":5},
+     "left":       {"o":6},
+     "up_left":    {"o":7}
+   },
    "anims": {
-     "idle": {"row":0,"n":5},
-     "walk": {"row":1,"n":5},
-     "run": {"row":2,"n":5},
-     "jump": {"row":3,"n":5},
-     "fall": {"row":4,"n":5},
-     "hurt": {"row":5,"n":5},
-     "die": {"row":6,"n":4}
+     "idle":      {"row":0,  "n":1, "dirs":true},
+     "move":      {"row":8,  "n":4, "dirs":true},
+     "dance":     {"row":16, "n":4, "dirs":true},
+     "smoke":     {"row":24, "n":4},
+     "drink":     {"row":25, "n":4},
+     "fall":      {"row":26, "n":4},
+     "celebrate": {"row":20, "n":4}
    }
   },
+  // player3 — mismo formato de hoja que player1 (ver arriba). Ajusta "n" si tu arte tiene otros frames.
   "player3": {
    "src": "assets/players/player3.png",
    "cw": 72,
    "ch": 68,
+   "dirs": {
+     "up":         {"o":0},
+     "up_right":   {"o":1},
+     "right":      {"o":2},
+     "down_right": {"o":3},
+     "down":       {"o":4},
+     "down_left":  {"o":5},
+     "left":       {"o":6},
+     "up_left":    {"o":7}
+   },
    "anims": {
-     "idle": {"row":0,"n":4},
-     "walk": {"row":1,"n":4},
-     "run": {"row":2,"n":4},
-     "jump": {"row":3,"n":4},
-     "fall": {"row":4,"n":4},
-     "hurt": {"row":5,"n":4},
-     "die": {"row":6,"n":4}
+     "idle":      {"row":0,  "n":1, "dirs":true},
+     "move":      {"row":8,  "n":4, "dirs":true},
+     "dance":     {"row":16, "n":4, "dirs":true},
+     "smoke":     {"row":24, "n":4},
+     "drink":     {"row":25, "n":4},
+     "fall":      {"row":26, "n":4},
+     "celebrate": {"row":20, "n":4}
    }
   },
+  // player4 — mismo formato de hoja que player1 (ver arriba). Ajusta "n" si tu arte tiene otros frames.
   "player4": {
    "src": "assets/players/player4.png",
    "cw": 72,
    "ch": 68,
+   "dirs": {
+     "up":         {"o":0},
+     "up_right":   {"o":1},
+     "right":      {"o":2},
+     "down_right": {"o":3},
+     "down":       {"o":4},
+     "down_left":  {"o":5},
+     "left":       {"o":6},
+     "up_left":    {"o":7}
+   },
    "anims": {
-     "idle": {"row":0,"n":4},
-     "walk": {"row":1,"n":4},
-     "run": {"row":2,"n":4},
-     "jump": {"row":3,"n":4},
-     "fall": {"row":4,"n":4},
-     "hurt": {"row":5,"n":4},
-     "die": {"row":6,"n":4}
+     "idle":      {"row":0,  "n":1, "dirs":true},
+     "move":      {"row":8,  "n":4, "dirs":true},
+     "dance":     {"row":16, "n":4, "dirs":true},
+     "smoke":     {"row":24, "n":4},
+     "drink":     {"row":25, "n":4},
+     "fall":      {"row":26, "n":4},
+     "celebrate": {"row":20, "n":4}
    }
   },
   "enemies": {
