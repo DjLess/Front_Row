@@ -893,8 +893,35 @@ margin-bottom: -6px;
 .tour-preview {
 width: 100%;
 display: grid;
+grid-template-columns: repeat(5, 1fr);
+gap: 5px;
+}
+.zone-tabs {
+width: 100%;
+display: grid;
 grid-template-columns: repeat(4, 1fr);
-gap: 7px;
+gap: 6px;
+}
+.zone-tab {
+background: rgba(255, 255, 255, 0.05);
+border: 1.5px solid rgba(255, 255, 255, 0.15);
+border-radius: 10px;
+padding: 7px 2px;
+color: #fff;
+font-family: inherit;
+cursor: pointer;
+display: flex;
+flex-direction: column;
+gap: 2px;
+align-items: center;
+touch-action: manipulation;
+}
+.zone-tab strong { font-size: 9.5px; font-weight: 900; letter-spacing: 0.6px; }
+.zone-tab span { font-size: 7.5px; font-weight: 800; opacity: 0.8; }
+.zone-tab.selected {
+border-color: var(--zc, #00f5d4);
+background: rgba(255, 255, 255, 0.12);
+box-shadow: 0 0 12px var(--zc, #00f5d4);
 }
 .tour-step {
 background: rgba(255, 255, 255, 0.05);
@@ -1604,7 +1631,8 @@ Reach the <strong>Front Row (50m)</strong> on the beat while managing <strong>Hy
 <span class="stat-lbl">Accuracy</span>
 </div>
 </div>
-<div class="zone-label">Zone 1 • Select Starting Level</div>
+<div class="zone-tabs" id="zoneTabs"></div>
+<div class="zone-label" id="zoneLabel">Zone 1 • Select Starting Level</div>
 <div class="tour-preview" id="tourPreview"></div>
 <div class="menu-primary-actions">
 <button id="startBtn" type="button">PLAY LEVEL 1</button>
@@ -1627,6 +1655,7 @@ Reach the <strong>Front Row (50m)</strong> on the beat while managing <strong>Hy
 <div class="npc-list" id="npcConfigList"></div>
 </div>
 <script src="manifest.js"></script>
+<script src="zones.js"></script>
 <script src="player_anims.js"></script>
 <script>
 (() => {
@@ -1697,6 +1726,9 @@ const activeEffectsBar = document.getElementById('activeEffectsBar');
 const hubWalletDisplay = document.getElementById('hubWalletDisplay');
 const btnDevVinyls = document.getElementById('btnDevVinyls');
 const tourPreview = document.getElementById('tourPreview');
+const zoneTabs = document.getElementById('zoneTabs');
+const zoneLabel = document.getElementById('zoneLabel');
+const menuBadge = document.getElementById('menuBadge');
 const cigaretteBalloon = document.getElementById('cigaretteBalloon');
 const balloonTag = document.getElementById('balloonTag');
 const balloonText = document.getElementById('balloonText');
@@ -1911,6 +1943,7 @@ unlockedAcc: {},
 unlockedCon: { water: true, alcohol: true, cigarettes: true },
 equippedAccId: null,
 startLevelIdx: 0,
+startZoneIdx: 0,
 tutorialWaterDone: false
 };
 function saveHub() {
@@ -1941,88 +1974,8 @@ hubState.tutorialWaterDone = d.tutorialWaterDone === true;
 }
 loadHub();
 const LEVEL_SECONDS = 90;
-const ZONE_1_LEVELS = [
-{
-id: 'warehouse',
-name: 'WAREHOUSE',
-fullName: '1. Underground Warehouse',
-bpm: 118,
-halfTime: false,
-primary: '#00f5d4',
-secondary: '#ff007f',
-accent: '#9b5de5',
-bg: '#06060c',
-floorA: [0, 190, 210],
-floorB: [40, 110, 230],
-music: {
-bass: [33,0,0,33, 0,0,36,0, 33,0,0,33, 0,38,0,36],
-bassWave: 'sawtooth', cut: 340, cutAccent: 140, q: 5, decay: 0.14, gain: 0.22,
-lead: [69,0,0,0, 0,0,72,0, 0,0,76,0, 0,0,72,0],
-leadWave: 'triangle', leadVol: 0.08, leadDur: 0.2, leadCut: 2200,
-hats: [0,0,.09,0, 0,0,.09,0, 0,0,.09,0, 0,0,.09,0], clap: [4, 12]
-}
-},
-{
-id: 'ultraviolet',
-name: 'CLUB UV',
-fullName: '2. Club Ultravioleta',
-bpm: 126,
-halfTime: false,
-primary: '#c084fc',
-secondary: '#00e5ff',
-accent: '#ff2a85',
-bg: '#090514',
-floorA: [150, 70, 230],
-floorB: [110, 50, 200],
-music: {
-bass: [38,38,0,50, 38,0,41,38, 0,38,50,0, 43,38,0,41],
-bassWave: 'sawtooth', cut: 580, cutAccent: 500, q: 9, decay: 0.11, gain: 0.22,
-lead: [62,0,65,0, 69,0,65,0, 62,0,65,0, 72,0,69,0],
-leadWave: 'square', leadVol: 0.05, leadDur: 0.1, leadCut: 2600,
-hats: [0,0,.09,0, 0,0,.09,0, 0,0,.09,0, 0,0,.09,0], clap: [4, 12]
-}
-},
-{
-id: 'furnace',
-name: 'IND. FURNACE',
-fullName: '3. Industrial Furnace',
-bpm: 134,
-halfTime: false,
-primary: '#fb923c',
-secondary: '#facc15',
-accent: '#3b82f6',
-bg: '#0d0704',
-floorA: [230, 120, 30],
-floorB: [185, 80, 20],
-music: {
-bass: [28,0,28,28, 0,28,28,0, 28,28,0,28, 28,0,31,28],
-bassWave: 'sawtooth', cut: 420, cutAccent: 240, q: 8, decay: 0.11, gain: 0.24,
-lead: [0,0,64,0, 0,0,0,64, 0,0,64,0, 0,0,67,0],
-leadWave: 'sawtooth', leadVol: 0.065, leadDur: 0.11, leadCut: 1900,
-hats: [.05,.05,.11,.05, .05,.05,.11,.05, .05,.05,.11,.05, .05,.05,.11,.05], clap: [4, 12, 15]
-}
-},
-{
-id: 'desert',
-name: 'PSY DESERT',
-fullName: '4. Desert Psytrance',
-bpm: 142,
-halfTime: false,
-primary: '#fee440',
-secondary: '#9b5de5',
-accent: '#00f5d4',
-bg: '#0b0514',
-floorA: [235, 195, 45],
-floorB: [140, 65, 215],
-music: {
-bass: [35,35,47,35, 35,47,35,35, 38,38,50,38, 40,40,52,40],
-bassWave: 'sawtooth', cut: 660, cutAccent: 320, q: 7, decay: 0.1, gain: 0.24,
-lead: [71,74,78,83, 78,74,78,83, 69,73,76,81, 76,73,76,81],
-leadWave: 'sawtooth', leadVol: 0.055, leadDur: 0.1, leadCut: 3200,
-hats: [.05,.05,.1,.05, .05,.05,.1,.05, .05,.05,.1,.05, .05,.12,.12,.12], clap: [4, 12]
-}
-}
-];
+// Zones, levels, songs, NPCs and difficulty now live in zones.js (global ZONES).
+if (typeof ZONES === 'undefined') { alert('zones.js not found. Place it next to index.html.'); }
 const HUB_THEME = {
 id: 'hub',
 name: 'BACKSTAGE HUB',
@@ -2043,8 +1996,16 @@ hats: [0,0,.07,0, 0,0,.07,0, 0,0,.07,0, 0,0,.07,0], clap: [4, 12]
 }
 };
 let gameMode = 'hub';
+let currentZoneIdx = 0;
 let currentLevelIdx = 0;
-let stage = ZONE_1_LEVELS[0];
+let stage = ZONES[0].levels[0];
+function getZone(i = currentZoneIdx) { return ZONES[i] || ZONES[0]; }
+function zoneLevelCount(i = currentZoneIdx) { return getZone(i).levels.filter(l => !l.isBoss).length; }
+function levelTag(short = false) {
+const z = getZone();
+if (stage && stage.isBoss) return short ? 'BOSS' : `ZONE ${z.num} • BOSS`;
+return short ? `LV ${currentLevelIdx + 1}/${zoneLevelCount()}` : `ZONE ${z.num} • LEVEL ${currentLevelIdx + 1}/${zoneLevelCount()}`;
+}
 const DEFAULT_NPC_CONFIG = {
 subwoofers: { label: 'Subwoofers (Wave & Push)', color: '#9b5de5', enabled: true, params: { everyRows: { label: 'Every N rows', min: 5, max: 18, step: 1, value: 9 } } },
 festivalDancers: { label: 'Dancing Ravers', color: '#00f5d4', enabled: true, params: { density: { label: 'Density (%)', min: 10, max: 85, step: 5, value: 42 }, bounce: { label: 'Bounce', min: 0, max: 20, step: 2, value: 8 } } },
@@ -2070,6 +2031,38 @@ function cloneDefaultNpcConfig() {
 return JSON.parse(JSON.stringify(DEFAULT_NPC_CONFIG));
 }
 let npcConfig = cloneDefaultNpcConfig();
+let npcUserOverrides = {}; // manual changes made in the NPC panel (apply to every level until Reset)
+function clampNpcParam(v, pd) {
+const st = pd.step || 1;
+return Math.min(pd.max, Math.max(pd.min, Math.round(v / st) * st));
+}
+// Effective NPC config for a level: defaults + zones.js data (npcs / npcScale) + manual panel overrides
+function buildNpcConfig(lv) {
+const cfg = cloneDefaultNpcConfig();
+if (lv && lv.npcs) {
+const sc = lv.npcScale || {};
+Object.keys(cfg).forEach(key => {
+const c = cfg[key], spec = lv.npcs[key];
+c.enabled = !!spec;
+if (!spec) return;
+Object.keys(c.params).forEach(pk => {
+const pd = c.params[pk];
+let v = pd.value;
+if (pk === 'everyRows' && sc.rows) v *= sc.rows;
+if (pk === 'density' && sc.density) v *= sc.density;
+if (typeof spec === 'object' && typeof spec[pk] === 'number') v = spec[pk];
+pd.value = clampNpcParam(v, pd);
+});
+});
+}
+Object.keys(npcUserOverrides).forEach(key => {
+const o = npcUserOverrides[key], c = cfg[key];
+if (!c) return;
+if (typeof o.enabled === 'boolean') c.enabled = o.enabled;
+Object.keys(o.params || {}).forEach(pk => { if (c.params[pk]) c.params[pk].value = o.params[pk]; });
+});
+return cfg;
+}
 const MUSIC_FOLDER = 'assets/music/';
 const MUSIC_INSTRUMENTS = ['kick', 'hat', 'clap', 'bass', 'lead'];
 const MUSIC_VOLUME = { kick: 0.9, hat: 0.65, clap: 0.72, bass: 0.72, lead: 0.55 };
@@ -2078,7 +2071,7 @@ const VOCAL_VOLUME = 0.55;
 const SONG_FRACS = [['intro', 0.14], ['build', 0.07], ['drop', 0.25], ['break', 0.12], ['build', 0.07], ['drop2', 0.35]];
 const audio = {
 ctx: null, step16: 0, nextNoteTime: 0, timerId: null, bar: -1, song: null, songBpm: 0,
-samples: {}, samplesLoading: false, loadedCount: 0,
+samples: {}, requested: {}, loadedCount: 0,
 init() {
 if (!this.ctx) {
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -2087,19 +2080,33 @@ if (AudioCtx) this.ctx = new AudioCtx();
 if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
 this.loadSamples();
 },
-loadSamples() {
-if (!this.ctx || this.samplesLoading) return;
-this.samplesLoading = true;
-for (let lv = 1; lv <= ZONE_1_LEVELS.length; lv++) {
+loadSamples() { this.preloadZone(hubState.startZoneIdx || 0); },
+preloadZone(zoneIdx) {
+if (!this.ctx || !ZONES[zoneIdx]) return;
+ZONES[zoneIdx].levels.forEach(lv => this.preloadLevel(lv));
+},
+preloadLevel(lv) {
+if (!this.ctx || !lv || !lv.musicKey) return;
 for (const inst of MUSIC_INSTRUMENTS) {
-const name = inst + '_' + lv;
-fetch(MUSIC_FOLDER + name + '.wav')
+const name = inst + '_' + lv.musicKey;
+if (this.requested[name]) continue;
+this.requested[name] = true;
+const candidates = [lv.musicKey].concat(lv.musicAlias || []).map(k => inst + '_' + k);
+this.fetchFirstAvailable(candidates).then(buf => {
+this.samples[name] = buf;
+if (buf) this.loadedCount++;
+});
+}
+},
+fetchFirstAvailable(names) {
+const tryNext = (i) => {
+if (i >= names.length) return Promise.resolve(null);
+return fetch(MUSIC_FOLDER + names[i] + '.wav')
 .then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
 .then(data => new Promise((res, rej) => this.ctx.decodeAudioData(data, res, rej)))
-.then(buf => { this.samples[name] = buf; this.loadedCount++; })
-.catch(() => { this.samples[name] = null; });
-}
-}
+.catch(() => tryNext(i + 1));
+};
+return tryNext(0);
 },
 buildSongStructure(bpm) {
 const totalBars = Math.max(16, Math.round(LEVEL_SECONDS * bpm / 240));
@@ -2138,8 +2145,8 @@ this.step16 = (this.step16 + 1) % 16;
 },
 playSample(inst, time, vel = 1) {
 if (gameMode === 'hub') return false;
-const buf = this.samples[inst + '_' + (currentLevelIdx + 1)];
-if (!buf) return false;
+const buf = stage.musicKey ? this.samples[inst + '_' + stage.musicKey] : null;
+if (!buf || !this.ctx) return false; // missing/failed .wav -> synth fallback
 const src = this.ctx.createBufferSource();
 src.buffer = buf;
 const g = this.ctx.createGain();
@@ -2161,7 +2168,7 @@ setTimeout(() => { if (isPlaying && !isPaused) { lastBeatTime = performance.now(
 }
 if (gameMode === 'hub') {
 currentSongSection = 'HUB';
-const m = stage.music;
+const m = stage.music || HUB_THEME.music; // fallback pattern if a level has no music data
 if (step % 4 === 2) this.playHat(time, 0.05);
 const b = m.bass[step % m.bass.length];
 if (b) this.playThemedBass(m, time, 440 * Math.pow(2, (b - 69) / 12), step);
@@ -2177,7 +2184,7 @@ const p = Math.min(1, (bar - sec.from + step / 16) / len);
 const barsLeft = sec.to - bar;
 const barSec = (60 / effectiveBpm) * 4;
 const off = step % 4 === 2;
-const m = stage.music;
+const m = stage.music || HUB_THEME.music; // fallback pattern if a level has no music data
 const S = sec.n;
 let hat = 0, clap = false, bass = false, lead = false, cutMul = 1, mm = m, cv = 0.7;
 if (S === 'intro') {
@@ -2459,6 +2466,7 @@ selectedInvIdx: 0,
 activeEffects: []
 };
 function generateLevelMissions(levelIdx) {
+if (stage && stage.isBoss) { levelMissions = []; renderMissionsUI(); return; }
 const pool = [
 {
 id: 'perfects',
@@ -2919,18 +2927,13 @@ const shopConsumables = ['stimulants', 'psychedelics', 'ecstasy', 'opioids', 'ke
 shopConsumables.forEach((key, idx) => {
 hubStands.push({ col: 5, row: 2 + idx, kind: 'consumable', item: CONSUMABLE_CATALOG[key] });
 });
-hubStairsList = [
-{ col: 1, row: 2, zoneNum: 1, label: 'ZONE 1', sub: 'LV 1 ▲', locked: false, color: '#00f5d4' },
-{ col: 2, row: 2, zoneNum: 2, label: 'ZONE 2', sub: 'LOCKED', locked: true, color: '#9b5de5' },
-{ col: 3, row: 2, zoneNum: 3, label: 'ZONE 3', sub: 'LOCKED', locked: true, color: '#ff007f' },
-{ col: 4, row: 2, zoneNum: 4, label: 'ZONE 4', sub: 'LOCKED', locked: true, color: '#fee440' }
-];
+hubStairsList = ZONES.map((z, i) => ({ col: i + 1, row: 2, zoneNum: z.num, label: `ZONE ${z.num}`, sub: z.shortName, locked: false, color: z.color }));
 hubShopkeepers = [
 { col: 0, row: 5, type: 'drinkNpcs', dir: 'right' },
 { col: 6, row: 4, type: 'fanDancers', dir: 'left' }
 ];
 }
-function enterPlayableHub(bannerSub = 'UNLOCK ITEMS AND CLIMB ZONE 1 STAIRS') {
+function enterPlayableHub(bannerSub = 'UNLOCK ITEMS AND CLIMB THE ZONE STAIRS') {
 gameMode = 'hub';
 levelTransitioning = false;
 aimState.active = false;
@@ -3005,12 +3008,15 @@ if (stair.locked) {
 audio.playSfx(false, 0.85);
 screenShake = 6;
 spawnParticles(c, r, stair.color, 10);
-showToast(`🔒 ZONE ${stair.zoneNum} IS LOCKED — COMING SOON!`, stair.color);
+showToast(`🔒 ZONE ${stair.zoneNum} IS LOCKED`, stair.color);
 return;
 }
 spawnShockwave(c, r, '#00f5d4');
 spawnParticles(c, r, '#00f5d4', 20);
 audio.playSfx(true, 1.35);
+currentZoneIdx = stair.zoneNum - 1;
+hubState.startZoneIdx = currentZoneIdx;
+hubState.startLevelIdx = 0;
 startZoneLevel(0, true);
 return;
 }
@@ -3279,19 +3285,37 @@ return hasPathToFrontRow();
 }
 function renderStartMenuUI() {
 hubWalletDisplay.textContent = `💿 ${hubState.vinyls} Vinyls`;
+const zone = getZone(hubState.startZoneIdx);
+menuBadge.textContent = `ROGUELIKE EDITION • ZONE ${zone.num} • ${zone.genre}`;
+zoneLabel.textContent = `Zone ${zone.num} • ${zone.genre} ${zone.bpmRange[0]}–${zone.bpmRange[1]} BPM • Select Starting Level`;
+zoneTabs.innerHTML = '';
+ZONES.forEach((z, zi) => {
+const tab = document.createElement('button');
+tab.type = 'button';
+tab.className = 'zone-tab' + (hubState.startZoneIdx === zi ? ' selected' : '');
+tab.style.setProperty('--zc', z.color);
+tab.innerHTML = `<strong>ZONE ${z.num}</strong><span>${z.shortName}</span>`;
+tab.addEventListener('click', () => {
+hubState.startZoneIdx = zi;
+hubState.startLevelIdx = 0;
+audio.preloadZone(zi);
+renderStartMenuUI();
+});
+zoneTabs.appendChild(tab);
+});
 tourPreview.innerHTML = '';
-ZONE_1_LEVELS.forEach((lv, idx) => {
+zone.levels.forEach((lv, idx) => {
 const el = document.createElement('div');
 el.className = 'tour-step' + (hubState.startLevelIdx === idx ? ' selected' : '');
-el.innerHTML = `<strong>LV ${idx + 1}</strong><div style="font-size:8.5px;opacity:0.85">${lv.name}</div><span>${lv.bpm} BPM</span>`;
+el.innerHTML = `<strong>${lv.isBoss ? 'BOSS' : 'LV ' + (idx + 1)}</strong><div style="font-size:8.5px;opacity:0.85">${lv.name}</div><span>${lv.bpm} BPM</span>`;
 el.addEventListener('click', () => {
 hubState.startLevelIdx = idx;
-startBtn.textContent = `PLAY LEVEL ${idx + 1}`;
 renderStartMenuUI();
 });
 tourPreview.appendChild(el);
 });
-startBtn.textContent = `PLAY LEVEL ${hubState.startLevelIdx + 1}`;
+const startLv = zone.levels[hubState.startLevelIdx];
+startBtn.textContent = startLv.isBoss ? 'PLAY BOSS' : `PLAY LEVEL ${hubState.startLevelIdx + 1}`;
 renderCharacterCarousel();
 }
 btnDevVinyls.addEventListener('click', () => {
@@ -3717,7 +3741,9 @@ tutArrow(cx, cy + bob, s * 0.85, 0, '#fee440', 0.95);
 function startZoneLevel(levelIdx, isNewRun = false) {
 gameMode = 'level';
 currentLevelIdx = levelIdx;
-stage = ZONE_1_LEVELS[currentLevelIdx];
+stage = getZone().levels[currentLevelIdx];
+npcConfig = buildNpcConfig(stage);
+audio.preloadZone(currentZoneIdx);
 const effectiveBpm = stage.halfTime ? stage.bpm / 2 : stage.bpm;
 beatIntervalMs = 60000 / effectiveBpm;
 beatCount = 0;
@@ -3787,7 +3813,7 @@ cameraRow = 0;
 if (introSkipBadge) introSkipBadge.classList.remove('hidden');
 let safeColsByRow = new Map();
 const raverColors = ['#ff007f', '#00f5d4', '#9b5de5', '#fee440', '#ff6b00', '#3a86ff', '#ffbe0b'];
-const diffScale = 1 + currentLevelIdx * 0.1;
+const diffScale = stage.difficulty ? stage.difficulty.scale : 1 + currentLevelIdx * 0.1;
 for (let attempt = 0; attempt < 5; attempt++) {
 specialTiles.clear();
 starterPickups = [];
@@ -3839,6 +3865,7 @@ safeColsByRow.get(sp.row).add(sp.col);
 buildEntranceZone();
 for (let r = GOAL_ROW + 1; r <= START_ROW - 1; r++) {
 if (r >= entryTopRow) continue;
+if (stage.isBoss) continue; // boss placeholder: empty arena
 const stepsDone = START_ROW - r;
 const isBarSpillZone = (stepsDone >= 16 && stepsDone <= 20) || (stepsDone >= 34 && stepsDone <= 38);
 if (r % 6 === 0) {
@@ -3965,7 +3992,7 @@ generateLevelMissions(currentLevelIdx);
 renderSlotsAndHearts();
 updateActiveEffectsUI();
 updateHUD();
-showLevelBanner(`ZONE 1 • LEVEL ${currentLevelIdx + 1}/4`, `${stage.name} • ${stage.bpm} BPM • 50m`, stage.primary);
+showLevelBanner(levelTag(), stage.isBoss ? `${stage.name} • ${stage.bpm} BPM • COMING SOON` : `${stage.name} • ${stage.bpm} BPM • 50m`, stage.primary);
 }
 function spawnParticles(col, row, color, count = 12) {
 const cx = (col + 0.5) * cellW;
@@ -4033,10 +4060,10 @@ const bestGap = victory ? 0 : Math.min(stats.bestGapMeters, gapThisLevel);
 const precisionPct = stats.totalInputs > 0 ? Math.round((stats.onBeatInputs / stats.totalInputs) * 100) : 0;
 runSummaryCard.classList.toggle('danger', !victory);
 runSummaryCard.style.borderColor = victory ? '#fee440' : '#ff007f';
-runSummaryBadge.textContent = victory ? '🏆 ZONE 1 COMPLETED' : '💀 END OF RUN';
+runSummaryBadge.textContent = victory ? `🏆 ZONE ${getZone().num} COMPLETED` : '💀 END OF RUN';
 runSummaryTitle.textContent = victory ? 'YOU CONQUERED THE CLUB!' : 'YOU WENT DOWN!';
 runSummaryReason.textContent = reason;
-closestLabel.textContent = victory ? 'FRONT ROW STATUS' : `CLOSEST TO FRONT ROW (LV ${currentLevelIdx + 1}/4)`;
+closestLabel.textContent = victory ? 'FRONT ROW STATUS' : `CLOSEST TO FRONT ROW (${levelTag(true)})`;
 sumClosest.textContent = victory
 ? '0m — FRONT ROW REACHED!'
 : `${bestGap}m away (${LEVEL_STEPS - bestGap}m / 50m climbed)`;
@@ -4068,7 +4095,7 @@ isPlaying = false;
 audio.stop();
 pauseSubtitle.textContent = gameMode === 'hub'
 ? 'You are in the Backstage Hub.'
-: `Zone 1 • Level ${currentLevelIdx + 1}/4 (${stage.name}) • ${Math.max(0, player.row - GOAL_ROW)}m to Front Row.`;
+: `${levelTag()} (${stage.name}) • ${Math.max(0, player.row - GOAL_ROW)}m to Front Row.`;
 pauseModal.classList.remove('hidden');
 } else {
 pauseModal.classList.add('hidden');
@@ -4123,10 +4150,10 @@ if (gameMode === 'hub') {
 levelHudLabel.textContent = `HUB • ${stage.bpm} BPM`;
 timerText.textContent = 'FREE';
 timerBadge.classList.remove('timer-warn');
-distanceDisplay.textContent = 'ZONE 1 ↑';
+distanceDisplay.textContent = 'ZONES ↑';
 return;
 }
-levelHudLabel.textContent = `ZONE 1 • LV ${currentLevelIdx + 1}/4 • ${stage.name}`;
+levelHudLabel.textContent = `ZONE ${getZone().num} • ${levelTag(true)} • ${stage.name}`;
 const sec = Math.max(0, Math.ceil(levelTimeLeft));
 const mm = String(Math.floor(sec / 60)).padStart(2, '0');
 const ss = String(sec % 60).padStart(2, '0');
@@ -4308,8 +4335,8 @@ stats.totalStepsClimbed += LEVEL_STEPS;
 stats.levelsCleared++;
 stats.bestGapMeters = 0;
 saveHub();
-if (currentLevelIdx < ZONE_1_LEVELS.length - 1) {
-showToast(`🎉 LEVEL ${currentLevelIdx + 1}/4 CLEARED (+${bonus} 💿)`, '#00f5d4');
+if (currentLevelIdx < getZone().levels.length - 1) {
+showToast(`🎉 ${levelTag(true)} CLEARED (+${bonus} 💿)`, '#00f5d4');
 setTimeout(() => {
 startZoneLevel(currentLevelIdx + 1, false);
 audio.start(stage.halfTime ? stage.bpm / 2 : stage.bpm);
@@ -4318,7 +4345,7 @@ audio.start(stage.halfTime ? stage.bpm / 2 : stage.bpm);
 audio.playSfx(true, 1.5);
 openRunSummary({
 victory: true,
-reason: `You beat all 4 levels of Zone 1 and earned +${bonus} 💿 final bonus!`
+reason: `You cleared Zone ${getZone().num} (${getZone().genre}) and earned +${bonus} 💿 final bonus!`
 });
 }
 }
@@ -4434,12 +4461,13 @@ showToast('🎧 DANCE TO THE FRONT ROW!', stage.primary);
 }
 }
 function getBeatToleranceParams() {
-const isLevel1 = (gameMode === 'level' && currentLevelIdx === 0);
+const isLevel1 = (gameMode === 'level' && currentZoneIdx === 0 && currentLevelIdx === 0);
 const earlyWarmup = (isLevel1 && (START_ROW - player.row) < 12) ? 0.06 : 0;
 const alcoholEase = hasActiveEffect('alcohol') ? 0.14 : 0;
-const baseTol = isLevel1 ? 0.84 : Math.max(0.62, 0.74 - currentLevelIdx * 0.04);
+const dif = (gameMode === 'level' && stage.difficulty) ? stage.difficulty : null;
+const baseTol = dif ? dif.tolerance : (isLevel1 ? 0.84 : Math.max(0.62, 0.74 - currentLevelIdx * 0.04));
 const tolFrac = Math.min(0.96, baseTol + earlyWarmup + alcoholEase);
-const perfFrac = isLevel1 ? 0.30 : Math.max(0.20, 0.25 - currentLevelIdx * 0.015);
+const perfFrac = dif ? dif.perfect : (isLevel1 ? 0.30 : Math.max(0.20, 0.25 - currentLevelIdx * 0.015));
 return { isLevel1, tolFrac: tutorialPhase !== 'none' ? Math.max(tolFrac, 0.9) : tolFrac, perfFrac };
 }
 function handlePlayerAction(type, dx = 0, dy = 0) {
@@ -4676,6 +4704,7 @@ else if (e.key === ' ') handlePlayerAction('tap');
 });
 window.addEventListener('keyup', (e) => { heldKeys.delete(e.key.toLowerCase()); });
 function renderNpcSubmenu() {
+npcConfig = buildNpcConfig(getZone(hubState.startZoneIdx).levels[hubState.startLevelIdx]);
 npcConfigList.innerHTML = '';
 Object.entries(npcConfig).forEach(([key, cfg]) => {
 const card = document.createElement('div');
@@ -4693,6 +4722,7 @@ const statusSpan = document.createElement('span');
 statusSpan.textContent = cfg.enabled ? 'Active' : 'Disabled';
 checkbox.addEventListener('change', () => {
 cfg.enabled = checkbox.checked;
+(npcUserOverrides[key] = npcUserOverrides[key] || { params: {} }).enabled = checkbox.checked;
 statusSpan.textContent = cfg.enabled ? 'Active' : 'Disabled';
 card.classList.toggle('disabled', !cfg.enabled);
 });
@@ -4707,7 +4737,7 @@ const valSpan = document.createElement('span'); valSpan.textContent = pDef.value
 lbl.innerHTML = `<span>${pDef.label}</span>`; lbl.appendChild(valSpan);
 const slider = document.createElement('input');
 slider.type = 'range'; slider.min = pDef.min; slider.max = pDef.max; slider.step = pDef.step; slider.value = pDef.value;
-slider.addEventListener('input', () => { pDef.value = Number(slider.value); valSpan.textContent = pDef.value; });
+slider.addEventListener('input', () => { pDef.value = Number(slider.value); valSpan.textContent = pDef.value; (npcUserOverrides[key] = npcUserOverrides[key] || { params: {} }).params[pKey] = pDef.value; });
 row.appendChild(lbl); row.appendChild(slider); grid.appendChild(row);
 });
 card.appendChild(grid); npcConfigList.appendChild(card);
@@ -4715,7 +4745,7 @@ card.appendChild(grid); npcConfigList.appendChild(card);
 }
 openNpcSubmenuBtn.addEventListener('click', () => { renderNpcSubmenu(); npcSubmenu.classList.remove('hidden'); });
 closeNpcSubmenuBtn.addEventListener('click', () => npcSubmenu.classList.add('hidden'));
-resetNpcDefaultsBtn.addEventListener('click', () => { npcConfig = cloneDefaultNpcConfig(); renderNpcSubmenu(); });
+resetNpcDefaultsBtn.addEventListener('click', () => { npcUserOverrides = {}; renderNpcSubmenu(); });
 const swipeTutorialPopup = document.getElementById('swipeTutorialPopup');
 const closeTutorialBtn = document.getElementById('closeTutorialBtn');
 function openSwipeTutorial() {
@@ -4733,6 +4763,7 @@ closeTutorialBtn.addEventListener('click', dismissSwipeTutorial);
 swipeTutorialPopup.addEventListener('touchstart', (e) => { if (e.target === swipeTutorialPopup) dismissSwipeTutorial(); }, { passive: true });
 startBtn.addEventListener('click', () => {
 audio.init();
+currentZoneIdx = hubState.startZoneIdx;
 startZoneLevel(hubState.startLevelIdx, true);
 overlay.classList.add('hidden');
 statsCard.classList.remove('visible');
@@ -4743,6 +4774,7 @@ audio.start(stage.halfTime ? stage.bpm / 2 : stage.bpm);
 document.getElementById('replayTutorialBtn').addEventListener('click', () => {
 audio.init();
 forceTutorial = true;
+currentZoneIdx = 0;
 startZoneLevel(0, true);
 overlay.classList.add('hidden');
 statsCard.classList.remove('visible');
@@ -4758,7 +4790,7 @@ showToast('🎧 TUTORIAL SKIPPED — PICK AN ITEM & GO!', '#00f5d4');
 });
 goToHubBtn.addEventListener('click', () => {
 audio.init();
-enterPlayableHub('WALK TO SHOPS OR CLIMB ZONE 1 STAIRS');
+enterPlayableHub('WALK TO SHOPS OR CLIMB THE ZONE STAIRS');
 overlay.classList.add('hidden');
 statsCard.classList.remove('visible');
 isPlaying = true;
@@ -4769,7 +4801,7 @@ hudPauseTrigger.addEventListener('click', () => { if (isPlaying || isPaused) tog
 resumeGameBtn.addEventListener('click', () => togglePause(false));
 pauseToHubBtn.addEventListener('click', () => {
 pauseModal.classList.add('hidden'); isPaused = false;
-enterPlayableHub('WALK TO SHOPS OR CLIMB ZONE 1 STAIRS');
+enterPlayableHub('WALK TO SHOPS OR CLIMB THE ZONE STAIRS');
 isPlaying = true; lastFrameTime = performance.now(); audio.start(stage.bpm);
 });
 pauseToMenuBtn.addEventListener('click', () => {
@@ -4780,7 +4812,7 @@ audio.stop(); renderStartMenuUI(); overlay.classList.remove('hidden');
 });
 summaryToHubBtn.addEventListener('click', () => {
 runSummaryModal.classList.add('hidden');
-enterPlayableHub('SPEND YOUR VINYLS AND CLIMB ZONE 1 STAIRS');
+enterPlayableHub('SPEND YOUR VINYLS AND CLIMB THE ZONE STAIRS');
 isPlaying = true; lastFrameTime = performance.now(); audio.start(stage.bpm);
 });
 summaryRetryBtn.addEventListener('click', () => {
@@ -5057,7 +5089,8 @@ if (maxW) ctx.fillText(t, x, y, maxW); else ctx.fillText(t, x, y);
 }
 function setupSecretRoomForLevel(levelIdx, isNewRun) {
 roomState = null;
-if (isNewRun || !secretRoomOrder || secretRoomOrder.length < ZONE_1_LEVELS.length) {
+if (stage.isBoss) { secretRoom = null; return; }
+if (isNewRun || !secretRoomOrder || secretRoomOrder.length < 4) {
 secretRoomOrder = srShuffle(['shop', 'rhythm', 'vip', 'backstage']);
 }
 const side = Math.random() < 0.5 ? 0 : COLS - 1;
@@ -5626,9 +5659,9 @@ grad.addColorStop(0, stage.secondary); grad.addColorStop(0.5, stage.primary); gr
 ctx.fillStyle = 'rgba(12, 10, 26, 0.94)'; ctx.fillRect(boothX, djY, boothW, boothH);
 ctx.strokeStyle = grad; ctx.lineWidth = 2.5; ctx.strokeRect(boothX, djY, boothW, boothH);
 ctx.fillStyle = '#fff'; ctx.font = '900 11px system-ui'; ctx.textAlign = 'center';
-ctx.fillText(`🎧 DJ BOOTH • ${stage.name} (FRONT ROW)`, W / 2, djY + boothH * 0.45);
+ctx.fillText(stage.isBoss ? `👑 ${stage.name} • BOSS ARENA` : `🎧 DJ BOOTH • ${stage.name} (FRONT ROW)`, W / 2, djY + boothH * 0.45);
 ctx.fillStyle = stage.primary; ctx.font = '800 9px system-ui';
-ctx.fillText(currentLevelIdx < 3 ? 'REACH THE FRONT ROW TO ADVANCE →' : 'FINAL STAGE — CONQUER THE FRONT ROW!', W / 2, djY + boothH * 0.78);
+ctx.fillText(stage.isBoss ? `${stage.placeholderText || 'BOSS FIGHT — COMING SOON'} • REACH THE FRONT ROW →` : 'REACH THE FRONT ROW TO ADVANCE →', W / 2, djY + boothH * 0.78);
 }
 starterPickups.forEach(sp => {
 if (sp.row < startVisRow || sp.row > endVisRow) return;
